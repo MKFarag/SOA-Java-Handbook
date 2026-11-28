@@ -1,11 +1,11 @@
 ---
 id: topic-157
 slug: mqget-node
-topicNumber: 157
+topicNumber: 165
 title: "MQGet Node: Read a Queue Mid-Flow"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 39
-sectionTitle: 'App Connect Nodes'
+sectionNumber: 5
+sectionTitle: 'Transport & Integration Nodes (MQ, HTTP & File)'
 versionBadge: 'ACE 12.0 / MQ 9.4'
 difficulty: Intermediate
 readingTime: 2 min read
@@ -22,12 +22,6 @@ synonyms:
 # MQGet Node: Read a Queue Mid-Flow
 
 **`MQGet`** acts like a synchronous *"read from MQ right now"* step inside an already-running flow (such as an HTTP flow that needs to collect a backend MQ reply).
-
----
-
-## Why `MQGet` Exists
-
-`MQInput` can **only** sit at the start of a flow. Whenever a message flow is already running (from `HTTPInput` or another `MQInput`) and needs to read a queue in the middle, use **`MQGet`**.
 
 ---
 
@@ -51,4 +45,4 @@ In **Properties -> Request**, check **Get by correlation ID**. ACE then only pul
 
 ---
 
-**Next:** [MQReply Node: Reply to ReplyToQ Automatically →](#topic-158)
+**Next:** [MQReply Node: Send Replies Using MQMD ReplyToQ →](#topic-158)

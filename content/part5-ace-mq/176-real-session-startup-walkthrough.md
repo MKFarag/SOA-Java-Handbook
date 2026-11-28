@@ -1,17 +1,17 @@
 ---
 id: topic-176
 slug: real-session-startup-walkthrough
-topicNumber: 176
-title: "Real Session Startup Walkthrough (MQ + ACE)"
+topicNumber: 136
+title: "Start and Stop IBM MQ and ACE in Sequence (strmqm, mqsistart)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 41
-sectionTitle: 'Integration Node & Server Commands'
+sectionNumber: 1
+sectionTitle: 'ACE & MQ Architecture & Environment'
 versionBadge: 'ACE 12.0 / MQ 9.4'
 difficulty: Beginner
 readingTime: 3 min read
 shortDescription: "Copy-paste startup sequence from zero to running Queue Manager, Integration Node, Integration Server, and queue test."
-object: "Startup Sequence"
-action: "Start Full Stack"
+object: "MQ & ACE Runtime"
+action: "Start & Stop Stack"
 commandName: "strmqm & mqsistart"
 synonyms:
   - "start ace and mq from scratch"
@@ -19,9 +19,9 @@ synonyms:
   - "startup sequence mq ace"
 ---
 
-# Real Session Startup Walkthrough (MQ + ACE)
+# Start and Stop IBM MQ and ACE in Sequence (strmqm, mqsistart)
 
-Opening your laptop after a reboot? Here is the exact **order of commands** to verify IBM MQ and ACE are healthy and start your Integration Node.
+Start IBM MQ Queue Managers before ACE Integration Nodes, and stop ACE before MQ so in-flight transactions commit cleanly.
 
 ---
 
@@ -69,4 +69,4 @@ BIP8071I: Successful command completion.
 
 ---
 
-**Next:** [mqsilist: Inspect Nodes, Servers & Flows →](#topic-177)
+**Next Section — ACE Toolkit, Applications, Libraries & Policies:** [Launch ACE Toolkit and Configure a Workspace →](#topic-131)

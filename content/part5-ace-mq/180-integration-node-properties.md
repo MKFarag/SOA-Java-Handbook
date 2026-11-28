@@ -1,11 +1,11 @@
 ---
 id: topic-180
 slug: integration-node-properties
-topicNumber: 180
-title: "Read Node & Flow Properties (mqsireportproperties)"
+topicNumber: 179
+title: "Inspect Runtime Properties (mqsireportproperties)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 41
-sectionTitle: 'Integration Node & Server Commands'
+sectionNumber: 7
+sectionTitle: 'Integration Nodes & Integration Servers'
 versionBadge: 'ACE 12.0'
 difficulty: Intermediate
 readingTime: 2 min read
@@ -20,7 +20,7 @@ synonyms:
   - "read node properties"
 ---
 
-# Read Node & Flow Properties (mqsireportproperties)
+# Inspect Runtime Properties (mqsireportproperties)
 
 **`mqsireportproperties`** lets you inspect live ACE configuration settings such as embedded HTTP ports, JVM heap limits, or broker registry parameters.
 
@@ -55,8 +55,8 @@ BIP8071I: Successful command completion.
 ---
 
 > [!TIP]
-> Always run `mqsireportproperties ... -a` right **before** and **after** running `mqsichangeproperties` so you copy the exact property key name and verify your update stuck!
+> Always run `mqsireportproperties ... -a` right **before** and **after** running [`mqsichangeproperties`](#topic-181) so you copy the exact property key name and verify your update stuck!
 
 ---
 
-**Next:** [Change Properties Live (mqsichangeproperties) →](#topic-181)
+**Next:** [Modify Runtime Properties (mqsichangeproperties) →](#topic-181)

@@ -1,16 +1,16 @@
 ---
 id: topic-185
 slug: mqsideleteexecutiongroup
-topicNumber: 185
-title: "mqsideleteexecutiongroup: Remove a Server"
+topicNumber: 184
+title: "Delete a Managed Integration Server (mqsideleteexecutiongroup)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 41
-sectionTitle: 'Integration Node & Server Commands'
+sectionNumber: 7
+sectionTitle: 'Integration Nodes & Integration Servers'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Permanently delete a managed Integration Server and all apps deployed inside it from an Integration Node."
-object: "Managed Server"
+object: "Managed Integration Server"
 action: "Delete Server"
 commandName: "mqsideleteexecutiongroup"
 synonyms:
@@ -19,7 +19,7 @@ synonyms:
   - "remove execution group"
 ---
 
-# mqsideleteexecutiongroup: Remove a Server
+# Delete a Managed Integration Server (mqsideleteexecutiongroup)
 
 Use **`mqsideleteexecutiongroup`** to remove an unused Integration Server from an Integration Node.
 
@@ -48,4 +48,4 @@ BIP8071I: Successful command completion.
 
 ---
 
-**Next:** [Independent Integration Server (mqsicreateworkdir) →](#topic-186)
+**Next:** [Create and Run an Independent Integration Server (mqsicreateworkdir, IntegrationServer) →](#topic-186)

@@ -1,17 +1,17 @@
 ---
 id: topic-148
 slug: flow-patterns-cheat-sheet
-topicNumber: 148
-title: "5 Flow Patterns & HTTP vs MQ vs File"
+topicNumber: 151
+title: "Common Message Flow Patterns and Transport Selection (HTTP vs MQ vs File)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 38
-sectionTitle: 'ACE Message Flows'
+sectionNumber: 3
+sectionTitle: 'Message Flows & Execution Model'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Learn the 5 real-world ACE flow patterns and pick between HTTP, IBM MQ, and File transport."
 object: "Flow Patterns"
-action: "Choose Pattern"
+action: "Select Pattern & Transport"
 commandName: "HTTP vs MQ vs File"
 synonyms:
   - "http vs mq vs file"
@@ -19,7 +19,7 @@ synonyms:
   - "5 flow patterns"
   - "sync vs async flow"
 ---
-# 5 Flow Patterns & HTTP vs MQ vs File
+# Common Message Flow Patterns and Transport Selection (HTTP vs MQ vs File)
 
 Almost every production ACE integration is a variation of one of these **5 simple patterns**.
 
@@ -45,9 +45,6 @@ Almost every production ACE integration is a variation of one of these **5 simpl
 | Zero message loss if target is down? | Needs caller retry | **Yes** (persistent queues + rollback) | Stored on disk |
 | Huge nightly batch dump? | No | Only record-by-record | **Yes** |
 
-> [!TIP]
-> Start small: pick **Pattern 1** (`MQInput -> Compute -> MQOutput`) or **Pattern 2** (`HTTPInput -> Mapping -> HTTPReply`) when testing ACE for the first time.
-
 ---
 
-**Next Section — App Connect Nodes:** [Mapping vs Compute vs JavaCompute: Which Node? →](#topic-149)
+**Next Section — Transformation, Routing & Flow Control Nodes:** [Choose a Transformation Node (Mapping vs Compute vs JavaCompute) →](#topic-149)

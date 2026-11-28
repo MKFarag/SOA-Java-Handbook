@@ -13,7 +13,7 @@
           {
             "topicId": "topic-167",
             "slug": "what-is-ibm-mq-vs-ace",
-            "title": "What Is IBM MQ vs ACE?",
+            "title": "IBM MQ vs App Connect Enterprise (Roles & Responsibilities)",
             "part": "Part 5: ACE & MQ"
           }
         ]
@@ -25,7 +25,7 @@
           {
             "topicId": "topic-199",
             "slug": "crtmqm-create-queue-manager",
-            "title": "crtmqm: Create a Queue Manager",
+            "title": "Create a Queue Manager (crtmqm)",
             "part": "Part 5: ACE & MQ"
           }
         ]
@@ -37,7 +37,7 @@
           {
             "topicId": "topic-202",
             "slug": "define-qlocal-create-queue",
-            "title": "DEFINE QLOCAL: Create a Local Queue",
+            "title": "Create Local Queues (DEFINE QLOCAL)",
             "part": "Part 5: ACE & MQ"
           }
         ]
@@ -49,7 +49,7 @@
           {
             "topicId": "topic-135",
             "slug": "create-first-application",
-            "title": "Create Your First Application",
+            "title": "Create an ACE Application Project",
             "part": "Part 5: ACE & MQ"
           }
         ],
@@ -84,7 +84,7 @@
           {
             "topicId": "topic-154",
             "slug": "mq-nodes-overview",
-            "title": "MQ Nodes Overview (Input, Output, Get, Reply)",
+            "title": "IBM MQ Nodes Comparison (MQInput, MQOutput, MQGet, MQReply)",
             "part": "Part 5: ACE & MQ"
           }
         ],
@@ -140,13 +140,13 @@
           {
             "topicId": "topic-168",
             "slug": "link-node-to-queue-manager",
-            "title": "Link an Integration Node to a Queue Manager (-q)",
+            "title": "Associate an Integration Node with a Queue Manager (mqsicreatebroker -q)",
             "part": "Part 5: ACE & MQ"
           },
           {
             "topicId": "topic-178",
             "slug": "mqsicreatebroker-and-mqsideletebroker",
-            "title": "mqsicreatebroker & mqsideletebroker",
+            "title": "Create and Delete Integration Nodes (mqsicreatebroker, mqsideletebroker)",
             "part": "Part 5: ACE & MQ"
           }
         ]
@@ -159,7 +159,7 @@
           {
             "topicId": "topic-188",
             "slug": "bar-packaging-and-ibmint",
-            "title": "BAR Packaging (Toolkit & ibmint package)",
+            "title": "Package Applications into BAR Files (Toolkit & ibmint package)",
             "part": "Part 5: ACE & MQ"
           }
         ]
@@ -172,13 +172,13 @@
           {
             "topicId": "topic-168",
             "slug": "link-node-to-queue-manager",
-            "title": "Link an Integration Node to a Queue Manager (-q)",
+            "title": "Associate an Integration Node with a Queue Manager (mqsicreatebroker -q)",
             "part": "Part 5: ACE & MQ"
           },
           {
             "topicId": "topic-178",
             "slug": "mqsicreatebroker-and-mqsideletebroker",
-            "title": "mqsicreatebroker & mqsideletebroker",
+            "title": "Create and Delete Integration Nodes (mqsicreatebroker, mqsideletebroker)",
             "part": "Part 5: ACE & MQ"
           }
         ]
@@ -211,7 +211,7 @@
           {
             "topicId": "topic-139",
             "slug": "policy-projects-and-packaging-rules",
-            "title": "Policy Projects & Packaging Decisions",
+            "title": "Policy Projects and Resource Packaging Rules",
             "part": "Part 5: ACE & MQ"
           }
         ]
@@ -224,7 +224,7 @@
           {
             "topicId": "topic-139",
             "slug": "policy-projects-and-packaging-rules",
-            "title": "Policy Projects & Packaging Decisions",
+            "title": "Policy Projects and Resource Packaging Rules",
             "part": "Part 5: ACE & MQ"
           }
         ],
@@ -242,15 +242,15 @@
         "text": "Add the policy to the `MQInput` and `MQOutput` nodes using this format:",
         "links": [
           {
-            "topicId": "topic-155",
-            "slug": "mqinput-node",
-            "title": "MQInput Node: Start a Flow from a Queue",
+            "topicId": "topic-154",
+            "slug": "mq-nodes-overview",
+            "title": "IBM MQ Nodes Comparison (MQInput, MQOutput, MQGet, MQReply)",
             "part": "Part 5: ACE & MQ"
           },
           {
             "topicId": "topic-156",
             "slug": "mqoutput-node",
-            "title": "MQOutput Node: Put a Message on a Queue",
+            "title": "MQOutput Node: Send Messages to Static or Dynamic Queues",
             "part": "Part 5: ACE & MQ"
           }
         ],
@@ -270,13 +270,13 @@
           {
             "topicId": "topic-188",
             "slug": "bar-packaging-and-ibmint",
-            "title": "BAR Packaging (Toolkit & ibmint package)",
+            "title": "Package Applications into BAR Files (Toolkit & ibmint package)",
             "part": "Part 5: ACE & MQ"
           },
           {
             "topicId": "topic-139",
             "slug": "policy-projects-and-packaging-rules",
-            "title": "Policy Projects & Packaging Decisions",
+            "title": "Policy Projects and Resource Packaging Rules",
             "part": "Part 5: ACE & MQ"
           }
         ]

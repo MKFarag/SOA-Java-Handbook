@@ -1,28 +1,29 @@
 ---
 id: topic-175
 slug: fix-mqsi-command-not-recognized
-topicNumber: 175
-title: "Fix: 'mqsi' Is Not Recognized as a Command"
+topicNumber: 135
+title: "Resolve 'mqsi' Command Not Recognized Errors"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 41
-sectionTitle: 'Integration Node & Server Commands'
+sectionNumber: 1
+sectionTitle: 'ACE & MQ Architecture & Environment'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Solve 'mqsilist is not recognized' or 'command not found' when running ACE commands outside the IBM Console."
-object: "CLI Error"
-action: "Fix PATH"
-commandName: "mqsi not recognized"
+object: "ACE CLI PATH"
+action: "Troubleshoot CLI"
+commandName: "mqsiprofile"
 synonyms:
   - "mqsilist is not recognized"
   - "mqsistart command not found"
   - "powershell mqsiprofile"
   - "path fix ace"
+  - "mqsi not recognized"
 ---
 
-# Fix: 'mqsi' Is Not Recognized as a Command
+# Resolve 'mqsi' Command Not Recognized Errors
 
-If typing `mqsilist` gives `'mqsilist' is not recognized as an internal or external command` (Windows) or `command not found` (Linux), nothing is broken — **`mqsiprofile` just isn't loaded in that terminal tab yet**.
+If typing `mqsilist` gives `'mqsilist' is not recognized as an internal or external command` (Windows) or `command not found` (Linux), nothing is broken — **[`mqsiprofile`](#topic-174) just isn't loaded in that terminal tab yet**.
 
 ---
 
@@ -57,4 +58,4 @@ BIP8071I: Successful command completion.
 
 ---
 
-**Next:** [Real Session Startup Walkthrough (MQ + ACE) →](#topic-176)
+**Next:** [Start and Stop IBM MQ and ACE in Sequence (strmqm, mqsistart) →](#topic-176)

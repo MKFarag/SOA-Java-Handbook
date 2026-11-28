@@ -1,25 +1,25 @@
 ---
 id: topic-167
 slug: what-is-ibm-mq-vs-ace
-topicNumber: 167
-title: "What Is IBM MQ vs ACE?"
+topicNumber: 132
+title: "IBM MQ vs App Connect Enterprise (Roles & Responsibilities)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 40
-sectionTitle: 'IBM MQ Messaging'
+sectionNumber: 1
+sectionTitle: 'ACE & MQ Architecture & Environment'
 versionBadge: 'ACE 12.0 / MQ 9.4'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Understand the clear split between IBM MQ (reliable mailboxes & queues) and ACE (logic, mapping & routing)."
 object: "IBM MQ vs ACE"
 action: "Compare Roles"
-commandName: "MQ vs ACE"
+commandName: "IBM MQ vs ACE"
 synonyms:
   - "ibm mq vs ace"
   - "what is queue manager"
   - "mq explorer"
   - "difference between mq and ace"
 ---
-# What Is IBM MQ vs ACE?
+# IBM MQ vs App Connect Enterprise (Roles & Responsibilities)
 
 **IBM MQ** and **IBM App Connect Enterprise (ACE)** are two separate products designed to work together like a **post office** and a **processing office**.
 
@@ -27,7 +27,7 @@ synonyms:
 
 ---
 
-## Simple Analogy
+## Role Comparison
 
 | Product | Analogy | Actual Job | Never Does |
 | :--- | :--- | :--- | :--- |
@@ -44,4 +44,4 @@ However, as soon as you use **`MQInput`**, **`MQOutput`**, **`MQGet`**, **`MQRep
 
 ---
 
-**Next:** [Link an Integration Node to a Queue Manager (-q) →](#topic-168)
+**Next:** [ACE & IBM MQ Terminology Glossary →](#topic-134)

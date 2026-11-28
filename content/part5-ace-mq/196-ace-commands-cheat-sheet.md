@@ -1,25 +1,25 @@
 ---
 id: topic-196
 slug: ace-commands-cheat-sheet
-topicNumber: 196
-title: "ACE Commands Quick Cheat Sheet"
+topicNumber: 192
+title: "ACE CLI Commands Quick Reference"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 41
-sectionTitle: 'Integration Node & Server Commands'
+sectionNumber: 8
+sectionTitle: 'BAR Packaging, Deployment & Runtime Control'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "One-page copy-paste reference for every daily ACE CLI command covering Nodes, Servers, BARs, Flows, and Trace."
-object: "ACE CLI Cheat Sheet"
-action: "Quick Lookup"
-commandName: "ACE CLI Cheat Sheet"
+object: "ACE CLI"
+action: "Command Lookup"
+commandName: "ACE CLI Reference"
 synonyms:
   - "ace commands cheat sheet"
   - "mqsi commands list"
   - "ibmint commands"
 ---
 
-# ACE Commands Quick Cheat Sheet
+# ACE CLI Commands Quick Reference
 
 All essential ACE 12 commands on one page — replace `<IntegrationNodeName>` with your Node name, `<IntegrationServerName>` with your Server name, or swap `<IntegrationNodeName> -e <IntegrationServerName>` for `-i localhost -p 7600` on an Independent Server.
 
@@ -47,4 +47,4 @@ All essential ACE 12 commands on one page — replace `<IntegrationNodeName>` wi
 
 ---
 
-**Next Section — IBM MQ Commands:** [runmqsc: The Interactive MQ Admin Shell →](#topic-197)
+**Next Section — IBM MQ Queue Managers & Queues:** [IBM MQ Core Object Types (Queue Manager, Queue, Listener, Channel) →](#topic-198)

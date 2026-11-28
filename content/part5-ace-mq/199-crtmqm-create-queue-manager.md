@@ -1,11 +1,11 @@
 ---
 id: topic-199
 slug: crtmqm-create-queue-manager
-topicNumber: 199
-title: "crtmqm: Create a Queue Manager"
+topicNumber: 195
+title: "Create a Queue Manager (crtmqm)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 42
-sectionTitle: 'IBM MQ Commands'
+sectionNumber: 9
+sectionTitle: 'IBM MQ Queue Managers & Queues'
 versionBadge: 'IBM MQ 9.4'
 difficulty: Beginner
 readingTime: 2 min read
@@ -20,7 +20,7 @@ synonyms:
   - "circular vs linear logging mq"
 ---
 
-# crtmqm: Create a Queue Manager
+# Create a Queue Manager (crtmqm)
 
 **`crtmqm`** creates a brand-new Queue Manager directory, recovery logs, and system queues (`SYSTEM.*`).
 
@@ -63,4 +63,4 @@ Setup completed.
 
 ---
 
-**Next:** [strmqm, endmqm & dltmqm: Start, Stop & Delete →](#topic-200)
+**Next:** [Start, Stop, and Delete Queue Managers (strmqm, endmqm, dltmqm) →](#topic-200)

@@ -1,18 +1,18 @@
 ---
 id: topic-171
 slug: qmgr-name-vs-policy-decision
-topicNumber: 171
+topicNumber: 175
 title: "Queue Manager Name vs MQEndpoint Policy"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 40
-sectionTitle: 'IBM MQ Messaging'
+sectionNumber: 6
+sectionTitle: 'ACE–IBM MQ Connectivity'
 versionBadge: 'ACE 12.0 / MQ 9.4'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Quick decision matrix comparing direct QMGR connection on the node against an MQEndpoint policy."
-object: "Connection Strategy"
-action: "Choose Method"
-commandName: "QMGR Name vs Policy"
+object: "MQ Connection Strategy"
+action: "Compare Options"
+commandName: "Direct QMGR vs MQEndpoint Policy"
 synonyms:
   - "queue manager name vs mqendpoint policy"
   - "when to use mqendpoint"
@@ -20,7 +20,7 @@ synonyms:
 ---
 # Queue Manager Name vs MQEndpoint Policy
 
-Confused whether to type the Queue Manager name directly on the node or set up a Policy Project? Pick using this table.
+Compare direct Queue Manager properties on MQ nodes against externalized `MQEndpoint` policies.
 
 ---
 
@@ -42,4 +42,4 @@ Confused whether to type the Queue Manager name directly on the node or set up a
 
 ---
 
-**Next:** [Local Bindings vs Remote MQ Client Mode →](#topic-172)
+**Next Section — Integration Nodes & Integration Servers:** [Create and Delete Integration Nodes (mqsicreatebroker, mqsideletebroker) →](#topic-178)

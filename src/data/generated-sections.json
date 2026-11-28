@@ -418,15 +418,27 @@
     ]
   },
   {
-    "sectionNumber": 37,
-    "title": "ACE Toolkit & Packaging",
+    "sectionNumber": 1,
+    "title": "ACE & MQ Architecture & Environment",
     "part": "Part 5: ACE & MQ",
-    "description": "Open IBM App Connect Enterprise Toolkit for the first time, pick a workspace folder, and reach the main workbench.",
+    "description": "Core ACE runtime hierarchy, IBM MQ vs ACE role boundaries, terminology glossary, CLI environment initialization, and startup sequence.",
+    "topicIds": [
+      "topic-133",
+      "topic-167",
+      "topic-134",
+      "topic-174",
+      "topic-175",
+      "topic-176"
+    ]
+  },
+  {
+    "sectionNumber": 2,
+    "title": "ACE Toolkit, Applications, Libraries & Policies",
+    "part": "Part 5: ACE & MQ",
+    "description": "ACE Toolkit workspace and panels, Application containers, Static vs Shared Libraries, reusable Subflows, and Policy Projects.",
     "topicIds": [
       "topic-131",
       "topic-132",
-      "topic-133",
-      "topic-134",
       "topic-135",
       "topic-136",
       "topic-137",
@@ -435,33 +447,45 @@
     ]
   },
   {
-    "sectionNumber": 38,
-    "title": "ACE Message Flows",
+    "sectionNumber": 3,
+    "title": "Message Flows & Execution Model",
     "part": "Part 5: ACE & MQ",
-    "description": "Understand what a Message Flow is: an event-driven visual pipeline triggered by incoming messages.",
+    "description": "Message flow structure, wiring, message lifecycle and transactions, node terminals, message domains, error handling, Flow Exerciser, and design patterns.",
     "topicIds": [
       "topic-140",
       "topic-141",
       "topic-142",
       "topic-143",
       "topic-144",
-      "topic-145",
       "topic-146",
-      "topic-147",
+      "topic-145",
       "topic-148"
     ]
   },
   {
-    "sectionNumber": 39,
-    "title": "App Connect Nodes",
+    "sectionNumber": 4,
+    "title": "Transformation, Routing & Flow Control Nodes",
     "part": "Part 5: ACE & MQ",
-    "description": "Quick decision table for choosing between Mapping, Compute (ESQL), and JavaCompute in App Connect Enterprise.",
+    "description": "Mapping, Compute, JavaCompute, ResetContentDescriptor, Route/Filter, RouteToLabel, FlowOrder, TryCatch/Throw/Trace, and Aggregation nodes.",
     "topicIds": [
       "topic-149",
       "topic-150",
       "topic-151",
       "topic-152",
       "topic-153",
+      "topic-163",
+      "topic-164",
+      "topic-147",
+      "topic-165",
+      "topic-166"
+    ]
+  },
+  {
+    "sectionNumber": 5,
+    "title": "Transport & Integration Nodes (MQ, HTTP & File)",
+    "part": "Part 5: ACE & MQ",
+    "description": "IBM MQ nodes (MQInput, MQOutput, MQGet, MQReply), HTTP/REST nodes (HTTPInput, HTTPReply, HTTPRequest), and File nodes (FileInput, FileOutput, FileRead).",
+    "topicIds": [
       "topic-154",
       "topic-155",
       "topic-156",
@@ -470,40 +494,31 @@
       "topic-159",
       "topic-160",
       "topic-161",
-      "topic-162",
-      "topic-163",
-      "topic-164",
-      "topic-165",
-      "topic-166"
+      "topic-162"
     ]
   },
   {
-    "sectionNumber": 40,
-    "title": "IBM MQ Messaging",
+    "sectionNumber": 6,
+    "title": "ACE–IBM MQ Connectivity",
     "part": "Part 5: ACE & MQ",
-    "description": "Understand the clear split between IBM MQ (reliable mailboxes & queues) and ACE (logic, mapping & routing).",
+    "description": "Local Bindings vs Remote Client transport modes, linking Integration Nodes with -q, direct Queue Manager connections, and MQEndpoint policies.",
     "topicIds": [
-      "topic-167",
+      "topic-172",
       "topic-168",
       "topic-169",
       "topic-170",
-      "topic-171",
-      "topic-172",
-      "topic-173"
+      "topic-171"
     ]
   },
   {
-    "sectionNumber": 41,
-    "title": "Integration Node & Server Commands",
+    "sectionNumber": 7,
+    "title": "Integration Nodes & Integration Servers",
     "part": "Part 5: ACE & MQ",
-    "description": "Load the IBM App Connect Enterprise environment with mqsiprofile (or open the ACE Console) before running any mqsi command.",
+    "description": "Create, start, stop, inspect, and configure Integration Nodes, Managed Integration Servers, Independent Integration Servers, and server.conf.yaml.",
     "topicIds": [
-      "topic-174",
-      "topic-175",
-      "topic-176",
-      "topic-177",
       "topic-178",
       "topic-179",
+      "topic-177",
       "topic-180",
       "topic-181",
       "topic-182",
@@ -511,26 +526,31 @@
       "topic-184",
       "topic-185",
       "topic-186",
-      "topic-187",
+      "topic-187"
+    ]
+  },
+  {
+    "sectionNumber": 8,
+    "title": "BAR Packaging, Deployment & Runtime Control",
+    "part": "Part 5: ACE & MQ",
+    "description": "Build BAR archives, inspect and override BAR properties, deploy and remove applications, control flows, reload servers, and ACE CLI quick reference.",
+    "topicIds": [
       "topic-188",
       "topic-189",
       "topic-190",
       "topic-191",
       "topic-192",
-      "topic-193",
-      "topic-194",
-      "topic-195",
       "topic-196"
     ]
   },
   {
-    "sectionNumber": 42,
-    "title": "IBM MQ Commands",
+    "sectionNumber": 9,
+    "title": "IBM MQ Queue Managers & Queues",
     "part": "Part 5: ACE & MQ",
-    "description": "Open runmqsc to create queues, check queue depth, start listeners, and configure channels inside an IBM MQ Queue Manager.",
+    "description": "Core MQ objects, runmqsc administration, Queue Manager lifecycle commands, and creating, altering, clearing, monitoring, and protecting local queues.",
     "topicIds": [
-      "topic-197",
       "topic-198",
+      "topic-197",
       "topic-199",
       "topic-200",
       "topic-201",
@@ -538,22 +558,29 @@
       "topic-203",
       "topic-204",
       "topic-205",
-      "topic-206",
+      "topic-206"
+    ]
+  },
+  {
+    "sectionNumber": 10,
+    "title": "IBM MQ Networking, Security & Message Testing",
+    "part": "Part 5: ACE & MQ",
+    "description": "TCP listeners, SVRCONN client channels, CHLAUTH and setmqaut security, amqsput/amqsget/amqsbcg testing tools, and IBM MQ CLI quick reference.",
+    "topicIds": [
       "topic-207",
       "topic-208",
       "topic-209",
       "topic-210",
       "topic-211",
       "topic-212",
-      "topic-213",
       "topic-214"
     ]
   },
   {
-    "sectionNumber": 43,
-    "title": "SQL Server & Database Setup",
+    "sectionNumber": 11,
+    "title": "Database Connectivity (SQL Server, ODBC & JDBC)",
     "part": "Part 5: ACE & MQ",
-    "description": "Know when ACE needs an ODBC Data Source (Compute, Database, Filter) versus a JDBC Providers Policy (Mapping, JavaCompute).",
+    "description": "Choosing ODBC vs JDBC in ACE, Windows 64-bit ODBC DSN and Linux odbc.ini setup, mqsisetdbparms credentials, mqsicvp verification, and JDBCProviders.",
     "topicIds": [
       "topic-215",
       "topic-216",
@@ -562,12 +589,17 @@
     ]
   },
   {
-    "sectionNumber": 44,
-    "title": "BIP Codes Reference",
+    "sectionNumber": 12,
+    "title": "Monitoring, Tracing & Troubleshooting",
     "part": "Part 5: ACE & MQ",
-    "description": "Instant plain-English guide to every common IBM ACE BIP info and error code grouped by what you were doing when you saw it.",
+    "description": "ACE Web UI monitoring, User/Service trace capture and log formatting, BIP error code lookup, MQRC connection reason codes, and AMQERR01.LOG analysis.",
     "topicIds": [
-      "topic-219"
+      "topic-195",
+      "topic-193",
+      "topic-194",
+      "topic-219",
+      "topic-173",
+      "topic-213"
     ]
   },
   {

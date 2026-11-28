@@ -1,18 +1,18 @@
 ---
 id: topic-208
 slug: mq-server-connection-channels
-topicNumber: 208
-title: "MQ Channels: Server-Connection Channel (SVRCONN)"
+topicNumber: 204
+title: "Create and Monitor Server-Connection Channels (DEFINE CHANNEL(SVRCONN))"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 42
-sectionTitle: 'IBM MQ Commands'
+sectionNumber: 10
+sectionTitle: 'IBM MQ Networking, Security & Message Testing'
 versionBadge: 'IBM MQ 9.4'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Create a SVRCONN channel for remote ACE MQEndpoint policies, Java apps, and MQ Explorer clients."
 object: "SVRCONN Channel"
-action: "Define Client Channel"
-commandName: "DEFINE CHANNEL(SVRCONN)"
+action: "Define & Monitor"
+commandName: "DEFINE CHANNEL(SVRCONN) & DISPLAY CHSTATUS"
 synonyms:
   - "svrconn channel"
   - "define channel chlname svrconn"
@@ -20,7 +20,7 @@ synonyms:
   - "client connection channel mq"
 ---
 
-# MQ Channels: Server-Connection Channel (SVRCONN)
+# Create and Monitor Server-Connection Channels (DEFINE CHANNEL(SVRCONN))
 
 Once port `1414` is open, remote ACE client flows and apps enter the Queue Manager through a **Server-Connection (`SVRCONN`) channel**.
 
@@ -49,7 +49,7 @@ AMQ8014I: IBM MQ channel created.
 
 ## How ACE Uses This Channel
 
-In your ACE `MQEndpoint` policy (or client properties), enter **exact matching values**:
+In your ACE [`MQEndpoint` policy](#topic-170) (or client properties), enter **exact matching values**:
 - **Queue manager name:** `<QueueManagerName>`
 - **Host:** `<HostName>`
 - **Port:** `1414` *(from `<ListenerName>`)*
@@ -57,4 +57,4 @@ In your ACE `MQEndpoint` policy (or client properties), enter **exact matching v
 
 ---
 
-**Next:** [Channel Security & CHLAUTH Basics →](#topic-209)
+**Next:** [Configure MQ Channel Authentication and Permissions (CHLAUTH, CONNAUTH, setmqaut) →](#topic-209)

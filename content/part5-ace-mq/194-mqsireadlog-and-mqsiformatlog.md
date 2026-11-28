@@ -1,16 +1,16 @@
 ---
 id: topic-194
 slug: mqsireadlog-and-mqsiformatlog
-topicNumber: 194
-title: "mqsireadlog & mqsiformatlog: Read Trace Logs"
+topicNumber: 216
+title: "Extract and Format ACE Trace Logs (mqsireadlog, mqsiformatlog)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 41
-sectionTitle: 'Integration Node & Server Commands'
+sectionNumber: 12
+sectionTitle: 'Monitoring, Tracing & Troubleshooting'
 versionBadge: 'ACE 12.0'
 difficulty: Intermediate
 readingTime: 2 min read
 shortDescription: "Export binary trace buffers into raw XML with mqsireadlog and convert them into human-readable text with mqsiformatlog."
-object: "Trace Log Reader"
+object: "Trace Logs"
 action: "Extract & Format"
 commandName: "mqsireadlog & mqsiformatlog"
 synonyms:
@@ -20,7 +20,7 @@ synonyms:
   - "read user trace ace"
 ---
 
-# mqsireadlog & mqsiformatlog: Read Trace Logs
+# Extract and Format ACE Trace Logs (mqsireadlog, mqsiformatlog)
 
 ACE stores trace logs internally in compact binary/XML format. To actually read them like plain English, run **two quick commands back-to-back**: `mqsireadlog` -> `mqsiformatlog`.
 
@@ -53,4 +53,4 @@ mqsiformatlog -i <TraceXmlPath> -o <TraceTxtPath>
 
 ---
 
-**Next:** [ACE Web User Interface & REST Admin Port →](#topic-195)
+**Next:** [ACE BIP Info and Error Codes Reference (mqsiexplain) →](#topic-219)

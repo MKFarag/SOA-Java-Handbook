@@ -1,25 +1,25 @@
 ---
 id: topic-142
 slug: life-of-one-message
-topicNumber: 142
-title: "Life of One Message Through a Flow"
+topicNumber: 146
+title: "Message Execution Lifecycle, Logical Trees, and Transactions"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 38
-sectionTitle: 'ACE Message Flows'
+sectionNumber: 3
+sectionTitle: 'Message Flows & Execution Model'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Trace what ACE does internally from the millisecond a message arrives to commit or rollback."
 object: "Message Execution"
 action: "Trace Lifecycle"
-commandName: "Message Tree & Commit"
+commandName: "Message Assembly & Transactions"
 synonyms:
   - "message lifecycle ace"
   - "message tree read only"
   - "transaction commit rollback"
   - "parser serializer"
 ---
-# Life of One Message Through a Flow
+# Message Execution Lifecycle, Logical Trees, and Transactions
 
 Understanding what ACE does inside a single flow run explains almost every beginner error around parsers, read-only trees, and lost messages.
 
@@ -45,4 +45,4 @@ Understanding what ACE does inside a single flow run explains almost every begin
 
 ---
 
-**Next:** [Terminals: In, Out, Failure & Catch →](#topic-143)
+**Next:** [Node Terminals: In, Out, Failure, Catch, and Alternate →](#topic-143)

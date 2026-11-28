@@ -1,18 +1,18 @@
 ---
 id: topic-203
 slug: display-queue-and-alter-qlocal
-topicNumber: 203
-title: "DISPLAY QUEUE & ALTER QLOCAL: Inspect & Edit"
+topicNumber: 199
+title: "Inspect and Modify Local Queues (DISPLAY QLOCAL, ALTER QLOCAL)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 42
-sectionTitle: 'IBM MQ Commands'
+sectionNumber: 9
+sectionTitle: 'IBM MQ Queue Managers & Queues'
 versionBadge: 'IBM MQ 9.4'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "List user queues, check current queue depth (CURDEPTH), enable/disable PUT/GET, and raise MAXDEPTH with ALTER QLOCAL."
-object: "Queue Inspection"
-action: "Inspect & Alter"
-commandName: "DISPLAY QUEUE & ALTER QLOCAL"
+object: "Local Queue"
+action: "Inspect & Modify"
+commandName: "DISPLAY QLOCAL & ALTER QLOCAL"
 synonyms:
   - "display qlocal"
   - "alter qlocal"
@@ -20,7 +20,7 @@ synonyms:
   - "put disabled get enabled mq"
 ---
 
-# DISPLAY QUEUE & ALTER QLOCAL: Inspect & Edit
+# Inspect and Modify Local Queues (DISPLAY QLOCAL, ALTER QLOCAL)
 
 Use **`DISPLAY QLOCAL`** to list queues or read settings (including how many messages are currently sitting inside with **`CURDEPTH`**), and **`ALTER QLOCAL`** to change properties on the fly.
 
@@ -63,4 +63,4 @@ AMQ8409I: Display Queue details.
 
 ---
 
-**Next:** [CLEAR QLOCAL & DELETE QLOCAL: Empty or Remove →](#topic-204)
+**Next:** [Clear and Delete Local Queues (CLEAR QLOCAL, DELETE QLOCAL) →](#topic-204)

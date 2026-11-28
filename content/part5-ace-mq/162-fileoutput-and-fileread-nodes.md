@@ -1,16 +1,16 @@
 ---
 id: topic-162
 slug: fileoutput-and-fileread-nodes
-topicNumber: 162
-title: "FileOutput & FileRead: Write or Read Files"
+topicNumber: 170
+title: "FileOutput and FileRead Nodes: Write and Read Files"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 39
-sectionTitle: 'App Connect Nodes'
+sectionNumber: 5
+sectionTitle: 'Transport & Integration Nodes (MQ, HTTP & File)'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Write flow messages to disk with FileOutput (plus Finish File) or read a file mid-flow with FileRead."
-object: "FileOutput & FileRead"
+object: "File Nodes"
 action: "Write & Read Files"
 commandName: "FileOutput & FileRead"
 synonyms:
@@ -19,7 +19,7 @@ synonyms:
   - "finish file terminal"
   - "write file in ace"
 ---
-# FileOutput & FileRead: Write or Read Files
+# FileOutput and FileRead Nodes: Write and Read Files
 
 Just like `MQOutput` and `MQGet` for queues, ACE gives you **`FileOutput`** to write files out and **`FileRead`** to read a lookup file mid-flow.
 
@@ -56,4 +56,4 @@ Need to read a static JSON config file or customer file **in the middle of an HT
 
 ---
 
-**Next:** [Route vs Filter: Split Messages by Content →](#topic-163)
+**Next Section — ACE–IBM MQ Connectivity:** [Local Bindings vs Remote MQ Client Mode →](#topic-172)

@@ -1,11 +1,11 @@
 ---
 id: topic-155
 slug: mqinput-node
-topicNumber: 155
+topicNumber: 163
 title: "MQInput Node: Start a Flow from a Queue"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 39
-sectionTitle: 'App Connect Nodes'
+sectionNumber: 5
+sectionTitle: 'Transport & Integration Nodes (MQ, HTTP & File)'
 versionBadge: 'ACE 12.0 / MQ 9.4'
 difficulty: Beginner
 readingTime: 2 min read
@@ -44,8 +44,8 @@ synonyms:
 2. `MQInput` picks it up immediately, parses `InputRoot.JSON.Data.orderId`, and passes it out of the `Out` terminal.
 
 > [!WARNING]
-> If `MQInput` reports `MQRC 2085 (MQRC_UNKNOWN_OBJECT_NAME)`, the queue name in **Basic -> Queue name** doesn't match any queue defined on that Queue Manager (queue names are case-sensitive on MQ!).
+> If `MQInput` reports `MQRC 2085 (MQRC_UNKNOWN_OBJECT_NAME)` (see [Troubleshoot IBM MQ Connection Reason Codes](#topic-173)), the queue name in **Basic -> Queue name** doesn't match any queue defined on that Queue Manager (queue names are case-sensitive on MQ!).
 
 ---
 
-**Next:** [MQOutput Node: Put a Message on a Queue →](#topic-156)
+**Next:** [MQOutput Node: Send Messages to Static or Dynamic Queues →](#topic-156)

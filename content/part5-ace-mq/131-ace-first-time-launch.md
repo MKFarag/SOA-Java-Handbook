@@ -1,29 +1,28 @@
 ---
 id: topic-131
 slug: ace-first-time-launch
-topicNumber: 131
-title: "First Time Opening ACE Toolkit"
+topicNumber: 137
+title: "Launch ACE Toolkit and Configure a Workspace"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 37
-sectionTitle: 'ACE Toolkit & Packaging'
+sectionNumber: 2
+sectionTitle: 'ACE Toolkit, Applications, Libraries & Policies'
+sectionDescription: "ACE Toolkit workspace and panels, Application containers, Static vs Shared Libraries, reusable Subflows, and Policy Projects."
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Open IBM App Connect Enterprise Toolkit for the first time, pick a workspace folder, and reach the main workbench."
 object: "ACE Toolkit"
 action: "Launch & Setup"
-commandName: "Workspace Launcher"
+commandName: "ACE Toolkit Workspace"
 synonyms:
   - "ace toolkit first time"
   - "workspace launcher"
   - "welcome screen"
   - "ibm app connect toolkit"
 ---
-# First Time Opening ACE Toolkit
+# Launch ACE Toolkit and Configure a Workspace
 
 IBM App Connect Enterprise (ACE) Toolkit is the desktop IDE where you draw message flows, map fields, and package apps to deploy.
-
-When you open it for the very first time, you only need two clicks to start building.
 
 ![ACE Toolkit Workspace Launcher asking you to pick a workspace folder](/images/ace/toolkit-workspace-launcher.png)
 
@@ -63,4 +62,4 @@ Click **Go to IBM App Connect Enterprise Toolkit** (or simply close the **Welcom
 
 ---
 
-**Next:** [The 4 Toolkit Panels You Actually Use →](#topic-132)
+**Next:** [ACE Toolkit Panels and Integration Development Perspective →](#topic-132)

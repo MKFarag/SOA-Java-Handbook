@@ -1,17 +1,17 @@
 ---
 id: topic-190
 slug: mqsideploy-command
-topicNumber: 190
-title: "mqsideploy: Deploy, List & Clean Flows"
+topicNumber: 189
+title: "Deploy and Remove BAR Applications (mqsideploy)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 41
-sectionTitle: 'Integration Node & Server Commands'
+sectionNumber: 8
+sectionTitle: 'BAR Packaging, Deployment & Runtime Control'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Deploy a .bar file from the CLI onto a managed server or an Independent Integration Server (or delete deployed apps)."
-object: "Deployment"
-action: "Deploy BAR"
+object: "BAR Deployment"
+action: "Deploy & Remove"
 commandName: "mqsideploy"
 synonyms:
   - "mqsideploy"
@@ -20,7 +20,7 @@ synonyms:
   - "mqsideploy independent server"
 ---
 
-# mqsideploy: Deploy, List & Clean Flows
+# Deploy and Remove BAR Applications (mqsideploy)
 
 **`mqsideploy`** pushes a `.bar` archive onto a running Integration Server (or removes existing apps cleanly).
 
@@ -62,4 +62,4 @@ BIP1092I: The integration node successfully processed the deployment request.
 
 ---
 
-**Next:** [mqsistartmsgflow & mqsistopmsgflow →](#topic-191)
+**Next:** [Start and Stop Message Flows and Applications (mqsistartmsgflow, mqsistopmsgflow) →](#topic-191)

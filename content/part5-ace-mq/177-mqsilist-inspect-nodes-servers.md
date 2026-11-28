@@ -1,17 +1,17 @@
 ---
 id: topic-177
 slug: mqsilist-inspect-nodes-servers
-topicNumber: 177
-title: "mqsilist: Inspect Nodes, Servers & Flows"
+topicNumber: 178
+title: "List and Inspect Integration Nodes, Servers, and Applications (mqsilist)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 41
-sectionTitle: 'Integration Node & Server Commands'
+sectionNumber: 7
+sectionTitle: 'Integration Nodes & Integration Servers'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "List all Integration Nodes, managed Integration Servers, deployed Applications, and live Message Flow statuses."
-object: "mqsilist"
-action: "Inspect Runtime"
+object: "Integration Node & Server"
+action: "List & Inspect"
 commandName: "mqsilist"
 synonyms:
   - "mqsilist"
@@ -20,7 +20,7 @@ synonyms:
   - "bip1284i bip1325i"
 ---
 
-# mqsilist: Inspect Nodes, Servers & Flows
+# List and Inspect Integration Nodes, Servers, and Applications (mqsilist)
 
 **`mqsilist`** is your status camera for ACE — run it with no flags for nodes, add a node name for servers, or drill all the way down to running flows.
 
@@ -63,4 +63,4 @@ BIP8071I: Successful command completion.
 
 ---
 
-**Next:** [mqsicreatebroker & mqsideletebroker →](#topic-178)
+**Next:** [Inspect Runtime Properties (mqsireportproperties) →](#topic-180)

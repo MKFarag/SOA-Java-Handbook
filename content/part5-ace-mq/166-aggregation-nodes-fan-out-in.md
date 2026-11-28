@@ -1,25 +1,25 @@
 ---
 id: topic-166
 slug: aggregation-nodes-fan-out-in
-topicNumber: 166
-title: "AggregateControl, Request & Reply: Fan-Out / Fan-In"
+topicNumber: 161
+title: "Aggregation Nodes (AggregateControl, Request, Reply): Fan-Out / Fan-In"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 39
-sectionTitle: 'App Connect Nodes'
+sectionNumber: 4
+sectionTitle: 'Transformation, Routing & Flow Control Nodes'
 versionBadge: 'ACE 12.0 / MQ 9.4'
 difficulty: Intermediate
 readingTime: 2 min read
 shortDescription: "Call 2 or more backend services in parallel and combine their replies into one message with Aggregation nodes."
 object: "Aggregation Nodes"
 action: "Fan-Out / Fan-In"
-commandName: "AggregateControl AggregateReply"
+commandName: "AggregateControl, AggregateRequest & AggregateReply"
 synonyms:
   - "aggregatecontrol"
   - "aggregaterequest"
   - "aggregatereply"
   - "fan out fan in ace"
 ---
-# AggregateControl, Request & Reply: Fan-Out / Fan-In
+# Aggregation Nodes (AggregateControl, Request, Reply): Fan-Out / Fan-In
 
 Suppose one customer order needs price data from **Inventory** AND risk data from **Fraud** — running them in **parallel** cuts total wait time in half. ACE does this across two tiny flows using the **3 Aggregation nodes**.
 
@@ -52,4 +52,4 @@ Suppose one customer order needs price data from **Inventory** AND risk data fro
 
 ---
 
-**Next Section — IBM MQ Messaging:** [What Is IBM MQ vs ACE? →](#topic-167)
+**Next Section — Transport & Integration Nodes (MQ, HTTP & File):** [IBM MQ Nodes Comparison (MQInput, MQOutput, MQGet, MQReply) →](#topic-154)

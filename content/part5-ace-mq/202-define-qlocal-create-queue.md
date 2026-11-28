@@ -1,11 +1,11 @@
 ---
 id: topic-202
 slug: define-qlocal-create-queue
-topicNumber: 202
-title: "DEFINE QLOCAL: Create a Local Queue"
+topicNumber: 198
+title: "Create Local Queues (DEFINE QLOCAL)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 42
-sectionTitle: 'IBM MQ Commands'
+sectionNumber: 9
+sectionTitle: 'IBM MQ Queue Managers & Queues'
 versionBadge: 'IBM MQ 9.4'
 difficulty: Beginner
 readingTime: 2 min read
@@ -20,7 +20,7 @@ synonyms:
   - "defpsist bothresh"
 ---
 
-# DEFINE QLOCAL: Create a Local Queue
+# Create Local Queues (DEFINE QLOCAL)
 
 Every queue your ACE `MQInput` or `MQOutput` node names **must exist on the Queue Manager** first. You can create queues either in **MQ Explorer** or with one command in **`runmqsc`**.
 
@@ -67,4 +67,4 @@ AMQ8006I: IBM MQ queue created.
 
 ---
 
-**Next:** [DISPLAY QUEUE & ALTER QLOCAL: Inspect & Edit →](#topic-203)
+**Next:** [Inspect and Modify Local Queues (DISPLAY QLOCAL, ALTER QLOCAL) →](#topic-203)

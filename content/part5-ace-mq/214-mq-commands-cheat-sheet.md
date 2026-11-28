@@ -1,25 +1,25 @@
 ---
 id: topic-214
 slug: mq-commands-cheat-sheet
-topicNumber: 214
-title: "IBM MQ Commands Cheat Sheet"
+topicNumber: 209
+title: "IBM MQ CLI Commands Quick Reference"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 42
-sectionTitle: 'IBM MQ Commands'
+sectionNumber: 10
+sectionTitle: 'IBM MQ Networking, Security & Message Testing'
 versionBadge: 'IBM MQ 9.4'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "One-page copy-paste reference for all IBM MQ OS commands, runmqsc object commands, and amqs sample testing tools."
-object: "MQ CLI Cheat Sheet"
-action: "Quick Lookup"
-commandName: "MQ Cheat Sheet"
+object: "IBM MQ CLI"
+action: "Command Lookup"
+commandName: "IBM MQ CLI Reference"
 synonyms:
   - "mq commands cheat sheet"
   - "runmqsc commands list"
   - "amqsput amqsget amqsbcg"
 ---
 
-# IBM MQ Commands Cheat Sheet
+# IBM MQ CLI Commands Quick Reference
 
 Replace `<QueueManagerName>` with your Queue Manager name and `<InputQueueName>` / `<OutputQueueName>` with your queue names.
 
@@ -57,4 +57,4 @@ Replace `<QueueManagerName>` with your Queue Manager name and `<InputQueueName>`
 
 ---
 
-**Next Section — SQL Server & Database Setup:** [ODBC vs JDBC in ACE: Which Database Setup Do You Need? →](#topic-215)
+**Next Section — Database Connectivity (SQL Server, ODBC & JDBC):** [ODBC vs JDBC in ACE and SQL Server Network Prerequisites →](#topic-215)

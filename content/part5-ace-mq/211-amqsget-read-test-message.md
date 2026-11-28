@@ -1,17 +1,17 @@
 ---
 id: topic-211
 slug: amqsget-read-test-message
-topicNumber: 211
-title: "amqsget: Read Messages & Empty a Queue"
+topicNumber: 207
+title: "Read and Consume Messages from an MQ Queue (amqsget)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 42
-sectionTitle: 'IBM MQ Commands'
+sectionNumber: 10
+sectionTitle: 'IBM MQ Networking, Security & Message Testing'
 versionBadge: 'IBM MQ 9.4'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Read and remove messages from an output queue cleanly using IBM's amqsget CLI tool."
 object: "MQ Sample Consumer"
-action: "Get Message"
+action: "Consume Messages"
 commandName: "amqsget"
 synonyms:
   - "amqsget"
@@ -20,7 +20,7 @@ synonyms:
   - "destructive get mq"
 ---
 
-# amqsget: Read Messages & Empty a Queue
+# Read and Consume Messages from an MQ Queue (amqsget)
 
 **`amqsget`** pulls every message off a queue, prints it to your screen, and **removes it permanently** (destructive GET).
 
@@ -51,4 +51,4 @@ Sample AMQSGET0 end
 
 ---
 
-**Next:** [amqsbcg: Peek at Messages Without Deleting →](#topic-212)
+**Next:** [Browse MQ Messages and MQMD Headers Non-Destructively (amqsbcg) →](#topic-212)

@@ -1,16 +1,16 @@
 ---
 id: topic-187
 slug: server-conf-yaml-configuration
-topicNumber: 187
-title: "Configure Servers with server.conf.yaml"
+topicNumber: 186
+title: "Configure Integration Servers with server.conf.yaml"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 41
-sectionTitle: 'Integration Node & Server Commands'
+sectionNumber: 7
+sectionTitle: 'Integration Nodes & Integration Servers'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Edit server.conf.yaml to set REST admin ports, HTTP listener ports, default Queue Manager, and JVM heap cleanly."
-object: "server.conf.yaml"
+object: "Server Configuration"
 action: "Configure YAML"
 commandName: "server.conf.yaml"
 synonyms:
@@ -20,7 +20,7 @@ synonyms:
   - "overrides server.conf.yaml"
 ---
 
-# Configure Servers with server.conf.yaml
+# Configure Integration Servers with server.conf.yaml
 
 Every ACE 12 Integration Server is configured through a clean, readable YAML file called **`server.conf.yaml`** (or `overrides/server.conf.yaml`).
 
@@ -54,4 +54,4 @@ ResourceManagers:
 
 ---
 
-**Next:** [BAR Packaging (Toolkit & ibmint package) →](#topic-188)
+**Next Section — BAR Packaging, Deployment & Runtime Control:** [Package Applications into BAR Files (Toolkit & ibmint package) →](#topic-188)

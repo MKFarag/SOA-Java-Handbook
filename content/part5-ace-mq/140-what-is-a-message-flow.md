@@ -1,17 +1,18 @@
 ---
 id: topic-140
 slug: what-is-a-message-flow
-topicNumber: 140
-title: "What Is a Message Flow (.msgflow)?"
+topicNumber: 144
+title: "Message Flow Architecture (.msgflow)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 38
-sectionTitle: 'ACE Message Flows'
+sectionNumber: 3
+sectionTitle: 'Message Flows & Execution Model'
+sectionDescription: "Message flow structure, wiring, message lifecycle and transactions, node terminals, message domains, error handling, Flow Exerciser, and design patterns."
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Understand what a Message Flow is: an event-driven visual pipeline triggered by incoming messages."
 object: "Message Flow"
-action: "Understand Flow"
+action: "Understand Structure"
 commandName: "Message Flow (.msgflow)"
 synonyms:
   - "what is message flow"
@@ -19,7 +20,7 @@ synonyms:
   - "flow canvas"
   - "outline view ace"
 ---
-# What Is a Message Flow (.msgflow)?
+# Message Flow Architecture (.msgflow)
 
 A **Message Flow (`.msgflow`)** is a visual assembly line inside an Application. It wakes up when a message arrives, runs each node along the wires you drew, and sends out the result.
 
@@ -50,4 +51,4 @@ A **Message Flow (`.msgflow`)** is a visual assembly line inside an Application.
 
 ---
 
-**Next:** [Create, Add Nodes, Wire & Save a Flow →](#topic-141)
+**Next:** [Create, Wire, and Save a Message Flow →](#topic-141)

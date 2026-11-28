@@ -1,11 +1,11 @@
 ---
 id: topic-181
 slug: mqsichangeproperties-guide
-topicNumber: 181
-title: "Change Properties Live (mqsichangeproperties)"
+topicNumber: 180
+title: "Modify Runtime Properties (mqsichangeproperties)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 41
-sectionTitle: 'Integration Node & Server Commands'
+sectionNumber: 7
+sectionTitle: 'Integration Nodes & Integration Servers'
 versionBadge: 'ACE 12.0'
 difficulty: Intermediate
 readingTime: 2 min read
@@ -20,7 +20,7 @@ synonyms:
   - "edit node config cli"
 ---
 
-# Change Properties Live (mqsichangeproperties)
+# Modify Runtime Properties (mqsichangeproperties)
 
 Use **`mqsichangeproperties`** to update server or node settings from the command line — notice you always pass the Node (`<IntegrationNodeName>`), optional Server (`-e <IntegrationServerName>`), component (`-o`), property name (`-n`), and new value (`-v`).
 
@@ -64,4 +64,4 @@ BIP8071I: Successful command completion.
 
 ---
 
-**Next:** [Managed Integration Servers (Overview) →](#topic-182)
+**Next:** [Managed Integration Servers: Process Isolation and Architecture →](#topic-182)

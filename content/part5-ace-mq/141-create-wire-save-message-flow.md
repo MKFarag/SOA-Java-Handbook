@@ -1,17 +1,17 @@
 ---
 id: topic-141
 slug: create-wire-save-message-flow
-topicNumber: 141
-title: "Create, Add Nodes, Wire & Save a Flow"
+topicNumber: 145
+title: "Create, Wire, and Save a Message Flow"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 38
-sectionTitle: 'ACE Message Flows'
+sectionNumber: 3
+sectionTitle: 'Message Flows & Execution Model'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 3 min read
 shortDescription: "Step-by-step guide to creating a .msgflow, dragging nodes from the Palette, wiring terminals, and saving."
 object: "Message Flow Editor"
-action: "Build Flow"
+action: "Create & Wire"
 commandName: "New Message Flow"
 synonyms:
   - "create message flow"
@@ -19,7 +19,7 @@ synonyms:
   - "create connection dialog"
   - "wire nodes ace"
 ---
-# Create, Add Nodes, Wire & Save a Flow
+# Create, Wire, and Save a Message Flow
 
 Building your first flow takes 4 quick actions in the Toolkit.
 
@@ -66,4 +66,4 @@ Either **click the small `Out` pin** on `MQInput` and click `In` on the next nod
 
 ---
 
-**Next:** [Life of One Message Through a Flow →](#topic-142)
+**Next:** [Message Execution Lifecycle, Logical Trees, and Transactions →](#topic-142)

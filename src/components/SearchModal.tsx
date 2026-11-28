@@ -455,7 +455,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
               >
                 <option value="">All sections in this topic ({availableSections.length} sections)</option>
                 {availableSections.map(sec => (
-                  <option key={sec.sectionNumber} value={sec.sectionNumber}>
+                  <option key={`${sec.part}-${sec.sectionNumber}`} value={sec.sectionNumber}>
                     {sec.sectionNumber}. {sec.title}
                   </option>
                 ))}

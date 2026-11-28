@@ -1,18 +1,18 @@
 ---
 id: topic-182
 slug: integration-servers-managed
-topicNumber: 182
-title: "Managed Integration Servers (Overview)"
+topicNumber: 181
+title: "Managed Integration Servers: Process Isolation and Architecture"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 41
-sectionTitle: 'Integration Node & Server Commands'
+sectionNumber: 7
+sectionTitle: 'Integration Nodes & Integration Servers'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Understand Integration Servers inside an Integration Node: isolated OS processes with their own JVM, HTTP ports, and apps."
-object: "Managed Server"
+object: "Managed Integration Server"
 action: "Understand Isolation"
-commandName: "Integration Server (Managed)"
+commandName: "Managed Integration Server"
 synonyms:
   - "managed integration server"
   - "execution group vs integration server"
@@ -20,7 +20,7 @@ synonyms:
   - "server isolation ace"
 ---
 
-# Managed Integration Servers (Overview)
+# Managed Integration Servers: Process Isolation and Architecture
 
 An **Integration Server** *(called Execution Group in older versions)* is an isolated OS worker process (`DataFlowEngine`) managed by an Integration Node.
 
@@ -38,11 +38,8 @@ An **Integration Server** *(called Execution Group in older versions)* is an iso
 
 ---
 
-## Managed vs. Independent Server
-
-- **Managed Server** *(created inside a Node)*: Controlled via `mqsicreateexecutiongroup`, `mqsideploy NODE -e <IntegrationServerName>`, etc.
-- **Independent Server** *(no Integration Node)*: Created in a folder via `mqsicreateworkdir` and started directly via `IntegrationServer`.
+For running standalone servers without an Integration Node, see [Create and Run an Independent Integration Server](#topic-186).
 
 ---
 
-**Next:** [mqsicreateexecutiongroup: Add a Server →](#topic-183)
+**Next:** [Create a Managed Integration Server (mqsicreateexecutiongroup) →](#topic-183)

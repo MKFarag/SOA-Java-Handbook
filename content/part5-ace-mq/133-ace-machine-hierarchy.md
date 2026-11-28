@@ -1,11 +1,12 @@
 ---
 id: topic-133
 slug: ace-machine-hierarchy
-topicNumber: 133
-title: "How ACE Fits Together (Node, Server, App, Flow)"
+topicNumber: 131
+title: "ACE Runtime Hierarchy: Node, Server, Application, and Flow"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 37
-sectionTitle: 'ACE Toolkit & Packaging'
+sectionNumber: 1
+sectionTitle: 'ACE & MQ Architecture & Environment'
+sectionDescription: "Core ACE runtime hierarchy, IBM MQ vs ACE role boundaries, terminology glossary, CLI environment initialization, and startup sequence."
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
@@ -19,7 +20,7 @@ synonyms:
   - "ace hierarchy"
   - "architecture diagram"
 ---
-# How ACE Fits Together (Node, Server, App, Flow)
+# ACE Runtime Hierarchy: Node, Server, Application, and Flow
 
 Every command and screen in ACE follows one simple nesting order from the operating system down to your code.
 
@@ -49,4 +50,4 @@ Every command and screen in ACE follows one simple nesting order from the operat
 
 ---
 
-**Next:** [ACE & MQ Quick Glossary →](#topic-134)
+**Next:** [IBM MQ vs App Connect Enterprise (Roles & Responsibilities) →](#topic-167)

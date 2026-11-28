@@ -1,16 +1,16 @@
 ---
 id: topic-189
 slug: mqsireadbar-and-mqsiapplybaroverride
-topicNumber: 189
-title: "Inspect & Override BARs (mqsireadbar & Override)"
+topicNumber: 188
+title: "Inspect and Override BAR Properties (mqsireadbar, mqsiapplybaroverride)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 41
-sectionTitle: 'Integration Node & Server Commands'
+sectionNumber: 8
+sectionTitle: 'BAR Packaging, Deployment & Runtime Control'
 versionBadge: 'ACE 12.0'
 difficulty: Intermediate
 readingTime: 2 min read
 shortDescription: "Read every configurable property inside a .bar file with mqsireadbar and swap values per environment using mqsiapplybaroverride."
-object: "BAR File Inspection"
+object: "BAR Properties"
 action: "Inspect & Override"
 commandName: "mqsireadbar & mqsiapplybaroverride"
 synonyms:
@@ -20,7 +20,7 @@ synonyms:
   - "override queue name bar file"
 ---
 
-# Inspect & Override BARs (mqsireadbar & Override)
+# Inspect and Override BAR Properties (mqsireadbar, mqsiapplybaroverride)
 
 Never open `.bar` binaries in Notepad! Use **`mqsireadbar`** to list every configurable queue name, URL, or instance count inside a `.bar`, and **`mqsiapplybaroverride`** to swap values between DEV and PROD.
 
@@ -64,8 +64,8 @@ mqsiapplybaroverride -b <BarFileName>.bar -p <OverridePropertiesFile>.properties
 ```
 
 > [!TIP]
-> Notice for **MQ connection endpoints**, using an **`MQEndpoint` Policy Project** is cleaner than per-node BAR overrides — use `mqsiapplybaroverride` primarily for queue names, additional thread instances, or HTTP URL paths.
+> Notice for **MQ connection endpoints**, using an **[`MQEndpoint` Policy Project](#topic-170)** is cleaner than per-node BAR overrides — use `mqsiapplybaroverride` primarily for queue names, additional thread instances, or HTTP URL paths.
 
 ---
 
-**Next:** [mqsideploy: Deploy, List & Clean Flows →](#topic-190)
+**Next:** [Deploy and Remove BAR Applications (mqsideploy) →](#topic-190)

@@ -1,17 +1,17 @@
 ---
 id: topic-201
 slug: dspmq-and-dspmqver
-topicNumber: 201
-title: "dspmq & dspmqver: Check Queue Managers & Version"
+topicNumber: 197
+title: "Check Queue Manager Status and MQ Version (dspmq, dspmqver)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 42
-sectionTitle: 'IBM MQ Commands'
+sectionNumber: 9
+sectionTitle: 'IBM MQ Queue Managers & Queues'
 versionBadge: 'IBM MQ 9.4'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Check which Queue Managers exist and whether they are Running or Ended using dspmq, and check installed MQ version with dspmqver."
-object: "MQ Status"
-action: "Check Status"
+object: "Queue Manager Status"
+action: "Check Status & Version"
 commandName: "dspmq & dspmqver"
 synonyms:
   - "dspmq"
@@ -20,7 +20,7 @@ synonyms:
   - "mq version command"
 ---
 
-# dspmq & dspmqver: Check Queue Managers & Version
+# Check Queue Manager Status and MQ Version (dspmq, dspmqver)
 
 Whenever you open a terminal to check if MQ is alive, start with **`dspmq`**.
 
@@ -63,4 +63,4 @@ Platform:    IBM MQ for Windows (x64 platform)
 
 ---
 
-**Next:** [DEFINE QLOCAL: Create a Local Queue →](#topic-202)
+**Next:** [Create Local Queues (DEFINE QLOCAL) →](#topic-202)

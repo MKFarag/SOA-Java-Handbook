@@ -1,17 +1,17 @@
 ---
 id: topic-197
 slug: runmqsc-and-mqsc-basics
-topicNumber: 197
-title: "runmqsc: The Interactive MQ Admin Shell"
+topicNumber: 194
+title: "Run Interactive and Scripted MQSC Commands (runmqsc)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 42
-sectionTitle: 'IBM MQ Commands'
+sectionNumber: 9
+sectionTitle: 'IBM MQ Queue Managers & Queues'
 versionBadge: 'IBM MQ 9.4'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Open runmqsc to create queues, check queue depth, start listeners, and configure channels inside an IBM MQ Queue Manager."
-object: "runmqsc"
-action: "Run MQSC Commands"
+object: "MQSC Admin Shell"
+action: "Execute MQSC"
 commandName: "runmqsc"
 synonyms:
   - "runmqsc"
@@ -20,7 +20,7 @@ synonyms:
   - "exit runmqsc end"
 ---
 
-# runmqsc: The Interactive MQ Admin Shell
+# Run Interactive and Scripted MQSC Commands (runmqsc)
 
 IBM MQ divides commands in two: **OS shell commands** (like `crtmqm`, `strmqm`, `dspmq`) and **MQSC commands** typed **inside `runmqsc`** (like `DEFINE QLOCAL`, `DISPLAY QSTATUS`).
 
@@ -71,4 +71,4 @@ echo DISPLAY QLOCAL(*) | runmqsc <QueueManagerName>
 
 ---
 
-**Next:** [MQ Object Types (QMGR, Queue, Channel, Listener) →](#topic-198)
+**Next:** [Create a Queue Manager (crtmqm) →](#topic-199)

@@ -1,17 +1,17 @@
 ---
 id: topic-218
 slug: sql-server-credentials-mqsicvp-test
-topicNumber: 218
-title: "SQL Server Credentials, mqsicvp Test, JDBC & Flow Query"
+topicNumber: 213
+title: "Configure Database Credentials, Verify with mqsicvp, and Query SQL Server"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 43
-sectionTitle: 'SQL Server & Database Setup'
+sectionNumber: 11
+sectionTitle: 'Database Connectivity (SQL Server, ODBC & JDBC)'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 3 min read
 shortDescription: "Bind SQL Server login credentials with mqsisetdbparms, test live with mqsicvp, query SQL Server from ESQL, or configure JDBCProviders."
-object: "SQL Server Verification"
-action: "Authenticate & Test"
+object: "Database Credentials & Verification"
+action: "Bind, Test & Query"
 commandName: "mqsisetdbparms & mqsicvp"
 synonyms:
   - "mqsicvp sql server"
@@ -21,7 +21,7 @@ synonyms:
   - "sql server compute node"
 ---
 
-# SQL Server Credentials, `mqsicvp` Test, JDBC & Flow Query
+# Configure Database Credentials, Verify with mqsicvp, and Query SQL Server
 
 Once your Windows System DSN (or Linux `odbc.ini`) works, finish the setup in **4 simple steps**: save credentials -> test with `mqsicvp` -> reload server -> query in your flow.
 
@@ -96,7 +96,7 @@ SET OutputRoot.JSON.Data.customer = COALESCE(Environment.Db.Row[1].CUSTOMER_NAME
 
 ---
 
-## Bonus: Connecting via `Mapping` or `JavaCompute` (`JDBCProviders` Policy)
+## Alternative: `JDBCProviders` Policy (`Mapping` and `JavaCompute`)
 
 If you use a **`Mapping`** node or **`JavaCompute`** (`getJDBCType4Connection`), create a Policy (`Type = JDBCProviders`, e.g. `{<PolicyProjectName>}:<JdbcPolicyName>`) instead of ODBC:
 
@@ -136,4 +136,4 @@ mqsireload <IntegrationNodeName>
 
 ---
 
-**Next Section — BIP Codes Reference:** [BIP Codes Reference Directory (By Symptom) →](#topic-219)
+**Next Section — Monitoring, Tracing & Troubleshooting:** [Monitor and Administer Flows with ACE Web UI and REST Admin Port →](#topic-195)

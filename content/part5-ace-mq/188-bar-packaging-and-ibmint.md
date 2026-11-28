@@ -1,17 +1,18 @@
 ---
 id: topic-188
 slug: bar-packaging-and-ibmint
-topicNumber: 188
-title: "BAR Packaging (Toolkit & ibmint package)"
+topicNumber: 187
+title: "Package Applications into BAR Files (Toolkit & ibmint package)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 41
-sectionTitle: 'Integration Node & Server Commands'
+sectionNumber: 8
+sectionTitle: 'BAR Packaging, Deployment & Runtime Control'
+sectionDescription: "Build BAR archives, inspect and override BAR properties, deploy and remove applications, control flows, reload servers, and ACE CLI quick reference."
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Bundle Applications, Shared Libraries, and Policies into a deployable .bar file using the Toolkit or CI/CD CLI."
 object: "BAR Archive"
-action: "Package App"
+action: "Package BAR"
 commandName: "ibmint package"
 synonyms:
   - "bar file ace"
@@ -20,7 +21,7 @@ synonyms:
   - "bar editor prepare"
 ---
 
-# BAR Packaging (Toolkit & ibmint package)
+# Package Applications into BAR Files (Toolkit & ibmint package)
 
 A **BAR (Broker Archive)** is a `.bar` zip package containing compiled flows, ESQL, schemas, and maps ready for deployment.
 
@@ -59,4 +60,4 @@ BIP8071I: Successful command completion.
 
 ---
 
-**Next:** [Inspect & Override BARs (mqsireadbar & Override) →](#topic-189)
+**Next:** [Inspect and Override BAR Properties (mqsireadbar, mqsiapplybaroverride) →](#topic-189)

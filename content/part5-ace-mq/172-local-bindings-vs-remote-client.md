@@ -1,17 +1,18 @@
 ---
 id: topic-172
 slug: local-bindings-vs-remote-client
-topicNumber: 172
+topicNumber: 171
 title: "Local Bindings vs Remote MQ Client Mode"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 40
-sectionTitle: 'IBM MQ Messaging'
+sectionNumber: 6
+sectionTitle: 'ACE–IBM MQ Connectivity'
+sectionDescription: "Local Bindings vs Remote Client transport modes, linking Integration Nodes with -q, direct Queue Manager connections, and MQEndpoint policies."
 versionBadge: 'ACE 12.0 / MQ 9.4'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Know the difference between fast shared-memory Local Bindings mode and TCP/IP Client mode to a remote MQ server."
 object: "MQ Transport Mode"
-action: "Compare Modes"
+action: "Compare Transport Modes"
 commandName: "LOCAL vs CLIENT Mode"
 synonyms:
   - "bindings mode vs client mode mq"
@@ -46,4 +47,4 @@ If ACE runs inside a **Docker container** and IBM MQ runs in a **separate contai
 
 ---
 
-**Next:** [Common MQ Connection Errors (2059, 2058, 2085, 2035) →](#topic-173)
+**Next:** [Associate an Integration Node with a Queue Manager (mqsicreatebroker -q) →](#topic-168)

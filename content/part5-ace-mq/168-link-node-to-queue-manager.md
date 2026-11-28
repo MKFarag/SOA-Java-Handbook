@@ -1,16 +1,16 @@
 ---
 id: topic-168
 slug: link-node-to-queue-manager
-topicNumber: 168
-title: "Link an Integration Node to a Queue Manager (-q)"
+topicNumber: 172
+title: "Associate an Integration Node with a Queue Manager (mqsicreatebroker -q)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 40
-sectionTitle: 'IBM MQ Messaging'
+sectionNumber: 6
+sectionTitle: 'ACE–IBM MQ Connectivity'
 versionBadge: 'ACE 12.0 / MQ 9.4'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Associate an ACE Integration Node with a default local Queue Manager using mqsicreatebroker -q."
-object: "Node QMGR Link"
+object: "Integration Node MQ Link"
 action: "Link Queue Manager"
 commandName: "mqsicreatebroker -q"
 synonyms:
@@ -19,7 +19,7 @@ synonyms:
   - "associated queue manager"
   - "bip8018e"
 ---
-# Link an Integration Node to a Queue Manager (-q)
+# Associate an Integration Node with a Queue Manager (mqsicreatebroker -q)
 
 When you create an ACE Integration Node, you can link it to one local IBM MQ Queue Manager with **`-q`**. Then every MQ node without a policy automatically uses that Queue Manager!
 
@@ -61,8 +61,8 @@ BIP8096I: Successful command initiation, check the system log to ensure that the
 3. You can verify the link anytime with `mqsilist` — look for `with queue manager '<QueueManagerName>'`.
 
 > [!WARNING]
-> **Using an Independent Integration Server?** An Independent Server has **no Integration Node**, so `-q` does not apply — instead use an **`MQEndpoint` policy** or set **`defaultQueueManager`** in `server.conf.yaml`!
+> **Using an Independent Integration Server?** An Independent Server has **no Integration Node**, so `-q` does not apply — instead use an **[`MQEndpoint` policy](#topic-170)** or set **`defaultQueueManager`** in [`server.conf.yaml`](#topic-187)!
 
 ---
 
-**Next:** [Method 1: Connect MQ Nodes by Queue Manager Name →](#topic-169)
+**Next:** [Connect MQ Nodes Directly by Queue Manager Name →](#topic-169)

@@ -1,11 +1,11 @@
 ---
 id: topic-153
 slug: resetcontentdescriptor-switch-parser
-topicNumber: 153
-title: "ResetContentDescriptor: Switch Parser Without Rewriting"
+topicNumber: 156
+title: "ResetContentDescriptor Node: Switch Message Domain Mid-Flow"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 39
-sectionTitle: 'App Connect Nodes'
+sectionNumber: 4
+sectionTitle: 'Transformation, Routing & Flow Control Nodes'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
@@ -19,7 +19,7 @@ synonyms:
   - "blob to xmlnsc"
   - "reparse message ace"
 ---
-# ResetContentDescriptor: Switch Parser Without Rewriting
+# ResetContentDescriptor Node: Switch Message Domain Mid-Flow
 
 Sometimes a flow starts with **BLOB** (raw bytes) so it can inspect a header or check routing rules first, and *later* needs to parse those bytes as **JSON** or **XMLNSC**. Drop in **ResetContentDescriptor** to switch parsers cleanly.
 
@@ -45,4 +45,4 @@ Sometimes a flow starts with **BLOB** (raw bytes) so it can inspect a header or 
 
 ---
 
-**Next:** [MQ Nodes Overview (Input, Output, Get, Reply) →](#topic-154)
+**Next:** [Route vs Filter Nodes: Content-Based Message Routing →](#topic-163)

@@ -1,25 +1,25 @@
 ---
 id: topic-150
 slug: mapping-node-visual-transform
-topicNumber: 150
-title: "Mapping Node (.map): Drag-and-Drop Mapping"
+topicNumber: 153
+title: "Mapping Node (.map): Visual Graphical Data Mapping"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 39
-sectionTitle: 'App Connect Nodes'
+sectionNumber: 4
+sectionTitle: 'Transformation, Routing & Flow Control Nodes'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 3 min read
 shortDescription: "Create a Graphical Data Map (.map) to drag fields from input schema to output schema without writing ESQL."
 object: "Mapping Node"
 action: "Transform Visually"
-commandName: "Graphical Data Map (.map)"
+commandName: "Mapping Node (.map)"
 synonyms:
   - "mapping node ace"
   - ".map file"
   - "graphical data mapping"
   - "gdm json schema mapping"
 ---
-# Mapping Node (.map): Drag-and-Drop Mapping
+# Mapping Node (.map): Visual Graphical Data Mapping
 
 The **Mapping** node transforms messages visually using a **Graphical Data Map (`.map`)** file — drag a wire from an input field to an output field and let ACE generate the runtime transform for you.
 
@@ -27,11 +27,7 @@ The **Mapping** node transforms messages visually using a **Graphical Data Map (
 
 ---
 
-## When to Use the Mapping Node
-
-- **Use it** when transforming structured XML (XSD), JSON (JSON Schema / Swagger 2.0 / OpenAPI), or CSV/binary (DFDL) visually.
-- **Use it** when business analysts need to review field mappings in pictures instead of code.
-- **Skip it** when your payload is completely schemaless JSON with changing keys — use **Compute** instead.
+For criteria on choosing between Mapping, Compute, and JavaCompute, see [Choose a Transformation Node](#topic-149).
 
 ---
 

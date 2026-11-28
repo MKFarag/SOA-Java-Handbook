@@ -1,25 +1,25 @@
 ---
 id: topic-170
 slug: connect-by-mqendpoint-policy
-topicNumber: 170
-title: "Method 2: Connect MQ Nodes by MQEndpoint Policy"
+topicNumber: 174
+title: "Connect MQ Nodes Using an MQEndpoint Policy"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 40
-sectionTitle: 'IBM MQ Messaging'
+sectionNumber: 6
+sectionTitle: 'ACE–IBM MQ Connectivity'
 versionBadge: 'ACE 12.0 / MQ 9.4'
 difficulty: Beginner
 readingTime: 3 min read
 shortDescription: "Create an MQEndpoint policy inside a Policy Project so you can swap MQ servers across DEV/UAT/PROD without changing flows."
 object: "MQEndpoint Policy"
 action: "Connect via Policy"
-commandName: "{PolicyProject}:MQPolicy"
+commandName: "MQEndpoint Policy"
 synonyms:
   - "mqendpoint policy"
   - "policy project mq"
   - "bar editor manage mq"
   - "connect ace to remote mq"
 ---
-# Method 2: Connect MQ Nodes by MQEndpoint Policy
+# Connect MQ Nodes Using an MQEndpoint Policy
 
 An **`MQEndpoint` Policy** stores MQ host, port, queue manager, channel, and security identity in an XML policy file — completely separate from your flow code.
 

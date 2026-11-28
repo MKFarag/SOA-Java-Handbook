@@ -1,16 +1,16 @@
 ---
 id: topic-183
 slug: mqsicreateexecutiongroup
-topicNumber: 183
-title: "mqsicreateexecutiongroup: Add a Server"
+topicNumber: 182
+title: "Create a Managed Integration Server (mqsicreateexecutiongroup)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 41
-sectionTitle: 'Integration Node & Server Commands'
+sectionNumber: 7
+sectionTitle: 'Integration Nodes & Integration Servers'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Add a new managed Integration Server inside a running Integration Node."
-object: "Integration Server"
+object: "Managed Integration Server"
 action: "Create Server"
 commandName: "mqsicreateexecutiongroup"
 synonyms:
@@ -20,7 +20,7 @@ synonyms:
   - "create execution group"
 ---
 
-# mqsicreateexecutiongroup: Add a Server
+# Create a Managed Integration Server (mqsicreateexecutiongroup)
 
 Use **`mqsicreateexecutiongroup`** to add a new Integration Server inside an already-running Integration Node (such as `<IntegrationNodeName>`).
 
@@ -55,4 +55,4 @@ BIP8071I: Successful command completion.
 
 ---
 
-**Next:** [Start & Stop a Managed Integration Server →](#topic-184)
+**Next:** [Start and Stop a Managed Integration Server (mqsistart -e, mqsistop -e) →](#topic-184)

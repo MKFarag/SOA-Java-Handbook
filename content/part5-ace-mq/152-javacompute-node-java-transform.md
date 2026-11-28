@@ -1,11 +1,11 @@
 ---
 id: topic-152
 slug: javacompute-node-java-transform
-topicNumber: 152
+topicNumber: 155
 title: "JavaCompute Node: Use Java Libraries & Custom Logic"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 39
-sectionTitle: 'App Connect Nodes'
+sectionNumber: 4
+sectionTitle: 'Transformation, Routing & Flow Control Nodes'
 versionBadge: 'ACE 12.0'
 difficulty: Intermediate
 readingTime: 2 min read
@@ -64,4 +64,4 @@ Copies the incoming MbMessage into outMsg and propagates outAssembly to the 'out
 
 ---
 
-**Next:** [ResetContentDescriptor: Switch Parser Without Rewriting →](#topic-153)
+**Next:** [ResetContentDescriptor Node: Switch Message Domain Mid-Flow →](#topic-153)

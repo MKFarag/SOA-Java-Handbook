@@ -1,17 +1,17 @@
 ---
 id: topic-212
 slug: amqsbcg-browse-without-removing
-topicNumber: 212
-title: "amqsbcg: Peek at Messages Without Deleting"
+topicNumber: 208
+title: "Browse MQ Messages and MQMD Headers Non-Destructively (amqsbcg)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 42
-sectionTitle: 'IBM MQ Commands'
+sectionNumber: 10
+sectionTitle: 'IBM MQ Networking, Security & Message Testing'
 versionBadge: 'IBM MQ 9.4'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Inspect MQMD headers (MsgId, CorrelId, ReplyToQ) and payload bytes non-destructively using amqsbcg."
 object: "MQ Sample Browser"
-action: "Browse Non-Destructively"
+action: "Browse Messages"
 commandName: "amqsbcg"
 synonyms:
   - "amqsbcg"
@@ -20,7 +20,7 @@ synonyms:
   - "peek mq message"
 ---
 
-# amqsbcg: Peek at Messages Without Deleting
+# Browse MQ Messages and MQMD Headers Non-Destructively (amqsbcg)
 
 Need to check what landed on `<BackoutQueueName>` or `<OutputQueueName>` **without removing it** (and inspect full `MQMD` headers like `ReplyToQ` and `CorrelId`)? Run **`amqsbcg`**.
 
@@ -66,4 +66,4 @@ AMQSBCG0 - starts here
 
 ---
 
-**Next:** [MQ Error Logs (AMQERR01.LOG) & Troubleshooting →](#topic-213)
+**Next:** [IBM MQ CLI Commands Quick Reference →](#topic-214)

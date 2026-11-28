@@ -1,11 +1,11 @@
 ---
 id: topic-159
 slug: httpinput-and-httpreply-nodes
-topicNumber: 159
-title: "HTTPInput & HTTPReply: Expose a REST Endpoint"
+topicNumber: 167
+title: "HTTPInput and HTTPReply Nodes: Expose HTTP/REST Endpoints"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 39
-sectionTitle: 'App Connect Nodes'
+sectionNumber: 5
+sectionTitle: 'Transport & Integration Nodes (MQ, HTTP & File)'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 3 min read
@@ -20,7 +20,7 @@ synonyms:
   - "url suffix httpinput"
   - "port 7800"
 ---
-# HTTPInput & HTTPReply: Expose a REST Endpoint
+# HTTPInput and HTTPReply Nodes: Expose HTTP/REST Endpoints
 
 Pair **`HTTPInput`** and **`HTTPReply`** whenever an external app needs to call your ACE flow over `http://` or `https://` and receive an immediate response.
 

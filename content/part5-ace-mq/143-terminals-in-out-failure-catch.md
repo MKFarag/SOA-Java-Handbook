@@ -1,25 +1,25 @@
 ---
 id: topic-143
 slug: terminals-in-out-failure-catch
-topicNumber: 143
-title: "Terminals: In, Out, Failure & Catch"
+topicNumber: 147
+title: "Node Terminals: In, Out, Failure, Catch, and Alternate"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 38
-sectionTitle: 'ACE Message Flows'
+sectionNumber: 3
+sectionTitle: 'Message Flows & Execution Model'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Learn what every pin (In, Out, Failure, Catch, Alternate) on a node does when messages succeed or fail."
 object: "Node Terminals"
 action: "Wire Terminals"
-commandName: "In Out Failure Catch"
+commandName: "Node Terminals"
 synonyms:
   - "ace terminals"
   - "catch terminal vs failure terminal"
   - "alternate terminal"
   - "out terminal"
 ---
-# Terminals: In, Out, Failure & Catch
+# Node Terminals: In, Out, Failure, Catch, and Alternate
 
 Every node has small colored connection pins called **terminals**. Wiring the right terminal decides what happens on success versus an error.
 
@@ -39,7 +39,7 @@ Every node has small colored connection pins called **terminals**. Wiring the ri
 
 ---
 
-## The #1 Beginner Question: Failure vs. Catch on `MQInput`
+## Failure vs. Catch on `MQInput`
 
 - Wire **`MQInput.Catch`** to catch errors thrown anywhere **later in the flow** (like `Compute` or `MQOutput`).
 - Wire **`MQInput.Failure`** to catch errors inside **`MQInput` itself** (like corrupt MQ header or parser crash before leaving `MQInput`).
@@ -49,4 +49,4 @@ Every node has small colored connection pins called **terminals**. Wiring the ri
 
 ---
 
-**Next:** [Message Domains (JSON, XMLNSC, DFDL, BLOB, MIME) →](#topic-144)
+**Next:** [Message Domains and Parsers (JSON, XMLNSC, DFDL, BLOB, MIME, SOAP) →](#topic-144)

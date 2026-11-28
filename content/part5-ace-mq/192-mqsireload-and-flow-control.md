@@ -1,16 +1,16 @@
 ---
 id: topic-192
 slug: mqsireload-and-flow-control
-topicNumber: 192
-title: "mqsireload: Restart Execution Groups & Reload Policies"
+topicNumber: 191
+title: "Reload Integration Servers and Security Credentials (mqsireload)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 41
-sectionTitle: 'Integration Node & Server Commands'
+sectionNumber: 8
+sectionTitle: 'BAR Packaging, Deployment & Runtime Control'
 versionBadge: 'ACE 12.0'
 difficulty: Intermediate
 readingTime: 2 min read
 shortDescription: "Use mqsireload to bounce managed servers after updating security/DB credentials (mqsisetdbparms) or shared classes."
-object: "Server Reload"
+object: "Integration Server"
 action: "Reload Server"
 commandName: "mqsireload"
 synonyms:
@@ -19,7 +19,7 @@ synonyms:
   - "reload execution group"
 ---
 
-# mqsireload: Restart Execution Groups & Reload Policies
+# Reload Integration Servers and Security Credentials (mqsireload)
 
 After running **`mqsisetdbparms`** (setting database or MQ credentials) or updating security profiles, an Integration Server only picks up the new credentials once reloaded with **`mqsireload`**.
 
@@ -51,8 +51,8 @@ BIP8071I: Successful command completion.
 
 > [!NOTE]
 > `mqsireload` briefly stops and starts the Integration Server process (similar to `mqsistop -e` + `mqsistart -e` in a single atomic command). Use `-i` for immediate restart if an active flow is stuck.
-> Need full SQL Server ODBC credential & `mqsicvp` setup? See **[SQL Server Credentials & mqsicvp Test →](#topic-218)**.
+> Need full SQL Server ODBC credential & `mqsicvp` setup? See **[Configure Database Credentials, Verify with mqsicvp, and Query SQL Server →](#topic-218)**.
 
 ---
 
-**Next:** [mqsichangetrace: Turn User & Service Trace On/Off →](#topic-193)
+**Next:** [ACE CLI Commands Quick Reference →](#topic-196)

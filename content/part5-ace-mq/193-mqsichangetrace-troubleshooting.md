@@ -1,11 +1,11 @@
 ---
 id: topic-193
 slug: mqsichangetrace-troubleshooting
-topicNumber: 193
-title: "mqsichangetrace: Turn User & Service Trace On/Off"
+topicNumber: 215
+title: "Enable and Disable User and Service Trace (mqsichangetrace)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 41
-sectionTitle: 'Integration Node & Server Commands'
+sectionNumber: 12
+sectionTitle: 'Monitoring, Tracing & Troubleshooting'
 versionBadge: 'ACE 12.0'
 difficulty: Intermediate
 readingTime: 2 min read
@@ -20,7 +20,7 @@ synonyms:
   - "turn off trace ace"
 ---
 
-# mqsichangetrace: Turn User & Service Trace On/Off
+# Enable and Disable User and Service Trace (mqsichangetrace)
 
 When a flow fails silently or behaves unexpectedly on a remote server, turn on **User Trace (`-u`)** temporarily, reproduce the bug **once**, and then **turn trace OFF (`-l none`)** immediately.
 
@@ -61,4 +61,4 @@ BIP8071I: Successful command completion.
 
 ---
 
-**Next:** [mqsireadlog & mqsiformatlog: Read Trace Logs →](#topic-194)
+**Next:** [Extract and Format ACE Trace Logs (mqsireadlog, mqsiformatlog) →](#topic-194)

@@ -49,15 +49,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
     return map;
   }, []);
 
+  const getSectionKey = (part: PartType, secNum: number) => `${part}::${secNum}`;
+
   // Section Accordion expanded state with persistence
-  const [expandedSections, setExpandedSections] = useState<Record<number, boolean>>(() => {
+  const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>(() => {
     try {
       const saved = localStorage.getItem('java_handbook_expanded_sections');
       if (saved) return JSON.parse(saved);
       // Default: expand first two sections
-      return { 1: true, 2: true };
+      return { 'Part 1: Java Core::1': true, 'Part 1: Java Core::2': true };
     } catch {
-      return { 1: true, 2: true };
+      return { 'Part 1: Java Core::1': true, 'Part 1: Java Core::2': true };
     }
   });
 
@@ -74,30 +76,31 @@ export const Sidebar: React.FC<SidebarProps> = ({
     if (current && current.sectionNumber) {
       setExpandedSections(prev => ({
         ...prev,
-        [current.sectionNumber]: true
+        [getSectionKey(current.part, current.sectionNumber)]: true
       }));
     }
   }, [activeTopicId, topicsMap]);
 
-  const toggleSection = (secNum: number) => {
+  const toggleSection = (part: PartType, secNum: number) => {
+    const key = getSectionKey(part, secNum);
     setExpandedSections(prev => ({
       ...prev,
-      [secNum]: !prev[secNum]
+      [key]: !prev[key]
     }));
   };
 
   const expandAll = () => {
-    const allSecs: Record<number, boolean> = {};
+    const allSecs: Record<string, boolean> = {};
     partSections.forEach(s => {
-      allSecs[s.sectionNumber] = true;
+      allSecs[getSectionKey(s.part, s.sectionNumber)] = true;
     });
     setExpandedSections(prev => ({ ...prev, ...allSecs }));
   };
 
   const collapseAll = () => {
-    const closed: Record<number, boolean> = {};
+    const closed: Record<string, boolean> = {};
     partSections.forEach(s => {
-      closed[s.sectionNumber] = false;
+      closed[getSectionKey(s.part, s.sectionNumber)] = false;
     });
     setExpandedSections(prev => ({ ...prev, ...closed }));
   };
@@ -220,7 +223,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {/* Dynamic Section Accordion List */}
           <div className="space-y-2 pt-1">
             {partSections.map((section: SectionMeta) => {
-              const isSectionOpen = expandedSections[section.sectionNumber] ?? false;
+              const secKey = getSectionKey(section.part, section.sectionNumber);
+              const isSectionOpen =
+                expandedSections[secKey] ??
+                (section.part !== 'Part 5: ACE & MQ' ? expandedSections[String(section.sectionNumber)] : undefined) ??
+                false;
 
               // Filter topics within this section
               const sectionTopics = section.topicIds
@@ -235,13 +242,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
               return (
                 <div
-                  key={section.sectionNumber}
+                  key={secKey}
                   className="rounded-xl border border-zinc-200/60 dark:border-zinc-800/80 bg-white/70 dark:bg-[#1a1a1e]/60 overflow-hidden transition-all shadow-2xs"
                 >
                   {/* Section Accordion Trigger */}
                   <button
                     type="button"
-                    onClick={() => toggleSection(section.sectionNumber)}
+                    onClick={() => toggleSection(section.part, section.sectionNumber)}
                     className="w-full flex items-center justify-between p-2.5 text-left hover:bg-zinc-100/60 dark:hover:bg-zinc-800/50 transition-colors cursor-pointer group select-none"
                     aria-expanded={isSectionOpen}
                   >

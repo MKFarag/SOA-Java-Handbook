@@ -1,11 +1,11 @@
 ---
 id: topic-158
 slug: mqreply-node
-topicNumber: 158
-title: "MQReply Node: Reply to ReplyToQ Automatically"
+topicNumber: 166
+title: "MQReply Node: Send Replies Using MQMD ReplyToQ"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 39
-sectionTitle: 'App Connect Nodes'
+sectionNumber: 5
+sectionTitle: 'Transport & Integration Nodes (MQ, HTTP & File)'
 versionBadge: 'ACE 12.0 / MQ 9.4'
 difficulty: Beginner
 readingTime: 2 min read
@@ -19,7 +19,7 @@ synonyms:
   - "replytoqmgr"
   - "request reply pattern mq"
 ---
-# MQReply Node: Reply to ReplyToQ Automatically
+# MQReply Node: Send Replies Using MQMD ReplyToQ
 
 **`MQReply`** is a specialized `MQOutput` node that requires **no hardcoded queue name** — it automatically reads `ReplyToQ` and `ReplyToQMgr` straight from the incoming `MQMD` header.
 
@@ -45,4 +45,4 @@ synonyms:
 
 ---
 
-**Next:** [HTTPInput & HTTPReply: Expose a REST Endpoint →](#topic-159)
+**Next:** [HTTPInput and HTTPReply Nodes: Expose HTTP/REST Endpoints →](#topic-159)

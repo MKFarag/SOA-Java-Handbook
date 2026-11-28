@@ -1,18 +1,18 @@
 ---
 id: topic-179
 slug: mqsistart-and-mqsistop
-topicNumber: 179
-title: "mqsistart & mqsistop (Integration Nodes)"
+topicNumber: 177
+title: "Start and Stop Integration Nodes (mqsistart, mqsistop)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 41
-sectionTitle: 'Integration Node & Server Commands'
+sectionNumber: 7
+sectionTitle: 'Integration Nodes & Integration Servers'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Start and cleanly stop an Integration Node (and discover why -i force stop is only for emergencies)."
 object: "Integration Node"
 action: "Start & Stop"
-commandName: "mqsistart mqsistop"
+commandName: "mqsistart & mqsistop"
 synonyms:
   - "mqsistart"
   - "mqsistop"
@@ -20,7 +20,7 @@ synonyms:
   - "start stop integration node"
 ---
 
-# mqsistart & mqsistop (Integration Nodes)
+# Start and Stop Integration Nodes (mqsistart, mqsistop)
 
 Use **`mqsistart`** and **`mqsistop`** to bring an entire Integration Node (and all its configured Integration Servers) online or offline.
 
@@ -60,4 +60,4 @@ BIP8096I: Successful command initiation, check the system log to ensure that the
 
 ---
 
-**Next:** [Read Node & Flow Properties (mqsireportproperties) →](#topic-180)
+**Next:** [List and Inspect Integration Nodes, Servers, and Applications (mqsilist) →](#topic-177)

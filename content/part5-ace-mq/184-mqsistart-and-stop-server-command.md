@@ -1,18 +1,18 @@
 ---
 id: topic-184
 slug: mqsistart-and-stop-server-command
-topicNumber: 184
-title: "Start & Stop a Managed Integration Server"
+topicNumber: 183
+title: "Start and Stop a Managed Integration Server (mqsistart -e, mqsistop -e)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 41
-sectionTitle: 'Integration Node & Server Commands'
+sectionNumber: 7
+sectionTitle: 'Integration Nodes & Integration Servers'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Start or stop one specific Integration Server without restarting the entire Integration Node."
-object: "Managed Server"
-action: "Start & Stop Server"
-commandName: "mqsistart -e / mqsistop -e"
+object: "Managed Integration Server"
+action: "Start & Stop"
+commandName: "mqsistart -e & mqsistop -e"
 synonyms:
   - "start integration server"
   - "stop integration server"
@@ -20,7 +20,7 @@ synonyms:
   - "mqsistop -e"
 ---
 
-# Start & Stop a Managed Integration Server
+# Start and Stop a Managed Integration Server (mqsistart -e, mqsistop -e)
 
 You don't have to reboot the entire Integration Node just to restart one server — pass **`-e <ServerName>`** to `mqsistop` and `mqsistart`.
 
@@ -50,8 +50,8 @@ BIP8071I: Successful command completion.
 ---
 
 > [!TIP]
-> Verify right away with `mqsilist <IntegrationNodeName>` — if a server fails to come back up, check `mqsicvp` or Windows Event Viewer / syslog for port conflicts (`HTTPConnector` port already bound).
+> Verify right away with `mqsilist <IntegrationNodeName>` — if a server fails to come back up, check Windows Event Viewer / syslog or `netstat`/`ss` for port conflicts (`HTTPConnector` port already bound).
 
 ---
 
-**Next:** [mqsideleteexecutiongroup: Remove a Server →](#topic-185)
+**Next:** [Delete a Managed Integration Server (mqsideleteexecutiongroup) →](#topic-185)

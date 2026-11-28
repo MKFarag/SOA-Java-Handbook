@@ -1,11 +1,11 @@
 ---
 id: topic-138
 slug: subflows-reusable-blocks
-topicNumber: 138
+topicNumber: 142
 title: "Subflows (.subflow): Reusable Flow Blocks"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 37
-sectionTitle: 'ACE Toolkit & Packaging'
+sectionNumber: 2
+sectionTitle: 'ACE Toolkit, Applications, Libraries & Policies'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
@@ -51,9 +51,6 @@ A **Subflow (`.subflow`)** is a mini message flow stored inside its own file so 
 | Inside an **Application** | Can stay in default schema |
 | Inside a **Shared Library** | **Must** live inside a named Broker Schema (`<SchemaName>`) |
 
-> [!TIP]
-> Think of a Subflow like a **function** in Java: write error logging once, fix bugs in one place, and reuse it in 20 flows.
-
 ---
 
-**Next:** [Policy Projects & Packaging Decisions →](#topic-139)
+**Next:** [Policy Projects and Resource Packaging Rules →](#topic-139)

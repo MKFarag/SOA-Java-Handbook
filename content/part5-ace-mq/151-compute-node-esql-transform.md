@@ -1,11 +1,11 @@
 ---
 id: topic-151
 slug: compute-node-esql-transform
-topicNumber: 151
+topicNumber: 154
 title: "Compute Node: Transform Messages with ESQL"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 39
-sectionTitle: 'App Connect Nodes'
+sectionNumber: 4
+sectionTitle: 'Transformation, Routing & Flow Control Nodes'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 3 min read
@@ -27,10 +27,7 @@ The **Compute** node lets you transform, build, or filter messages using **ESQL*
 
 ---
 
-## When to Use Compute
-
-- **Fastest coded option** for working with `JSON`, `XMLNSC`, `MQMD`, or `HTTPInputHeader`.
-- Ideal when you need loops, conditional branches, database `PASSTHRU` queries, or **`PROPAGATE`** to emit multiple messages from one input.
+For criteria on choosing between Mapping, Compute, and JavaCompute, see [Choose a Transformation Node](#topic-149).
 
 ---
 

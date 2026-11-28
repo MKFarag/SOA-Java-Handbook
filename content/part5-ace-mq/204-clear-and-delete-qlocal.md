@@ -1,17 +1,17 @@
 ---
 id: topic-204
 slug: clear-and-delete-qlocal
-topicNumber: 204
-title: "CLEAR QLOCAL & DELETE QLOCAL: Empty or Remove"
+topicNumber: 200
+title: "Clear and Delete Local Queues (CLEAR QLOCAL, DELETE QLOCAL)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 42
-sectionTitle: 'IBM MQ Commands'
+sectionNumber: 9
+sectionTitle: 'IBM MQ Queue Managers & Queues'
 versionBadge: 'IBM MQ 9.4'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Empty stuck test messages from a queue with CLEAR QLOCAL, or permanently remove an obsolete queue with DELETE QLOCAL."
-object: "Queue Cleanup"
-action: "Empty or Delete"
+object: "Local Queue"
+action: "Clear & Delete"
 commandName: "CLEAR QLOCAL & DELETE QLOCAL"
 synonyms:
   - "clear qlocal"
@@ -20,7 +20,7 @@ synonyms:
   - "purge mq queue"
 ---
 
-# CLEAR QLOCAL & DELETE QLOCAL: Empty or Remove
+# Clear and Delete Local Queues (CLEAR QLOCAL, DELETE QLOCAL)
 
 Need to wipe 500 bad test messages out of `<InputQueueName>` during dev? Use **`CLEAR QLOCAL`** inside `runmqsc`. Want to remove the queue definition altogether? Use **`DELETE QLOCAL`**.
 
@@ -55,4 +55,4 @@ AMQ8022I: IBM MQ queue cleared.
 
 ---
 
-**Next:** [DISPLAY QSTATUS: Who Is Connected & Queue Depth →](#topic-205)
+**Next:** [Monitor Queue Depth and Active Handles (DISPLAY QSTATUS) →](#topic-205)

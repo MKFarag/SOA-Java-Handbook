@@ -1,11 +1,11 @@
 ---
 id: topic-216
 slug: sql-server-odbc-windows-64bit
-topicNumber: 216
+topicNumber: 211
 title: "Connect ACE to SQL Server on Windows (64-bit ODBC)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 43
-sectionTitle: 'SQL Server & Database Setup'
+sectionNumber: 11
+sectionTitle: 'Database Connectivity (SQL Server, ODBC & JDBC)'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 3 min read

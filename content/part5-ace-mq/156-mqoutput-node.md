@@ -1,11 +1,11 @@
 ---
 id: topic-156
 slug: mqoutput-node
-topicNumber: 156
-title: "MQOutput Node: Put a Message on a Queue"
+topicNumber: 164
+title: "MQOutput Node: Send Messages to Static or Dynamic Queues"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 39
-sectionTitle: 'App Connect Nodes'
+sectionNumber: 5
+sectionTitle: 'Transport & Integration Nodes (MQ, HTTP & File)'
 versionBadge: 'ACE 12.0 / MQ 9.4'
 difficulty: Beginner
 readingTime: 2 min read
@@ -19,7 +19,7 @@ synonyms:
   - "localenvironment mq destinationdata"
   - "dynamic queue routing"
 ---
-# MQOutput Node: Put a Message on a Queue
+# MQOutput Node: Send Messages to Static or Dynamic Queues
 
 **`MQOutput`** serializes your message tree and delivers it to an IBM MQ queue.
 

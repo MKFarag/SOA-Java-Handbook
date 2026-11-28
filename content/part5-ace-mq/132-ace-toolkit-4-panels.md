@@ -1,27 +1,27 @@
 ---
 id: topic-132
 slug: ace-toolkit-4-panels
-topicNumber: 132
-title: "The 4 Toolkit Panels You Actually Use"
+topicNumber: 138
+title: "ACE Toolkit Panels and Integration Development Perspective"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 37
-sectionTitle: 'ACE Toolkit & Packaging'
+sectionNumber: 2
+sectionTitle: 'ACE Toolkit, Applications, Libraries & Policies'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Learn the 4 main panes in the ACE Toolkit screen so you never feel lost when editing flows."
-object: "Toolkit Perspective"
-action: "Navigate UI"
-commandName: "Integration Development"
+object: "ACE Toolkit UI"
+action: "Navigate Workbench"
+commandName: "Integration Development Perspective"
 synonyms:
   - "application development pane"
   - "properties view"
   - "integration explorer"
   - "toolkit layout"
 ---
-# The 4 Toolkit Panels You Actually Use
+# ACE Toolkit Panels and Integration Development Perspective
 
-The ACE Toolkit looks busy at first because it is built on Eclipse, but you spend **95% of your time** in just 4 panels.
+The ACE Toolkit Integration Development perspective is organized around four core panels.
 
 ![ACE Toolkit Integration Development perspective showing the 4 main panels](/images/ace/toolkit-integration-development.png)
 
@@ -55,4 +55,4 @@ And watch the **Problems** tab next to **Properties** at the bottom:
 
 ---
 
-**Next:** [How ACE Fits Together (Node, Server, App, Flow) →](#topic-133)
+**Next:** [Create an ACE Application Project →](#topic-135)

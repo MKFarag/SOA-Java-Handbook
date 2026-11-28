@@ -1,18 +1,19 @@
 ---
 id: topic-198
 slug: mq-object-types-overview
-topicNumber: 198
-title: "MQ Object Types (QMGR, Queue, Channel, Listener)"
+topicNumber: 193
+title: "IBM MQ Core Object Types (Queue Manager, Queue, Listener, Channel)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 42
-sectionTitle: 'IBM MQ Commands'
+sectionNumber: 9
+sectionTitle: 'IBM MQ Queue Managers & Queues'
+sectionDescription: "Core MQ objects, runmqsc administration, Queue Manager lifecycle commands, and creating, altering, clearing, monitoring, and protecting local queues."
 versionBadge: 'IBM MQ 9.4'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Understand the 4 building blocks inside every IBM MQ setup: Queue Managers, Queues, Listeners, and Channels."
-object: "MQ Objects"
-action: "Understand Structure"
-commandName: "QMGR Queue Listener Channel"
+object: "IBM MQ Objects"
+action: "Understand Objects"
+commandName: "QMGR, Queue, Listener & Channel"
 synonyms:
   - "mq object types"
   - "queue manager vs queue vs channel"
@@ -20,7 +21,7 @@ synonyms:
   - "svrconn channel"
 ---
 
-# MQ Object Types (QMGR, Queue, Channel, Listener)
+# IBM MQ Core Object Types (Queue Manager, Queue, Listener, Channel)
 
 Every IBM MQ environment — from a developer laptop to a bank cluster — runs on **4 core objects**.
 
@@ -38,8 +39,8 @@ Every IBM MQ environment — from a developer laptop to a bank cluster — runs 
 ---
 
 > [!NOTE]
-> Running ACE and MQ **on the same PC in Local Bindings mode**? You only need a **Queue Manager** and **Local Queues** — Listener and `SVRCONN` channel are only required for TCP client connections or **MQ Explorer** remote UI access!
+> Running ACE and MQ **on the same PC in [Local Bindings mode](#topic-172)**? You only need a **Queue Manager** and **Local Queues** — Listener and `SVRCONN` channel are only required for TCP client connections or **MQ Explorer** remote UI access!
 
 ---
 
-**Next:** [crtmqm: Create a Queue Manager →](#topic-199)
+**Next:** [Run Interactive and Scripted MQSC Commands (runmqsc) →](#topic-197)

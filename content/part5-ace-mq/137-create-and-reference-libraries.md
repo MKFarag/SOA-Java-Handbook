@@ -1,17 +1,17 @@
 ---
 id: topic-137
 slug: create-and-reference-libraries
-topicNumber: 137
-title: "Create and Reference Libraries"
+topicNumber: 141
+title: "Create and Reference Libraries in an Application"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 37
-sectionTitle: 'ACE Toolkit & Packaging'
+sectionNumber: 2
+sectionTitle: 'ACE Toolkit, Applications, Libraries & Policies'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Create a Shared or Static Library and link your Application to it in the Toolkit."
-object: "Library Reference"
-action: "Link Library"
+object: "Library"
+action: "Create & Reference"
 commandName: "Manage Library References"
 synonyms:
   - "manage library references"
@@ -19,7 +19,7 @@ synonyms:
   - "included libraries"
   - "new library ace"
 ---
-# Create and Reference Libraries
+# Create and Reference Libraries in an Application
 
 Creating a library takes two steps: **create the library**, then tell your **Application** to reference it.
 

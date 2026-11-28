@@ -1,11 +1,11 @@
 ---
 id: topic-210
 slug: amqsput-send-test-message
-topicNumber: 210
-title: "amqsput: Send a Test Message from CLI"
+topicNumber: 206
+title: "Send Test Messages to an MQ Queue (amqsput)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 42
-sectionTitle: 'IBM MQ Commands'
+sectionNumber: 10
+sectionTitle: 'IBM MQ Networking, Security & Message Testing'
 versionBadge: 'IBM MQ 9.4'
 difficulty: Beginner
 readingTime: 2 min read
@@ -20,7 +20,7 @@ synonyms:
   - "pipe echo amqsput"
 ---
 
-# amqsput: Send a Test Message from CLI
+# Send Test Messages to an MQ Queue (amqsput)
 
 **`amqsput`** is IBM MQ's built-in sample tool for dropping a quick test message directly onto a queue from CMD or Bash.
 
@@ -59,4 +59,4 @@ echo {"orderId": 102, "amount": 99} | amqsput <InputQueueName> <QueueManagerName
 
 ---
 
-**Next:** [amqsget: Read Messages & Empty a Queue →](#topic-211)
+**Next:** [Read and Consume Messages from an MQ Queue (amqsget) →](#topic-211)

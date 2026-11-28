@@ -1,11 +1,11 @@
 ---
 id: topic-217
 slug: sql-server-odbc-linux-odbcini
-topicNumber: 217
+topicNumber: 212
 title: "Connect ACE to SQL Server on Linux (odbc.ini & ODBCINI)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 43
-sectionTitle: 'SQL Server & Database Setup'
+sectionNumber: 11
+sectionTitle: 'Database Connectivity (SQL Server, ODBC & JDBC)'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 3 min read
@@ -75,4 +75,4 @@ chmod 644 <OdbcIniPath>
 
 ---
 
-**Next:** [SQL Server Credentials, mqsicvp Test, JDBC & Flow Query →](#topic-218)
+**Next:** [Configure Database Credentials, Verify with mqsicvp, and Query SQL Server →](#topic-218)

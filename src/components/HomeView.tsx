@@ -524,13 +524,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
               {/* Grid of Sections for the Selected Pillar */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {selectedPillar.sections.map((section) => {
-                  const sectionTopics = ALL_TOPICS.filter(t => t.sectionNumber === section.sectionNumber);
+                  const sectionTopics = ALL_TOPICS.filter(t => t.part === section.part && t.sectionNumber === section.sectionNumber);
                   const completedCount = sectionTopics.filter(t => completedTopicIds.has(t.id)).length;
                   const isAllDone = sectionTopics.length > 0 && completedCount === sectionTopics.length;
 
                   return (
                     <div
-                      key={section.sectionNumber}
+                      key={`${section.part}-${section.sectionNumber}`}
                       className="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#18181b] hover:border-zinc-300 dark:hover:border-zinc-700 transition-all flex flex-col justify-between group shadow-xs"
                     >
                       <div className="space-y-2">

@@ -1,17 +1,17 @@
 ---
 id: topic-174
 slug: mqsiprofile-and-command-console
-topicNumber: 174
-title: "mqsiprofile & the ACE Command Console"
+topicNumber: 134
+title: "Initialize the ACE CLI Environment (mqsiprofile)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 41
-sectionTitle: 'Integration Node & Server Commands'
+sectionNumber: 1
+sectionTitle: 'ACE & MQ Architecture & Environment'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Load the IBM App Connect Enterprise environment with mqsiprofile (or open the ACE Console) before running any mqsi command."
-object: "ACE Environment"
-action: "Initialize CLI"
+object: "ACE CLI Environment"
+action: "Initialize Environment"
 commandName: "mqsiprofile"
 synonyms:
   - "mqsiprofile"
@@ -20,7 +20,7 @@ synonyms:
   - "initialize ace environment"
 ---
 
-# mqsiprofile & the ACE Command Console
+# Initialize the ACE CLI Environment (mqsiprofile)
 
 Every ACE CLI command (`mqsilist`, `mqsistart`, `mqsideploy`, `ibmint`) only works **after** your shell loads IBM's `mqsiprofile` paths and environment variables.
 
@@ -62,4 +62,4 @@ BIP8071I: Successful command completion.
 
 ---
 
-**Next:** [Fix: 'mqsi' Is Not Recognized as a Command →](#topic-175)
+**Next:** [Resolve 'mqsi' Command Not Recognized Errors →](#topic-175)

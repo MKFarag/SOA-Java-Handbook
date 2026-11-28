@@ -1,25 +1,25 @@
 ---
 id: topic-163
 slug: route-vs-filter-node
-topicNumber: 163
-title: "Route vs Filter: Split Messages by Content"
+topicNumber: 157
+title: "Route vs Filter Nodes: Content-Based Message Routing"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 39
-sectionTitle: 'App Connect Nodes'
+sectionNumber: 4
+sectionTitle: 'Transformation, Routing & Flow Control Nodes'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Compare the code-free Route node (unlimited XPath branches) against the older Filter node (ESQL True/False)."
-object: "Route & Filter Nodes"
-action: "Branch Message"
-commandName: "Route vs Filter"
+object: "Routing Nodes"
+action: "Branch by Content"
+commandName: "Route & Filter"
 synonyms:
   - "route node ace"
   - "filter node vs route node"
   - "xpath expression builder"
   - "dynamic terminals"
 ---
-# Route vs Filter: Split Messages by Content
+# Route vs Filter Nodes: Content-Based Message Routing
 
 Both **`Route`** and **`Filter`** inspect a field inside your message and send it down a matching branch — without modifying the message itself.
 
@@ -53,4 +53,4 @@ Both **`Route`** and **`Filter`** inspect a field inside your message and send i
 
 ---
 
-**Next:** [RouteToLabel & Label: Dynamic Branching →](#topic-164)
+**Next:** [RouteToLabel and Label Nodes: Dynamic Destination Routing →](#topic-164)

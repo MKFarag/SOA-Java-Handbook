@@ -1,11 +1,11 @@
 ---
 id: topic-213
 slug: mq-errors-log-var-mqm
-topicNumber: 213
-title: "MQ Error Logs (AMQERR01.LOG) & Troubleshooting"
+topicNumber: 219
+title: "Inspect IBM MQ Error Logs (AMQERR01.LOG) and Decode mqrc Codes"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 42
-sectionTitle: 'IBM MQ Commands'
+sectionNumber: 12
+sectionTitle: 'Monitoring, Tracing & Troubleshooting'
 versionBadge: 'IBM MQ 9.4'
 difficulty: Beginner
 readingTime: 2 min read
@@ -20,9 +20,9 @@ synonyms:
   - "mqrc lookup"
 ---
 
-# MQ Error Logs (AMQERR01.LOG) & Troubleshooting
+# Inspect IBM MQ Error Logs (AMQERR01.LOG) and Decode mqrc Codes
 
-Whenever IBM MQ throws an unclear failure (`2035`, channel won't start, Queue Manager fails to boot), open **`AMQERR01.LOG`** — always read the **bottom** (newest messages first!).
+Whenever IBM MQ throws an unclear failure (`2035` — see [Troubleshoot IBM MQ Connection Reason Codes](#topic-173) — channel won't start, or Queue Manager fails to boot), open **`AMQERR01.LOG`** and read from the **bottom** (newest entries first).
 
 ---
 
@@ -60,4 +60,4 @@ EXPLANATION: The inbound connection to channel '<ChannelName>' from host '<Clien
 
 ---
 
-**Next:** [IBM MQ Commands Cheat Sheet →](#topic-214)
+**Next Part — ESQL:** [Introduction: Compute, Filter & Database Nodes →](#topic-220)

@@ -1,18 +1,18 @@
 ---
 id: topic-206
 slug: dead-letter-and-alias-queues
-topicNumber: 206
-title: "Dead-Letter Queue (DLQ) & Alias Queues"
+topicNumber: 202
+title: "Configure Dead-Letter, Backout, and Alias Queues (DEADQ, BOQNAME, DEFINE QALIAS)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 42
-sectionTitle: 'IBM MQ Commands'
+sectionNumber: 9
+sectionTitle: 'IBM MQ Queue Managers & Queues'
 versionBadge: 'IBM MQ 9.4'
 difficulty: Intermediate
 readingTime: 2 min read
 shortDescription: "Set up a Dead-Letter Queue + Backout Queue to capture poison messages, and create QALIAS shortcuts."
-object: "DLQ & Alias Queues"
+object: "DLQ, Backout & Alias Queues"
 action: "Configure Safety Queues"
-commandName: "DEADQ BOQNAME QALIAS"
+commandName: "DEADQ, BOQNAME & DEFINE QALIAS"
 synonyms:
   - "dead letter queue mq"
   - "boqname bothresh"
@@ -20,7 +20,7 @@ synonyms:
   - "poison message backout mq"
 ---
 
-# Dead-Letter Queue (DLQ) & Alias Queues
+# Configure Dead-Letter, Backout, and Alias Queues (DEADQ, BOQNAME, DEFINE QALIAS)
 
 In production, never leave poison messages stuck looping infinitely on `<InputQueueName>`. Configure a **Backout Queue** (`BOQNAME` + `BOTHRESH`) and a Queue Manager **Dead-Letter Queue (`DEADQ`)**.
 
@@ -52,4 +52,4 @@ DEFINE QALIAS('<AliasQueueName>') TARGET('<OutputQueueName>') REPLACE
 
 ---
 
-**Next:** [MQ Listeners: Define & Start Port 1414 →](#topic-207)
+**Next Section — IBM MQ Networking, Security & Message Testing:** [Configure and Manage MQ Listeners (DEFINE LISTENER, DISPLAY LSSTATUS) →](#topic-207)

@@ -1,11 +1,11 @@
 ---
 id: topic-160
 slug: httprequest-node
-topicNumber: 160
+topicNumber: 168
 title: "HTTPRequest Node: Call an External REST API"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 39
-sectionTitle: 'App Connect Nodes'
+sectionNumber: 5
+sectionTitle: 'Transport & Integration Nodes (MQ, HTTP & File)'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
@@ -58,4 +58,4 @@ SET OutputLocalEnvironment.Destination.HTTP.RequestLine.Method = 'GET';
 
 ---
 
-**Next:** [FileInput Node: Pick Up Files Automatically →](#topic-161)
+**Next:** [FileInput Node: Poll Directories and Split File Records →](#topic-161)

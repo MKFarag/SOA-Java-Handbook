@@ -1,17 +1,18 @@
 ---
 id: topic-195
 slug: ace-web-ui-and-rest-admin
-topicNumber: 195
-title: "ACE Web User Interface & REST Admin Port"
+topicNumber: 214
+title: "Monitor and Administer Flows with ACE Web UI and REST Admin Port"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 41
-sectionTitle: 'Integration Node & Server Commands'
+sectionNumber: 12
+sectionTitle: 'Monitoring, Tracing & Troubleshooting'
+sectionDescription: "ACE Web UI monitoring, User/Service trace capture and log formatting, BIP error code lookup, MQRC connection reason codes, and AMQERR01.LOG analysis."
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Monitor flows, deploy BARs, and toggle User Trace directly from your web browser using the built-in ACE Web UI."
 object: "ACE Web UI"
-action: "Monitor in Browser"
+action: "Monitor & Manage"
 commandName: "ACE Web UI"
 synonyms:
   - "ace web user interface"
@@ -20,7 +21,7 @@ synonyms:
   - "data flow statistics web ui"
 ---
 
-# ACE Web User Interface & REST Admin Port
+# Monitor and Administer Flows with ACE Web UI and REST Admin Port
 
 Every ACE Node and Independent Integration Server ships with a clean **browser Web UI** where you can deploy BAR files, start/stop flows, and view message throughput charts — without installing the Toolkit on that server.
 
@@ -47,4 +48,4 @@ Every ACE Node and Independent Integration Server ships with a clean **browser W
 
 ---
 
-**Next:** [ACE Commands Quick Cheat Sheet →](#topic-196)
+**Next:** [Enable and Disable User and Service Trace (mqsichangetrace) →](#topic-193)

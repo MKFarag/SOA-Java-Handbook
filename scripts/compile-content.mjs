@@ -124,31 +124,49 @@ for (const dir of CONTENT_DIRS) {
   }
 }
 
-// Sort topics by sectionNumber then topicNumber
+const PART_ORDER = {
+  'Part 1: Java Core': 1,
+  'Part 2: Java EE & Jakarta EE': 2,
+  'Part 3: Spring Boot & Production Stack': 3,
+  'Part 4: Database Systems & Persistence': 4,
+  'Part 5: ACE & MQ': 5,
+  'Part 6: ESQL': 6
+};
+
+// Sort topics by part, sectionNumber, then topicNumber
 topics.sort((a, b) => {
+  const partA = PART_ORDER[a.part] || 99;
+  const partB = PART_ORDER[b.part] || 99;
+  if (partA !== partB) return partA - partB;
   const secA = a.sectionNumber || 1;
   const secB = b.sectionNumber || 1;
   if (secA !== secB) return secA - secB;
   return (a.topicNumber || 0) - (b.topicNumber || 0);
 });
 
-// Generate sections list dynamically
+// Generate sections list dynamically (scoped per part + sectionNumber)
 const sectionsMap = new Map();
 for (const topic of topics) {
   const secNum = topic.sectionNumber || 1;
-  if (!sectionsMap.has(secNum)) {
-    sectionsMap.set(secNum, {
+  const secKey = `${topic.part}::${secNum}`;
+  if (!sectionsMap.has(secKey)) {
+    sectionsMap.set(secKey, {
       sectionNumber: secNum,
       title: topic.sectionTitle || `Section ${secNum}`,
       part: topic.part,
-      description: topic.shortDescription || '',
+      description: topic.sectionDescription || topic.shortDescription || '',
       topicIds: []
     });
   }
-  const sec = sectionsMap.get(secNum);
+  const sec = sectionsMap.get(secKey);
   sec.topicIds.push(topic.id);
 }
-const sections = Array.from(sectionsMap.values()).sort((a, b) => a.sectionNumber - b.sectionNumber);
+const sections = Array.from(sectionsMap.values()).sort((a, b) => {
+  const partA = PART_ORDER[a.part] || 99;
+  const partB = PART_ORDER[b.part] || 99;
+  if (partA !== partB) return partA - partB;
+  return a.sectionNumber - b.sectionNumber;
+});
 
 fs.mkdirSync(path.dirname(OUTPUT_FILE), { recursive: true });
 fs.writeFileSync(OUTPUT_FILE, JSON.stringify(topics, null, 2), 'utf-8');

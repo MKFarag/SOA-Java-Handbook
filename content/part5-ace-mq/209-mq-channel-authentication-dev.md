@@ -1,18 +1,18 @@
 ---
 id: topic-209
 slug: mq-channel-authentication-dev
-topicNumber: 209
-title: "Channel Security & CHLAUTH Basics"
+topicNumber: 205
+title: "Configure MQ Channel Authentication and Permissions (CHLAUTH, CONNAUTH, setmqaut)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 42
-sectionTitle: 'IBM MQ Commands'
+sectionNumber: 10
+sectionTitle: 'IBM MQ Networking, Security & Message Testing'
 versionBadge: 'IBM MQ 9.4'
 difficulty: Intermediate
 readingTime: 2 min read
 shortDescription: "Understand why IBM MQ blocks remote connections by default with MQRC 2035 (CHLAUTH & CONNAUTH) and how to configure access safely."
 object: "MQ Channel Security"
-action: "Configure CHLAUTH"
-commandName: "CHLAUTH & CONNAUTH"
+action: "Configure Auth"
+commandName: "SET CHLAUTH & setmqaut"
 synonyms:
   - "mq chlauth 2035"
   - "set chlauth runmqsc"
@@ -20,7 +20,7 @@ synonyms:
   - "refresh security mq"
 ---
 
-# Channel Security & CHLAUTH Basics
+# Configure MQ Channel Authentication and Permissions (CHLAUTH, CONNAUTH, setmqaut)
 
 IBM MQ ships **secure by default**: every remote connection running as an OS administrator/privileged user (and default `SYSTEM.*` channels) gets blocked with **`MQRC 2035 (MQRC_NOT_AUTHORIZED)`**.
 
@@ -37,7 +37,7 @@ IBM MQ ships **secure by default**: every remote connection running as an OS adm
 
 ## Check What Blocked You First!
 
-Always inspect `AMQERR01.LOG` — MQ explicitly prints **which exact rule** rejected your connection. Then configure a scoped rule in `runmqsc`:
+Always inspect [`AMQERR01.LOG`](#topic-213) — MQ explicitly prints **which exact rule** rejected your connection. Then configure a scoped rule in `runmqsc`:
 
 ```text
 * Allow specific service user '<UserName>' over <ChannelName>
@@ -56,4 +56,4 @@ setmqaut -m <QueueManagerName> -n <InputQueueName> -t queue -p <UserName> +get +
 
 ---
 
-**Next:** [amqsput: Send a Test Message from CLI →](#topic-210)
+**Next:** [Send Test Messages to an MQ Queue (amqsput) →](#topic-210)

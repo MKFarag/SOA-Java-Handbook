@@ -1,27 +1,28 @@
 ---
 id: topic-146
 slug: flow-error-handling-trycatch-terminals
-topicNumber: 146
-title: "Flow Error Handling (TryCatch vs Terminals)"
+topicNumber: 149
+title: "Message Flow Error Handling (Rollback, Catch Terminals, TryCatch)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 38
-sectionTitle: 'ACE Message Flows'
+sectionNumber: 3
+sectionTitle: 'Message Flows & Execution Model'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Handle errors cleanly in a flow using TryCatch or Input Catch terminals so bad messages are logged safely."
 object: "Error Handling"
-action: "Catch & Recover"
-commandName: "TryCatch & Catch"
+action: "Handle Flow Errors"
+commandName: "TryCatch & Catch Terminals"
 synonyms:
   - "trycatch vs catch terminal"
   - "error handling message flow"
   - "exceptionlist"
   - "backout queue"
+  - "trycatch node"
 ---
-# Flow Error Handling (TryCatch vs Terminals)
+# Message Flow Error Handling (Rollback, Catch Terminals, TryCatch)
 
-Every production flow needs a plan when bad JSON arrives or a downstream API fails. You can catch errors either for the **whole flow** or around **one risky section**.
+Every production flow needs a plan when bad JSON arrives or a downstream API fails. You can catch errors either for the **whole flow** or around **one risky section** (see [TryCatch, Throw, and Trace Nodes](#topic-165)).
 
 ![Error handler subflow recording a message in Flow Exerciser](/images/ace/subflow-error-handler-exerciser.png)
 
@@ -46,4 +47,4 @@ When a message enters a **Catch** path, ACE puts the error details in `InputExce
 
 ---
 
-**Next:** [FlowOrder: Control Which Path Runs First →](#topic-147)
+**Next:** [Test and Inspect Flows with Flow Exerciser →](#topic-145)

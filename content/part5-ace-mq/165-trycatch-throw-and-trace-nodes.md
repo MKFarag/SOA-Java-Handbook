@@ -1,25 +1,25 @@
 ---
 id: topic-165
 slug: trycatch-throw-and-trace-nodes
-topicNumber: 165
-title: "TryCatch, Throw & Trace: Handle Errors & Debug"
+topicNumber: 160
+title: "TryCatch, Throw, and Trace Nodes: Error Control and Debug Logging"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 39
-sectionTitle: 'App Connect Nodes'
+sectionNumber: 4
+sectionTitle: 'Transformation, Routing & Flow Control Nodes'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Catch local errors with TryCatch, fail explicitly with Throw, and write quick debug logs using Trace."
-object: "TryCatch, Throw, Trace"
-action: "Catch & Debug"
-commandName: "TryCatch Throw Trace"
+object: "Error & Debug Nodes"
+action: "Catch, Throw & Trace"
+commandName: "TryCatch, Throw & Trace"
 synonyms:
   - "trace node ace"
   - "throw node"
   - "trycatch node"
   - "debug file trace pattern"
 ---
-# TryCatch, Throw & Trace: Handle Errors & Debug
+# TryCatch, Throw, and Trace Nodes: Error Control and Debug Logging
 
 These three nodes (in the **Construction** and **Error Handling** drawers) give you fine-grained error control and easy visibility into message contents.
 
@@ -57,4 +57,4 @@ Exception: ${ExceptionList}
 
 ---
 
-**Next:** [AggregateControl, Request & Reply: Fan-Out / Fan-In →](#topic-166)
+**Next:** [Aggregation Nodes (AggregateControl, Request, Reply): Fan-Out / Fan-In →](#topic-166)

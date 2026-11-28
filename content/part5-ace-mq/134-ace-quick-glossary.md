@@ -1,18 +1,18 @@
 ---
 id: topic-134
 slug: ace-quick-glossary
-topicNumber: 134
-title: "ACE & MQ Quick Glossary"
+topicNumber: 133
+title: "ACE & IBM MQ Terminology Glossary"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 37
-sectionTitle: 'ACE Toolkit & Packaging'
+sectionNumber: 1
+sectionTitle: 'ACE & MQ Architecture & Environment'
 versionBadge: 'ACE 12.0 / MQ 9.4'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Plain-English translation of every IBM ACE and IBM MQ term you will see in tutorials, commands, and errors."
 object: "Terminology"
-action: "Translate Terms"
-commandName: "ACE Glossary"
+action: "Lookup Terms"
+commandName: "ACE & MQ Glossary"
 synonyms:
   - "broker vs integration node"
   - "execution group"
@@ -20,7 +20,7 @@ synonyms:
   - "ace glossary"
   - "mq terminology"
 ---
-# ACE & MQ Quick Glossary
+# ACE & IBM MQ Terminology Glossary
 
 IBM documentation mixes new ACE names with older WebSphere Message Broker names. Keep this cheat table handy whenever a term looks unfamiliar.
 
@@ -47,11 +47,12 @@ IBM documentation mixes new ACE names with older WebSphere Message Broker names.
 | :--- | :--- | :--- |
 | **Queue Manager (QMGR)** | The MQ server instance that hosts queues and delivers messages | `<QueueManagerName>` |
 | **Local Queue (`QLOCAL`)** | A mailbox stored inside a Queue Manager where messages wait | `<InputQueueName>`, `<OutputQueueName>` |
-| **Message Flow vs. Queue** | **MQ** stores messages safely on disk; **ACE** reads, transforms, and routes them | MQ = Mailbox, ACE = Worker |
+
+For a detailed role comparison between IBM MQ and ACE, see [IBM MQ vs App Connect Enterprise](#topic-167).
 
 > [!TIP]
 > Watch out for the word **"Node"**: in CLI commands (`mqsilist`, **Integration Node**), it means the ACE runtime manager; on the **Flow Canvas**, it means a single building block like `HTTPInput` or `Compute`.
 
 ---
 
-**Next:** [Create Your First Application →](#topic-135)
+**Next:** [Initialize the ACE CLI Environment (mqsiprofile) →](#topic-174)

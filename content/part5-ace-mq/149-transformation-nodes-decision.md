@@ -1,11 +1,12 @@
 ---
 id: topic-149
 slug: transformation-nodes-decision
-topicNumber: 149
-title: "Mapping vs Compute vs JavaCompute: Which Node?"
+topicNumber: 152
+title: "Choose a Transformation Node (Mapping vs Compute vs JavaCompute)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 39
-sectionTitle: 'App Connect Nodes'
+sectionNumber: 4
+sectionTitle: 'Transformation, Routing & Flow Control Nodes'
+sectionDescription: "Mapping, Compute, JavaCompute, ResetContentDescriptor, Route/Filter, RouteToLabel, FlowOrder, TryCatch/Throw/Trace, and Aggregation nodes."
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
@@ -19,9 +20,9 @@ synonyms:
   - "when to use mapping node"
   - "transformation nodes ace"
 ---
-# Mapping vs Compute vs JavaCompute: Which Node?
+# Choose a Transformation Node (Mapping vs Compute vs JavaCompute)
 
-New ACE developers often ask: *"There are three nodes that transform messages — which one should I drag onto my flow?"* Use this simple rule of thumb.
+ACE provides three message transformation nodes; choose based on schema availability, logic complexity, and library requirements.
 
 ![Decision diagram comparing Mapping, Compute, and JavaCompute nodes](/images/ace/diagram-transform-nodes.svg)
 
@@ -48,4 +49,4 @@ New ACE developers often ask: *"There are three nodes that transform messages �
 
 ---
 
-**Next:** [Mapping Node (.map): Drag-and-Drop Mapping →](#topic-150)
+**Next:** [Mapping Node (.map): Visual Graphical Data Mapping →](#topic-150)

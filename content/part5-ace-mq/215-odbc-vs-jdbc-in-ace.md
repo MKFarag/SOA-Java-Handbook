@@ -1,17 +1,18 @@
 ---
 id: topic-215
 slug: odbc-vs-jdbc-in-ace
-topicNumber: 215
-title: "ODBC vs JDBC in ACE: Which Database Setup Do You Need?"
+topicNumber: 210
+title: "ODBC vs JDBC in ACE and SQL Server Network Prerequisites"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 43
-sectionTitle: 'SQL Server & Database Setup'
+sectionNumber: 11
+sectionTitle: 'Database Connectivity (SQL Server, ODBC & JDBC)'
+sectionDescription: "Choosing ODBC vs JDBC in ACE, Windows 64-bit ODBC DSN and Linux odbc.ini setup, mqsisetdbparms credentials, mqsicvp verification, and JDBCProviders."
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Know when ACE needs an ODBC Data Source (Compute, Database, Filter) versus a JDBC Providers Policy (Mapping, JavaCompute)."
-object: "ODBC vs JDBC"
-action: "Choose Connection"
+object: "Database Connectivity"
+action: "Choose & Prepare"
 commandName: "ODBC vs JDBC"
 synonyms:
   - "odbc vs jdbc ace"
@@ -22,7 +23,7 @@ synonyms:
   - "test-netconnection 1433"
 ---
 
-# ODBC vs JDBC in ACE: Which Database Setup Do You Need?
+# ODBC vs JDBC in ACE and SQL Server Network Prerequisites
 
 In IBM App Connect Enterprise (ACE), **the node you put on your flow decides whether you set up ODBC or JDBC** to talk to Microsoft SQL Server.
 

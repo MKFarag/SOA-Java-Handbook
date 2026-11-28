@@ -1,25 +1,25 @@
 ---
 id: topic-145
 slug: test-with-flow-exerciser
-topicNumber: 145
-title: "Test Your Flow with Flow Exerciser"
+topicNumber: 150
+title: "Test and Inspect Flows with Flow Exerciser"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 38
-sectionTitle: 'ACE Message Flows'
+sectionNumber: 3
+sectionTitle: 'Message Flows & Execution Model'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Deploy, send a test message, and click green wires and blue envelopes to inspect live message trees inside your flow."
 object: "Flow Exerciser"
 action: "Test & Inspect"
-commandName: "Start Flow Exerciser"
+commandName: "Flow Exerciser"
 synonyms:
   - "flow exerciser ace"
   - "test flow toolkit"
   - "recorded message"
   - "blue envelope debug"
 ---
-# Test Your Flow with Flow Exerciser
+# Test and Inspect Flows with Flow Exerciser
 
 Before opening external tools like Postman or `amqsput`, use the Toolkit's built-in **Flow Exerciser** to send a test message and inspect what every single node produced.
 
@@ -49,4 +49,4 @@ Before opening external tools like Postman or `amqsput`, use the Toolkit's built
 
 ---
 
-**Next:** [Flow Error Handling (TryCatch vs Terminals) →](#topic-146)
+**Next:** [Common Message Flow Patterns and Transport Selection (HTTP vs MQ vs File) →](#topic-148)

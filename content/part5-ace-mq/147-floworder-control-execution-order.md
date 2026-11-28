@@ -1,17 +1,17 @@
 ---
 id: topic-147
 slug: floworder-control-execution-order
-topicNumber: 147
-title: "FlowOrder: Control Which Path Runs First"
+topicNumber: 159
+title: "FlowOrder Node: Enforce Sequential Branch Execution Order"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 38
-sectionTitle: 'ACE Message Flows'
+sectionNumber: 4
+sectionTitle: 'Transformation, Routing & Flow Control Nodes'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Guarantee whether Branch 1 finishes completely before Branch 2 starts when splitting one wire."
 object: "FlowOrder Node"
-action: "Guarantee Order"
+action: "Control Execution Order"
 commandName: "FlowOrder"
 synonyms:
   - "floworder node"
@@ -19,7 +19,7 @@ synonyms:
   - "first terminal second terminal"
   - "multiple wires from one terminal"
 ---
-# FlowOrder: Control Which Path Runs First
+# FlowOrder Node: Enforce Sequential Branch Execution Order
 
 If you draw **two wires directly** out of one `Out` terminal, ACE decides on its own which wire runs first. Drop in a **FlowOrder** node whenever execution order matters.
 
@@ -50,4 +50,4 @@ If you draw **two wires directly** out of one `Out` terminal, ACE decides on its
 
 ---
 
-**Next:** [5 Flow Patterns & HTTP vs MQ vs File →](#topic-148)
+**Next:** [TryCatch, Throw, and Trace Nodes: Error Control and Debug Logging →](#topic-165)

@@ -1,25 +1,25 @@
 ---
 id: topic-144
 slug: message-domains-parsers
-topicNumber: 144
-title: "Message Domains (JSON, XMLNSC, DFDL, BLOB, MIME)"
+topicNumber: 148
+title: "Message Domains and Parsers (JSON, XMLNSC, DFDL, BLOB, MIME, SOAP)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 38
-sectionTitle: 'ACE Message Flows'
+sectionNumber: 3
+sectionTitle: 'Message Flows & Execution Model'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Choose the right Input Message Domain parser so ACE can read JSON, XML, CSV, fixed-width files, or raw binary."
 object: "Message Domain"
 action: "Select Parser"
-commandName: "Input Message Parsing"
+commandName: "Message Domain Parser"
 synonyms:
   - "message domains ace"
   - "xmlnsc vs json vs blob"
   - "dfdl parser"
   - "blob vs xmlnsc"
 ---
-# Message Domains (JSON, XMLNSC, DFDL, BLOB, MIME)
+# Message Domains and Parsers (JSON, XMLNSC, DFDL, BLOB, MIME, SOAP)
 
 A **Message Domain** tells ACE *which language* the incoming bytes are written in so it knows how to parse fields into a tree.
 
@@ -53,8 +53,8 @@ DECLARE id CHARACTER InputRoot.XMLNSC.Order.OrderId;
 ```
 
 > [!WARNING]
-> Setting `XMLNSC` on an `MQInput` node that receives plain JSON causes an immediate **parser exception** (`BIP5025E`). If a single node receives JSON one time and raw text another, use `BLOB` and switch mid-flow with **ResetContentDescriptor**!
+> Setting `XMLNSC` on an `MQInput` node that receives plain JSON causes an immediate **parser exception** (`BIP5025E`). If a single node receives JSON one time and raw text another, use `BLOB` and switch mid-flow with **[ResetContentDescriptor](#topic-153)**!
 
 ---
 
-**Next:** [Test Your Flow with Flow Exerciser →](#topic-145)
+**Next:** [Message Flow Error Handling (Rollback, Catch Terminals, TryCatch) →](#topic-146)

@@ -1,18 +1,18 @@
 ---
 id: topic-200
 slug: strmqm-endmqm-dltmqm
-topicNumber: 200
-title: "strmqm, endmqm & dltmqm: Start, Stop & Delete"
+topicNumber: 196
+title: "Start, Stop, and Delete Queue Managers (strmqm, endmqm, dltmqm)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 42
-sectionTitle: 'IBM MQ Commands'
+sectionNumber: 9
+sectionTitle: 'IBM MQ Queue Managers & Queues'
 versionBadge: 'IBM MQ 9.4'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Start a Queue Manager with strmqm, shut it down cleanly or immediately with endmqm, and remove old QMGRs with dltmqm."
-object: "QMGR Lifecycle"
-action: "Start, Stop, Delete"
-commandName: "strmqm endmqm dltmqm"
+object: "Queue Manager"
+action: "Start, Stop & Delete"
+commandName: "strmqm, endmqm & dltmqm"
 synonyms:
   - "strmqm"
   - "endmqm"
@@ -20,7 +20,7 @@ synonyms:
   - "stop queue manager immediate"
 ---
 
-# strmqm, endmqm & dltmqm: Start, Stop & Delete
+# Start, Stop, and Delete Queue Managers (strmqm, endmqm, dltmqm)
 
 Manage the full lifecycle of an IBM MQ Queue Manager from your OS shell (`CMD` or `Bash`, not inside `runmqsc`).
 
@@ -59,4 +59,4 @@ IBM MQ queue manager '<QueueManagerName>' started using V9.4.0.0.
 
 ---
 
-**Next:** [dspmq & dspmqver: Check Queue Managers & Version →](#topic-201)
+**Next:** [Check Queue Manager Status and MQ Version (dspmq, dspmqver) →](#topic-201)

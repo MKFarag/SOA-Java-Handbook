@@ -1,18 +1,18 @@
 ---
 id: topic-191
 slug: mqsistartmsgflow-and-stopmsgflow
-topicNumber: 191
-title: "mqsistartmsgflow & mqsistopmsgflow"
+topicNumber: 190
+title: "Start and Stop Message Flows and Applications (mqsistartmsgflow, mqsistopmsgflow)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 41
-sectionTitle: 'Integration Node & Server Commands'
+sectionNumber: 8
+sectionTitle: 'BAR Packaging, Deployment & Runtime Control'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Pause or resume individual Message Flows or entire Applications without stopping the Integration Server."
-object: "Flow Control"
+object: "Message Flow Control"
 action: "Start & Stop Flows"
-commandName: "mqsistartmsgflow mqsistopmsgflow"
+commandName: "mqsistartmsgflow & mqsistopmsgflow"
 synonyms:
   - "mqsistartmsgflow"
   - "mqsistopmsgflow"
@@ -20,7 +20,7 @@ synonyms:
   - "pause message flow"
 ---
 
-# mqsistartmsgflow & mqsistopmsgflow
+# Start and Stop Message Flows and Applications (mqsistartmsgflow, mqsistopmsgflow)
 
 Need to pause one buggy flow during maintenance while keeping other flows on the same server running? Use **`mqsistopmsgflow`** and **`mqsistartmsgflow`**.
 
@@ -63,4 +63,4 @@ mqsistopmsgflow -i localhost -p 7600 -k <ApplicationName> -m <MessageFlowName>
 
 ---
 
-**Next:** [mqsireload: Restart Execution Groups & Reload Policies →](#topic-192)
+**Next:** [Reload Integration Servers and Security Credentials (mqsireload) →](#topic-192)

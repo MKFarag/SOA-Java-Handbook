@@ -1,16 +1,16 @@
 ---
 id: topic-186
 slug: independent-integration-server
-topicNumber: 186
-title: "Independent Integration Server (mqsicreateworkdir)"
+topicNumber: 185
+title: "Create and Run an Independent Integration Server (mqsicreateworkdir, IntegrationServer)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 41
-sectionTitle: 'Integration Node & Server Commands'
+sectionNumber: 7
+sectionTitle: 'Integration Nodes & Integration Servers'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 3 min read
 shortDescription: "Create and launch a lightweight, standalone ACE Integration Server in seconds with zero Integration Node required."
-object: "Independent Server"
+object: "Independent Integration Server"
 action: "Create & Run"
 commandName: "mqsicreateworkdir & IntegrationServer"
 synonyms:
@@ -20,7 +20,7 @@ synonyms:
   - "docker standalone ace server"
 ---
 
-# Independent Integration Server (mqsicreateworkdir)
+# Create and Run an Independent Integration Server (mqsicreateworkdir, IntegrationServer)
 
 In ACE 12, you don't even have to create an Integration Node for local testing or Docker containers! You can create a folder with **`mqsicreateworkdir`** and launch **`IntegrationServer`** directly.
 
@@ -79,4 +79,4 @@ BIP1991I: Integration server has finished initialization.
 
 ---
 
-**Next:** [Configure Servers with server.conf.yaml →](#topic-187)
+**Next:** [Configure Integration Servers with server.conf.yaml →](#topic-187)

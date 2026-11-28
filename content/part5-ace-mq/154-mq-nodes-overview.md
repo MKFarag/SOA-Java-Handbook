@@ -1,27 +1,28 @@
 ---
 id: topic-154
 slug: mq-nodes-overview
-topicNumber: 154
-title: "MQ Nodes Overview (Input, Output, Get, Reply)"
+topicNumber: 162
+title: "IBM MQ Nodes Comparison (MQInput, MQOutput, MQGet, MQReply)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 39
-sectionTitle: 'App Connect Nodes'
+sectionNumber: 5
+sectionTitle: 'Transport & Integration Nodes (MQ, HTTP & File)'
+sectionDescription: "IBM MQ nodes (MQInput, MQOutput, MQGet, MQReply), HTTP/REST nodes (HTTPInput, HTTPReply, HTTPRequest), and File nodes (FileInput, FileOutput, FileRead)."
 versionBadge: 'ACE 12.0 / MQ 9.4'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Tell the 4 core IBM MQ nodes apart at a glance: MQInput starts a flow, MQOutput sends, MQGet reads mid-flow, MQReply answers."
 object: "IBM MQ Nodes"
-action: "Compare 4 Nodes"
-commandName: "MQInput MQOutput MQGet MQReply"
+action: "Compare MQ Nodes"
+commandName: "MQInput, MQOutput, MQGet & MQReply"
 synonyms:
   - "mqinput vs mqget"
   - "mqoutput vs mqreply"
   - "ace mq nodes difference"
   - "ibm mq palette"
 ---
-# MQ Nodes Overview (Input, Output, Get, Reply)
+# IBM MQ Nodes Comparison (MQInput, MQOutput, MQGet, MQReply)
 
-ACE gives you **4 main IBM MQ nodes**. Beginners often mix up `MQInput` vs. `MQGet`, or `MQOutput` vs. `MQReply`. Look at where each node sits in a flow:
+ACE provides four core IBM MQ nodes, each designed for a specific position and messaging role in a flow:
 
 ![Diagram comparing MQInput (start), MQGet (middle), MQOutput (send to fixed queue), and MQReply (send to ReplyToQ)](/images/ace/diagram-mq-nodes.svg)
 

@@ -1,18 +1,18 @@
 ---
 id: topic-219
 slug: bip-codes-reference-directory
-topicNumber: 219
-title: "BIP Codes Reference Directory (By Symptom)"
+topicNumber: 217
+title: "ACE BIP Info and Error Codes Reference (mqsiexplain)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 44
-sectionTitle: 'BIP Codes Reference'
+sectionNumber: 12
+sectionTitle: 'Monitoring, Tracing & Troubleshooting'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 3 min read
 shortDescription: "Instant plain-English guide to every common IBM ACE BIP info and error code grouped by what you were doing when you saw it."
 object: "BIP Codes"
-action: "Lookup & Fix"
-commandName: "BIP Codes Directory"
+action: "Lookup & Troubleshoot"
+commandName: "BIP Codes & mqsiexplain"
 synonyms:
   - "bip codes reference"
   - "bip8018e"
@@ -21,7 +21,7 @@ synonyms:
   - "bip8290i bip8299i"
 ---
 
-# BIP Codes Reference Directory (By Symptom)
+# ACE BIP Info and Error Codes Reference (mqsiexplain)
 
 IBM ACE prints a **`BIPxxxx`** message code in the console, Web UI, and logs (`I` = Info/Good, `W` = Warning, `E` = Error). Find your code below grouped by where it happens.
 
@@ -72,4 +72,4 @@ IBM ACE prints a **`BIPxxxx`** message code in the console, Web UI, and logs (`I
 
 ---
 
-**Next Part — ESQL:** [Introduction: Compute, Filter & Database Nodes →](#topic-220)
+**Next:** [Troubleshoot IBM MQ Connection Reason Codes (MQRC 2059, 2058, 2085, 2035, 2538) →](#topic-173)

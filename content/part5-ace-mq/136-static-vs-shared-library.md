@@ -1,17 +1,17 @@
 ---
 id: topic-136
 slug: static-vs-shared-library
-topicNumber: 136
+topicNumber: 140
 title: "Static Library vs Shared Library"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 37
-sectionTitle: 'ACE Toolkit & Packaging'
+sectionNumber: 2
+sectionTitle: 'ACE Toolkit, Applications, Libraries & Policies'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 3 min read
 shortDescription: "Know exactly when to use a Static Library (copied into each app) versus a Shared Library (deployed once, shared at runtime)."
 object: "Library"
-action: "Compare & Choose"
+action: "Compare Library Types"
 commandName: "Static vs Shared Library"
 synonyms:
   - "static library vs shared library"
@@ -61,4 +61,4 @@ Notice what appears on the Integration Server after deployment: **Shared librari
 
 ---
 
-**Next:** [Create and Reference Libraries →](#topic-137)
+**Next:** [Create and Reference Libraries in an Application →](#topic-137)

@@ -1,17 +1,17 @@
 ---
 id: topic-205
 slug: display-qstatus-monitor-queues
-topicNumber: 205
-title: "DISPLAY QSTATUS: Who Is Connected & Queue Depth"
+topicNumber: 201
+title: "Monitor Queue Depth and Active Handles (DISPLAY QSTATUS)"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 42
-sectionTitle: 'IBM MQ Commands'
+sectionNumber: 9
+sectionTitle: 'IBM MQ Queue Managers & Queues'
 versionBadge: 'IBM MQ 9.4'
 difficulty: Intermediate
 readingTime: 2 min read
 shortDescription: "Diagnose stuck queues by checking live open readers (IPPROCS), writers (OPPROCS), and exact connected PIDs with TYPE(HANDLE)."
-object: "Queue Monitoring"
-action: "Check Handles"
+object: "Queue Status"
+action: "Monitor Depth & Handles"
 commandName: "DISPLAY QSTATUS"
 synonyms:
   - "display qstatus"
@@ -20,7 +20,7 @@ synonyms:
   - "who is reading my queue mq"
 ---
 
-# DISPLAY QSTATUS: Who Is Connected & Queue Depth
+# Monitor Queue Depth and Active Handles (DISPLAY QSTATUS)
 
 Messages piling up in `<InputQueueName>`? Run **`DISPLAY QSTATUS`** inside `runmqsc` to see **if ACE is actually listening** and **which exact process holds the queue open**.
 
@@ -55,7 +55,7 @@ AMQ8450I: Display queue status details.
 
 ---
 
-## Reading `IPPROCS` Like a Pro
+## Interpreting `CURDEPTH` and `IPPROCS`
 
 | `CURDEPTH` | `IPPROCS` (Open Readers) | Meaning |
 | :--- | :--- | :--- |
@@ -65,4 +65,4 @@ AMQ8450I: Display queue status details.
 
 ---
 
-**Next:** [Dead-Letter Queue (DLQ) & Alias Queues →](#topic-206)
+**Next:** [Configure Dead-Letter, Backout, and Alias Queues (DEADQ, BOQNAME, DEFINE QALIAS) →](#topic-206)

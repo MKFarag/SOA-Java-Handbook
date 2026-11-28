@@ -1,17 +1,17 @@
 ---
 id: topic-161
 slug: fileinput-node
-topicNumber: 161
-title: "FileInput Node: Pick Up Files Automatically"
+topicNumber: 169
+title: "FileInput Node: Poll Directories and Split File Records"
 part: 'Part 5: ACE & MQ'
-sectionNumber: 39
-sectionTitle: 'App Connect Nodes'
+sectionNumber: 5
+sectionTitle: 'Transport & Integration Nodes (MQ, HTTP & File)'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
 shortDescription: "Poll a folder for CSV, XML, or text files and split records one-by-one into your message flow."
 object: "FileInput Node"
-action: "Watch Directory"
+action: "Poll Directory"
 commandName: "FileInput"
 synonyms:
   - "fileinput node ace"
@@ -19,7 +19,7 @@ synonyms:
   - "input directory"
   - "archive folder ace"
 ---
-# FileInput Node: Pick Up Files Automatically
+# FileInput Node: Poll Directories and Split File Records
 
 **`FileInput`** watches a local or mounted directory and starts your flow whenever a new file matching your pattern drops into the folder.
 
@@ -49,4 +49,4 @@ By default, ACE manages subdirectories automatically inside your **Input directo
 
 ---
 
-**Next:** [FileOutput & FileRead: Write or Read Files →](#topic-162)
+**Next:** [FileOutput and FileRead Nodes: Write and Read Files →](#topic-162)
