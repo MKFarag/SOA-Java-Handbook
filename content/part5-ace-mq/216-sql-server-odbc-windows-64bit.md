@@ -1,7 +1,7 @@
 ---
 id: topic-216
 slug: sql-server-odbc-windows-64bit
-topicNumber: 211
+topicNumber: 179
 title: "Connect ACE to SQL Server on Windows (64-bit ODBC)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 11
@@ -19,7 +19,6 @@ synonyms:
   - "system dsn sql server"
   - "odbcad32.exe"
 ---
-
 # Connect ACE to SQL Server on Windows (64-bit ODBC)
 
 On **Windows**, IBM ACE does **not** use text `.ini` files — it reads **System DSNs** directly from the **64-bit** Windows ODBC Data Source Administrator.

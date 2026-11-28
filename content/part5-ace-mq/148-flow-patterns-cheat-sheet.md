@@ -1,7 +1,7 @@
 ---
 id: topic-148
 slug: flow-patterns-cheat-sheet
-topicNumber: 151
+topicNumber: 145
 title: "Common Message Flow Patterns and Transport Selection (HTTP vs MQ vs File)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 3

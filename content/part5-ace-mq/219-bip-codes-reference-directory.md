@@ -1,7 +1,7 @@
 ---
 id: topic-219
 slug: bip-codes-reference-directory
-topicNumber: 217
+topicNumber: 184
 title: "ACE BIP Info and Error Codes Reference (mqsiexplain)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 12
@@ -20,7 +20,6 @@ synonyms:
   - "bip2521e bip5025e bip2677e"
   - "bip8290i bip8299i"
 ---
-
 # ACE BIP Info and Error Codes Reference (mqsiexplain)
 
 IBM ACE prints a **`BIPxxxx`** message code in the console, Web UI, and logs (`I` = Info/Good, `W` = Warning, `E` = Error). Find your code below grouped by where it happens.
@@ -72,4 +71,4 @@ IBM ACE prints a **`BIPxxxx`** message code in the console, Web UI, and logs (`I
 
 ---
 
-**Next:** [Troubleshoot IBM MQ Connection Reason Codes (MQRC 2059, 2058, 2085, 2035, 2538) →](#topic-173)
+**Next:** [Troubleshoot IBM MQ Errors (MQRC Codes, AMQERR01.LOG, and mqrc) →](#topic-173)

@@ -1,7 +1,7 @@
 ---
 id: topic-152
 slug: javacompute-node-java-transform
-topicNumber: 155
+topicNumber: 149
 title: "JavaCompute Node: Use Java Libraries & Custom Logic"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 4

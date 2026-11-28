@@ -1,64 +1,75 @@
 ---
 id: topic-136
 slug: static-vs-shared-library
-topicNumber: 140
-title: "Static Library vs Shared Library"
+topicNumber: 137
+title: "Static vs Shared Libraries: Compare, Create, and Reference"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 2
 sectionTitle: 'ACE Toolkit, Applications, Libraries & Policies'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
-readingTime: 3 min read
-shortDescription: "Know exactly when to use a Static Library (copied into each app) versus a Shared Library (deployed once, shared at runtime)."
+readingTime: 4 min read
+shortDescription: "Compare Static vs. Shared Libraries, create and link libraries to Applications, and follow deploy order and Broker Schema rules."
 object: "Library"
-action: "Compare Library Types"
-commandName: "Static vs Shared Library"
+action: "Compare, Create & Reference"
+commandName: "Static & Shared Libraries"
 synonyms:
   - "static library vs shared library"
   - "ace library types"
   - "shared library deployment"
   - "reuse esql schema"
+  - "manage library references"
+  - "reference shared library"
+  - "included libraries"
+  - "new library ace"
 ---
-# Static Library vs Shared Library
-
-A **Library** holds reusable assets — XML/JSON schemas, ESQL modules, subflows, or maps — that more than one Application needs. ACE gives you two very different types.
+# Static vs Shared Libraries: Compare, Create, and Reference
+A **Library** holds reusable assets — XML/JSON schemas, ESQL modules, subflows, or maps — shared across flows or Applications. ACE provides **Static Libraries** and **Shared Libraries**.
 
 ![Diagram comparing how Static Libraries copy into each App BAR vs how Shared Libraries deploy once to the server](/images/ace/diagram-static-vs-shared-library.svg)
 
 ---
 
-## Side-by-Side Comparison
+## Static vs. Shared Library Comparison
 
 | Feature | Static Library | Shared Library |
 | :--- | :--- | :--- |
 | **Where it lives at runtime** | Copied inside **each** App's BAR file | Deployed **once** directly to the Integration Server |
-| **When you change 1 file** | Must rebuild and redeploy **every** App that uses it | Redeploy **only** the Shared Library; all Apps use it immediately |
-| **App version independence** | App A can keep v1 while App B upgrades to v2 | All referencing Apps always see the single deployed version |
-| **Can hold a `.msgflow`?** | No (only subflows, schemas, maps, ESQL, Java) | **No** (only subflows, schemas, maps, ESQL, Java) |
-| **Can reference the other?** | Static cannot reference Shared | Shared cannot reference Static |
+| **When you change 1 file** | Must rebuild and redeploy **every** App that uses it | Redeploy **only** the Shared Library; all Apps pick up the change immediately |
+| **App version independence** | App A can stay on v1 while App B upgrades to v2 | All referencing Apps see the single deployed version |
+| **Can hold a `.msgflow`?** | No (only subflows, schemas, maps, ESQL, Java) | No (only subflows, schemas, maps, ESQL, Java) |
+| **Cross-references** | Static cannot reference Shared | Shared cannot reference Static |
 
----
-
-## Toolkit & Runtime View
-
-When you create a library, the Toolkit asks you to pick **Shared library** or **Static library**:
+- Choose a **Shared Library** when 2+ apps share company schemas (such as a common error subflow or enterprise XSD) and should receive updates from one deployment.
+- Choose a **Static Library** when an application needs its own locked snapshot of helper files isolated from other teams' updates.
 
 ![New Library wizard showing Shared library and Static library radio options](/images/ace/toolkit-new-library-static-vs-shared.png)
 
-Notice what appears on the Integration Server after deployment: **Shared libraries** sit directly beside Applications on the server tree, while **Static libraries** stay hidden inside each Application folder.
+---
+
+## Create and Reference a Library
+
+![Toolkit Quick Start options to create an Application or Shared Library](/images/ace/toolkit-quickstart-app-shared-lib.png)
+
+1. Right-click empty space in **Application Development** -> **New -> Library...**, enter `<LibraryName>`, choose **Shared library** or **Static library**, and click **Finish**.
+2. Right-click your Application (`<ApplicationName>`) -> **Manage Library References...**, check `<LibraryName>`, and click **OK**.
+
+Your linked library appears under **Included Libraries** inside the Application:
+
+![Application tree showing a linked library under Included Libraries](/images/ace/toolkit-included-libraries.png)
+
+---
+
+## Runtime Deployment Order & Schema Rules
 
 ![Integration Explorer runtime view showing Shared libraries deployed alongside Applications](/images/ace/runtime-static-vs-shared-libraries.png)
 
----
-
-## Simple Rule: Which One Should I Pick?
-
-- Choose a **Shared Library** when 2+ apps share company schemas (like a `CommonErrorSubflow` or enterprise XSD) and everyone should get fixes immediately in one deploy.
-- Choose a **Static Library** when an app needs its own locked snapshot of helper files and must **not** change when another team updates the library.
+- **Shared Library deploy order:** Deploy the **Shared Library first** to the Integration Server, then deploy the Application (or include both in the same BAR file). Missing Shared Libraries cause `BIP4395E` on deploy.
+- **Static Library:** Automatically bundled inside each Application's BAR file with no separate deploy step.
 
 > [!WARNING]
-> If you put a **subflow** inside a **Shared Library**, it **must** be inside a named Broker Schema (`<SchemaName>`), not the `(default)` schema. Otherwise referencing apps cannot call it.
+> If you place a **subflow** inside a **Shared Library**, it **must** reside in a named Broker Schema (`<SchemaName>`), not the `(default)` schema — otherwise referencing apps cannot invoke it.
 
 ---
 
-**Next:** [Create and Reference Libraries in an Application →](#topic-137)
+**Next:** [Subflows (.subflow): Reusable Flow Blocks →](#topic-138)

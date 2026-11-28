@@ -1,35 +1,37 @@
 ---
 id: topic-208
 slug: mq-server-connection-channels
-topicNumber: 204
-title: "Create and Monitor Server-Connection Channels (DEFINE CHANNEL(SVRCONN))"
+topicNumber: 175
+title: "Server-Connection Channels (SVRCONN) and Channel Authentication (CHLAUTH, setmqaut)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 10
 sectionTitle: 'IBM MQ Networking, Security & Message Testing'
 versionBadge: 'IBM MQ 9.4'
 difficulty: Beginner
-readingTime: 2 min read
-shortDescription: "Create a SVRCONN channel for remote ACE MQEndpoint policies, Java apps, and MQ Explorer clients."
-object: "SVRCONN Channel"
-action: "Define & Monitor"
-commandName: "DEFINE CHANNEL(SVRCONN) & DISPLAY CHSTATUS"
+readingTime: 3 min read
+shortDescription: "Define and monitor SVRCONN client channels and configure IBM MQ channel authentication and permissions using CHLAUTH, CONNAUTH, and setmqaut."
+object: "SVRCONN Channel & Security"
+action: "Configure Channel & Auth"
+commandName: "DEFINE CHANNEL(SVRCONN), SET CHLAUTH & setmqaut"
 synonyms:
   - "svrconn channel"
   - "define channel chlname svrconn"
   - "display chstatus"
   - "client connection channel mq"
+  - "mq chlauth 2035"
+  - "set chlauth runmqsc"
+  - "mqrc 2035 admin blocked"
+  - "refresh security mq"
+---
+# Server-Connection Channels (SVRCONN) and Channel Authentication (CHLAUTH, setmqaut)
+Once a TCP listener port (such as `1414`) is running, remote ACE client flows and tools connect through a **Server-Connection (`SVRCONN`) channel**, governed by IBM MQ channel authentication (**`CHLAUTH`**) and object permissions (**`setmqaut`**).
+
 ---
 
-# Create and Monitor Server-Connection Channels (DEFINE CHANNEL(SVRCONN))
-
-Once port `1414` is open, remote ACE client flows and apps enter the Queue Manager through a **Server-Connection (`SVRCONN`) channel**.
-
----
-
-## Define & Monitor a Channel (`runmqsc <QueueManagerName>`)
+## 1. Define & Monitor a `SVRCONN` Channel (`runmqsc`)
 
 ```text
-* Create a client channel for ACE & external apps
+* Create a client connection channel for ACE & external apps
 DEFINE CHANNEL('<ChannelName>') CHLTYPE(SVRCONN) TRPTYPE(TCP) DESCR('ACE client channel') REPLACE
 
 * Check live active client connections
@@ -45,16 +47,37 @@ AMQ8014I: IBM MQ channel created.
 
 </details>
 
----
-
-## How ACE Uses This Channel
-
-In your ACE [`MQEndpoint` policy](#topic-170) (or client properties), enter **exact matching values**:
-- **Queue manager name:** `<QueueManagerName>`
-- **Host:** `<HostName>`
-- **Port:** `1414` *(from `<ListenerName>`)*
-- **Channel name:** `<ChannelName>` *(case-sensitive!)*
+Match these exact case-sensitive values inside your ACE [`MQEndpoint` policy](#topic-170): **Queue manager name** (`<QueueManagerName>`), **Host** (`<HostName>`), **Port** (`1414`), and **Channel name** (`<ChannelName>`).
 
 ---
 
-**Next:** [Configure MQ Channel Authentication and Permissions (CHLAUTH, CONNAUTH, setmqaut) →](#topic-209)
+## 2. Channel Authentication & Permissions (`CHLAUTH`, `CONNAUTH`, `setmqaut`)
+
+IBM MQ ships **secure by default**: remote connections using privileged/admin accounts or blocked `SYSTEM.*` channels fail with **`MQRC 2035 (MQRC_NOT_AUTHORIZED)`**.
+
+| Environment | Recommended Setup |
+| :--- | :--- |
+| **Staging / Production** | Create a dedicated non-admin OS/LDAP user (`<UserName>`), map via `SET CHLAUTH`, and configure TLS + `mqsisetdbparms` |
+| **Isolated Local Dev Lab** | Scope access to your app channel (`<ChannelName>`) via `SET CHLAUTH` |
+
+Inspect [`AMQERR01.LOG`](#topic-173) first to see the exact blocked user and rule, then apply scoped rules:
+
+```text
+* Map client user '<UserName>' on <ChannelName> (inside runmqsc)
+SET CHLAUTH('<ChannelName>') TYPE(USERMAP) CLNTUSER('<UserName>') USERSRC(MAP) MCAUSER('<UserName>') ACTION(ADD)
+REFRESH SECURITY(*)
+```
+
+Grant queue permissions in your OS shell via `setmqaut`:
+
+```bash
+setmqaut -m <QueueManagerName> -t qmgr -p <UserName> +connect +inq
+setmqaut -m <QueueManagerName> -n <InputQueueName> -t queue -p <UserName> +get +browse +inq
+```
+
+> [!WARNING]
+> **Never disable `CHLAUTH` or `CONNAUTH` on shared or production servers** — doing so exposes every queue on port `1414` to unauthenticated administrative access.
+
+---
+
+**Next:** [Test, Consume, and Browse MQ Queues from CLI (amqsput, amqsget, amqsbcg) →](#topic-210)

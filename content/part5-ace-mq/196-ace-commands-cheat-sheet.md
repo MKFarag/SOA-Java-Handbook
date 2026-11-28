@@ -1,7 +1,7 @@
 ---
 id: topic-196
 slug: ace-commands-cheat-sheet
-topicNumber: 192
+topicNumber: 168
 title: "ACE CLI Commands Quick Reference"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 8
@@ -18,7 +18,6 @@ synonyms:
   - "mqsi commands list"
   - "ibmint commands"
 ---
-
 # ACE CLI Commands Quick Reference
 
 All essential ACE 12 commands on one page — replace `<IntegrationNodeName>` with your Node name, `<IntegrationServerName>` with your Server name, or swap `<IntegrationNodeName> -e <IntegrationServerName>` for `-i localhost -p 7600` on an Independent Server.
@@ -47,4 +46,4 @@ All essential ACE 12 commands on one page — replace `<IntegrationNodeName>` wi
 
 ---
 
-**Next Section — IBM MQ Queue Managers & Queues:** [IBM MQ Core Object Types (Queue Manager, Queue, Listener, Channel) →](#topic-198)
+**Next Section — IBM MQ Queue Managers & Queues:** [IBM MQ Core Objects and the runmqsc Admin Shell →](#topic-197)

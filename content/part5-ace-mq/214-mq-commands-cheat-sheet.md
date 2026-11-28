@@ -1,7 +1,7 @@
 ---
 id: topic-214
 slug: mq-commands-cheat-sheet
-topicNumber: 209
+topicNumber: 177
 title: "IBM MQ CLI Commands Quick Reference"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 10
@@ -18,7 +18,6 @@ synonyms:
   - "runmqsc commands list"
   - "amqsput amqsget amqsbcg"
 ---
-
 # IBM MQ CLI Commands Quick Reference
 
 Replace `<QueueManagerName>` with your Queue Manager name and `<InputQueueName>` / `<OutputQueueName>` with your queue names.

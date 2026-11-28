@@ -1,7 +1,7 @@
 ---
 id: topic-206
 slug: dead-letter-and-alias-queues
-topicNumber: 202
+topicNumber: 173
 title: "Configure Dead-Letter, Backout, and Alias Queues (DEADQ, BOQNAME, DEFINE QALIAS)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 9
@@ -19,7 +19,6 @@ synonyms:
   - "define qalias"
   - "poison message backout mq"
 ---
-
 # Configure Dead-Letter, Backout, and Alias Queues (DEADQ, BOQNAME, DEFINE QALIAS)
 
 In production, never leave poison messages stuck looping infinitely on `<InputQueueName>`. Configure a **Backout Queue** (`BOQNAME` + `BOTHRESH`) and a Queue Manager **Dead-Letter Queue (`DEADQ`)**.

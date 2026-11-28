@@ -1,7 +1,7 @@
 ---
 id: topic-166
 slug: aggregation-nodes-fan-out-in
-topicNumber: 161
+topicNumber: 154
 title: "Aggregation Nodes (AggregateControl, Request, Reply): Fan-Out / Fan-In"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 4
@@ -52,4 +52,4 @@ Suppose one customer order needs price data from **Inventory** AND risk data fro
 
 ---
 
-**Next Section — Transport & Integration Nodes (MQ, HTTP & File):** [IBM MQ Nodes Comparison (MQInput, MQOutput, MQGet, MQReply) →](#topic-154)
+**Next Section — Transport & Integration Nodes (MQ, HTTP & File):** [IBM MQ Nodes: MQInput, MQOutput, MQGet, and MQReply →](#topic-154)

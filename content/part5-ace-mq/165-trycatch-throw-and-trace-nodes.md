@@ -1,7 +1,7 @@
 ---
 id: topic-165
 slug: trycatch-throw-and-trace-nodes
-topicNumber: 160
+topicNumber: 153
 title: "TryCatch, Throw, and Trace Nodes: Error Control and Debug Logging"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 4

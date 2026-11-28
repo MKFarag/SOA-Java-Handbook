@@ -1,7 +1,7 @@
 ---
 id: topic-177
 slug: mqsilist-inspect-nodes-servers
-topicNumber: 178
+topicNumber: 161
 title: "List and Inspect Integration Nodes, Servers, and Applications (mqsilist)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 7
@@ -19,7 +19,6 @@ synonyms:
   - "list deployed flows"
   - "bip1284i bip1325i"
 ---
-
 # List and Inspect Integration Nodes, Servers, and Applications (mqsilist)
 
 **`mqsilist`** is your status camera for ACE — run it with no flags for nodes, add a node name for servers, or drill all the way down to running flows.
@@ -63,4 +62,4 @@ BIP8071I: Successful command completion.
 
 ---
 
-**Next:** [Inspect Runtime Properties (mqsireportproperties) →](#topic-180)
+**Next:** [Inspect and Modify Runtime Properties (mqsireportproperties, mqsichangeproperties) →](#topic-180)

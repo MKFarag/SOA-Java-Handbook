@@ -1,7 +1,7 @@
 ---
 id: topic-151
 slug: compute-node-esql-transform
-topicNumber: 154
+topicNumber: 148
 title: "Compute Node: Transform Messages with ESQL"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 4

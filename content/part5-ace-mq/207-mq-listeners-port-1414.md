@@ -1,12 +1,12 @@
 ---
 id: topic-207
 slug: mq-listeners-port-1414
-topicNumber: 203
+topicNumber: 174
 title: "Configure and Manage MQ Listeners (DEFINE LISTENER, DISPLAY LSSTATUS)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 10
 sectionTitle: 'IBM MQ Networking, Security & Message Testing'
-sectionDescription: "TCP listeners, SVRCONN client channels, CHLAUTH and setmqaut security, amqsput/amqsget/amqsbcg testing tools, and IBM MQ CLI quick reference."
+sectionDescription: "TCP listeners, SVRCONN client channels, CHLAUTH/setmqaut channel security, amqs sample testing tools, and MQ CLI quick reference."
 versionBadge: 'IBM MQ 9.4'
 difficulty: Beginner
 readingTime: 3 min read
@@ -23,7 +23,6 @@ synonyms:
   - "find mq listener port"
   - "alter listener port"
 ---
-
 # Configure and Manage MQ Listeners (DEFINE LISTENER, DISPLAY LSSTATUS)
 
 By default, a newly created Queue Manager **has no running TCP listener**, causing `MQRC 2538 (HOST_NOT_AVAILABLE)` when remote ACE flows or MQ Explorer try connecting over TCP/IP. **`1414`** is IBM MQ's standard default TCP port, though you can assign any free port (e.g. `1415`, `1420`) when running multiple Queue Managers on the same host.
@@ -105,4 +104,4 @@ DISPLAY LSSTATUS(*) PORT STATUS
 
 ---
 
-**Next:** [Create and Monitor Server-Connection Channels (DEFINE CHANNEL(SVRCONN)) →](#topic-208)
+**Next:** [Server-Connection Channels (SVRCONN) and Channel Authentication (CHLAUTH, setmqaut) →](#topic-208)

@@ -1,7 +1,7 @@
 ---
 id: topic-145
 slug: test-with-flow-exerciser
-topicNumber: 150
+topicNumber: 144
 title: "Test and Inspect Flows with Flow Exerciser"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 3

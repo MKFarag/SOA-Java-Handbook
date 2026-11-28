@@ -1,7 +1,7 @@
 ---
 id: topic-135
 slug: create-first-application
-topicNumber: 139
+topicNumber: 136
 title: "Create an ACE Application Project"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 2
@@ -52,4 +52,4 @@ Your new folder tree immediately appears in **Application Development**:
 
 ---
 
-**Next:** [Static Library vs Shared Library →](#topic-136)
+**Next:** [Static vs Shared Libraries: Compare, Create, and Reference →](#topic-136)

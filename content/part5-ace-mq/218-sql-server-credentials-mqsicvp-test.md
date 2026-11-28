@@ -1,7 +1,7 @@
 ---
 id: topic-218
 slug: sql-server-credentials-mqsicvp-test
-topicNumber: 213
+topicNumber: 181
 title: "Configure Database Credentials, Verify with mqsicvp, and Query SQL Server"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 11
@@ -20,7 +20,6 @@ synonyms:
   - "test odbc ace"
   - "sql server compute node"
 ---
-
 # Configure Database Credentials, Verify with mqsicvp, and Query SQL Server
 
 Once your Windows System DSN (or Linux `odbc.ini`) works, finish the setup in **4 simple steps**: save credentials -> test with `mqsicvp` -> reload server -> query in your flow.

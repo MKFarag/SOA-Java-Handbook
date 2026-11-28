@@ -1,7 +1,7 @@
 ---
 id: topic-134
 slug: ace-quick-glossary
-topicNumber: 133
+topicNumber: 132
 title: "ACE & IBM MQ Terminology Glossary"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 1
@@ -48,11 +48,11 @@ IBM documentation mixes new ACE names with older WebSphere Message Broker names.
 | **Queue Manager (QMGR)** | The MQ server instance that hosts queues and delivers messages | `<QueueManagerName>` |
 | **Local Queue (`QLOCAL`)** | A mailbox stored inside a Queue Manager where messages wait | `<InputQueueName>`, `<OutputQueueName>` |
 
-For a detailed role comparison between IBM MQ and ACE, see [IBM MQ vs App Connect Enterprise](#topic-167).
+For a detailed role comparison between IBM MQ and ACE, see [IBM MQ vs App Connect Enterprise](#topic-133).
 
 > [!TIP]
 > Watch out for the word **"Node"**: in CLI commands (`mqsilist`, **Integration Node**), it means the ACE runtime manager; on the **Flow Canvas**, it means a single building block like `HTTPInput` or `Compute`.
 
 ---
 
-**Next:** [Initialize the ACE CLI Environment (mqsiprofile) →](#topic-174)
+**Next:** [Initialize ACE CLI Environment and Fix 'mqsi' Not Recognized (mqsiprofile) →](#topic-174)

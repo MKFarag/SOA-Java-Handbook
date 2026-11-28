@@ -48,6 +48,54 @@ export const RETIRED_MICROSERVICE_IDS = new Set([
   'topic-125-legacy', 'topic-126-legacy', 'topic-127-legacy', 'topic-128-legacy', 'topic-129-legacy'
 ]);
 
+export const MERGED_ACE_TOPIC_MAP: Record<string, string> = {
+  'topic-167': 'topic-133',
+  'topic-175': 'topic-174',
+  'topic-132': 'topic-131',
+  'topic-137': 'topic-136',
+  'topic-141': 'topic-140',
+  'topic-143': 'topic-146',
+  'topic-164': 'topic-163',
+  'topic-155': 'topic-154',
+  'topic-156': 'topic-154',
+  'topic-157': 'topic-154',
+  'topic-158': 'topic-154',
+  'topic-160': 'topic-159',
+  'topic-162': 'topic-161',
+  'topic-172': 'topic-168',
+  'topic-169': 'topic-168',
+  'topic-171': 'topic-170',
+  'topic-179': 'topic-178',
+  'topic-181': 'topic-180',
+  'topic-183': 'topic-182',
+  'topic-184': 'topic-182',
+  'topic-185': 'topic-182',
+  'topic-187': 'topic-186',
+  'topic-189': 'topic-188',
+  'topic-192': 'topic-191',
+  'topic-198': 'topic-197',
+  'topic-200': 'topic-199',
+  'topic-201': 'topic-199',
+  'topic-203': 'topic-202',
+  'topic-204': 'topic-202',
+  'topic-209': 'topic-208',
+  'topic-211': 'topic-210',
+  'topic-212': 'topic-210',
+  'topic-194': 'topic-193',
+  'topic-213': 'topic-173'
+};
+
+export function remapTopicIds(ids: string[]): string[] {
+  const result = new Set<string>();
+  for (const id of ids) {
+    const mapped = MERGED_ACE_TOPIC_MAP[id] || id;
+    if (CURRENT_TOPIC_IDS.has(mapped)) {
+      result.add(mapped);
+    }
+  }
+  return Array.from(result);
+}
+
 export const LEGACY_TOPIC_ALIASES: Record<string, string> = {
   // Merged JSP & Presentation topics
   'jsp-implicit-objects-and-standard-actions': 'topic-77',
@@ -58,7 +106,6 @@ export const LEGACY_TOPIC_ALIASES: Record<string, string> = {
   // Database 134-era mappings
   'topic-130-legacy': 'topic-129',
   'topic-131-legacy': 'topic-120',
-  'topic-132': 'topic-130',
   'topic-133': 'topic-129',
   'topic-134': 'topic-130',
   'java-mongodb-persistence-spring-data-properties': 'topic-130',
@@ -79,30 +126,30 @@ export const LEGACY_TOPIC_ALIASES: Record<string, string> = {
   'production-dockerization-layered-jars': 'topic-89',
   'graalvm-native-image-aot-compilation': 'topic-89',
 
-  // ACE & MQ & ESQL Legacy Aliases (Part 5: 131-219, Part 6: 220-253)
+  // ACE & MQ & ESQL Legacy Aliases (Part 5: 131-185, Part 6: 220-253)
   'scenario-start-everything-from-scratch': 'topic-176',
-  'scenario-receive-json-transform-send': 'topic-155',
+  'scenario-receive-json-transform-send': 'topic-154',
   'scenario-troubleshoot-and-fix': 'topic-173',
   'bip-codes-reference-directory': 'topic-219',
   'real-session-startup-walkthrough': 'topic-176',
   'mqsiprofile-and-command-console': 'topic-174',
-  'mq-queue-manager-commands': 'topic-200',
+  'mq-queue-manager-commands': 'topic-199',
   'runmqsc-and-mqsc-reference': 'topic-197',
   'mq-test-tools-amqsput-amqsget': 'topic-210',
   'mqsilist-inspecting-nodes-servers': 'topic-177',
-  'mqsistart-and-mqsistop': 'topic-179',
+  'mqsistart-and-mqsistop': 'topic-178',
   'mqsicreatebroker-and-deletebroker': 'topic-178',
   'integration-servers-execution-groups': 'topic-182',
   'bar-packaging-and-deployment': 'topic-188',
   'message-flow-control-commands': 'topic-191',
   'reading-and-changing-properties': 'topic-180',
-  'troubleshooting-with-trace-and-logs': 'topic-194',
+  'troubleshooting-with-trace-and-logs': 'topic-193',
   'commands-cheat-sheet': 'topic-196',
-  'what-is-ibm-mq-and-ace': 'topic-167',
+  'what-is-ibm-mq-and-ace': 'topic-133',
   'key-words-and-glossary': 'topic-134',
   'runtime-architecture-on-the-machine': 'topic-133',
   'life-of-a-message-through-a-flow': 'topic-142',
-  'terminals-and-message-routing': 'topic-143',
+  'terminals-and-message-routing': 'topic-146',
   'the-compute-node-overview': 'topic-151',
   'what-is-esql-and-where-does-it-run': 'topic-220',
   'esql-essentials-create-module': 'topic-222',
@@ -127,45 +174,45 @@ export const LEGACY_TOPIC_ALIASES: Record<string, string> = {
   'esql-performance-best-practices': 'topic-244',
   'link-a-node-to-a-queue-manager': 'topic-168',
   'which-mq-node-do-i-use': 'topic-154',
-  'connect-by-queue-manager-name': 'topic-169',
+  'connect-by-queue-manager-name': 'topic-168',
   'connect-by-policy': 'topic-170',
-  'name-or-policy-decision': 'topic-171',
-  'local-vs-remote-queue-manager': 'topic-172',
+  'name-or-policy-decision': 'topic-170',
+  'local-vs-remote-queue-manager': 'topic-168',
   'workflow-when-to-use-what': 'topic-148',
   'open-runmqsc': 'topic-197',
   'create-a-queue-manager': 'topic-199',
-  'start-a-queue-manager': 'topic-200',
-  'stop-a-queue-manager': 'topic-200',
-  'delete-a-queue-manager': 'topic-200',
-  'list-queue-managers-and-status': 'topic-201',
-  'show-mq-version': 'topic-201',
+  'start-a-queue-manager': 'topic-199',
+  'stop-a-queue-manager': 'topic-199',
+  'delete-a-queue-manager': 'topic-199',
+  'list-queue-managers-and-status': 'topic-199',
+  'show-mq-version': 'topic-199',
   'define-a-queue': 'topic-202',
-  'display-queues': 'topic-203',
+  'display-queues': 'topic-202',
   'check-queue-depth-and-status': 'topic-205',
-  'alter-a-queue': 'topic-203',
-  'clear-a-queue': 'topic-204',
-  'delete-a-queue': 'topic-204',
+  'alter-a-queue': 'topic-202',
+  'clear-a-queue': 'topic-202',
+  'delete-a-queue': 'topic-202',
   'define-and-start-a-listener': 'topic-207',
   'check-a-channel': 'topic-208',
   'put-a-test-message': 'topic-210',
-  'get-a-test-message': 'topic-211',
-  'browse-queue-messages': 'topic-212',
+  'get-a-test-message': 'topic-210',
+  'browse-queue-messages': 'topic-210',
   'open-ace-command-console': 'topic-174',
-  'fix-command-not-recognized': 'topic-175',
+  'fix-command-not-recognized': 'topic-174',
   'list-nodes-and-status': 'topic-177',
   'create-an-integration-node': 'topic-178',
-  'start-an-integration-node': 'topic-179',
-  'stop-an-integration-node': 'topic-179',
+  'start-an-integration-node': 'topic-178',
+  'stop-an-integration-node': 'topic-178',
   'delete-an-integration-node': 'topic-178',
-  'change-node-settings': 'topic-181',
-  'create-an-integration-server': 'topic-183',
-  'delete-an-integration-server': 'topic-185',
+  'change-node-settings': 'topic-180',
+  'create-an-integration-server': 'topic-182',
+  'delete-an-integration-server': 'topic-182',
   'create-a-bar-file': 'topic-188',
   'deploy-a-bar-file': 'topic-190',
-  'read-a-bar-file': 'topic-189',
+  'read-a-bar-file': 'topic-188',
   'start-a-message-flow': 'topic-191',
   'stop-a-message-flow': 'topic-191',
-  'read-runtime-trace-and-logs': 'topic-194',
+  'read-runtime-trace-and-logs': 'topic-193',
   'turn-trace-on-and-off': 'topic-193',
   'commands-summary-cheat-sheet': 'topic-196',
   'bip-codes-reference': 'topic-219',
@@ -177,13 +224,48 @@ export const LEGACY_TOPIC_ALIASES: Record<string, string> = {
   'error-handling-in-flows': 'topic-146',
   'subflows-when-and-how-to-modularize': 'topic-138',
   'common-flow-patterns-cheat-sheet': 'topic-148',
-  'start-an-integration-server': 'topic-184',
-  'stop-an-integration-server': 'topic-184',
+  'start-an-integration-server': 'topic-182',
+  'stop-an-integration-server': 'topic-182',
   'run-an-independent-integration-server': 'topic-186',
-  'configure-integration-server-yaml': 'topic-187',
+  'configure-integration-server-yaml': 'topic-186',
   'message-domains-and-parsing': 'topic-144',
   'reparse-with-resetcontentdescriptor': 'topic-153',
-  'fileinput-node-batch-processing': 'topic-161'
+  'fileinput-node-batch-processing': 'topic-161',
+
+  // Merged Part 5 ACE & MQ topic IDs and slugs -> surviving consolidated topics
+  ...MERGED_ACE_TOPIC_MAP,
+  'what-is-ibm-mq-vs-ace': 'topic-133',
+  'fix-mqsi-command-not-recognized': 'topic-174',
+  'ace-toolkit-4-panels': 'topic-131',
+  'create-and-reference-libraries': 'topic-136',
+  'create-wire-save-message-flow': 'topic-140',
+  'terminals-in-out-failure-catch': 'topic-146',
+  'routetolabel-and-label-nodes': 'topic-163',
+  'mqinput-node': 'topic-154',
+  'mqoutput-node': 'topic-154',
+  'mqget-node': 'topic-154',
+  'mqreply-node': 'topic-154',
+  'httprequest-node': 'topic-159',
+  'fileoutput-and-fileread-nodes': 'topic-161',
+  'local-bindings-vs-remote-client': 'topic-168',
+  'qmgr-name-vs-policy-decision': 'topic-170',
+  'mqsichangeproperties-guide': 'topic-180',
+  'mqsicreateexecutiongroup': 'topic-182',
+  'mqsistart-and-stop-server-command': 'topic-182',
+  'mqsideleteexecutiongroup': 'topic-182',
+  'server-conf-yaml-configuration': 'topic-186',
+  'mqsireadbar-and-mqsiapplybaroverride': 'topic-188',
+  'mqsireload-and-flow-control': 'topic-191',
+  'mq-object-types-overview': 'topic-197',
+  'strmqm-endmqm-dltmqm': 'topic-199',
+  'dspmq-and-dspmqver': 'topic-199',
+  'display-queue-and-alter-qlocal': 'topic-202',
+  'clear-and-delete-qlocal': 'topic-202',
+  'mq-channel-authentication-dev': 'topic-208',
+  'amqsget-read-test-message': 'topic-210',
+  'amqsbcg-browse-without-removing': 'topic-210',
+  'mqsireadlog-and-mqsiformatlog': 'topic-193',
+  'mq-errors-log-var-mqm': 'topic-173'
 };
 
 /**
@@ -192,12 +274,8 @@ export const LEGACY_TOPIC_ALIASES: Record<string, string> = {
 export function migrateProfileData(profile: any): any {
   if (!profile) return profile;
   if (profile.schemaVersion && profile.schemaVersion >= 2) {
-    const sanitizedCompleted = Array.from(new Set(
-      (profile.completedTopics || []).filter((id: string) => CURRENT_TOPIC_IDS.has(id))
-    ));
-    const sanitizedSaved = Array.from(new Set(
-      (profile.savedTopics || []).filter((id: string) => CURRENT_TOPIC_IDS.has(id))
-    ));
+    const sanitizedCompleted = remapTopicIds(profile.completedTopics || []);
+    const sanitizedSaved = remapTopicIds(profile.savedTopics || []);
     return {
       ...profile,
       completedTopics: sanitizedCompleted,
@@ -227,7 +305,8 @@ export function migrateProfileData(profile: any): any {
           result.add(mappedId);
         }
       } else {
-        const mappedId = (LEGACY_ONLY_IDS.has(id) && OLD_TO_NEW_TOPIC_MAP[id]) ? OLD_TO_NEW_TOPIC_MAP[id] : id;
+        const baseMapped = (LEGACY_ONLY_IDS.has(id) && OLD_TO_NEW_TOPIC_MAP[id]) ? OLD_TO_NEW_TOPIC_MAP[id] : id;
+        const mappedId = MERGED_ACE_TOPIC_MAP[baseMapped] || baseMapped;
         if (CURRENT_TOPIC_IDS.has(mappedId)) {
           result.add(mappedId);
         }
@@ -303,6 +382,14 @@ export function resolveTopic(identifier: string): TopicDetail | undefined {
     const strippedSlug = filePrefixMatch[2];
     const byStrippedSlug = ALL_TOPICS.find(t => t.slug.toLowerCase() === strippedSlug);
     if (byStrippedSlug) return byStrippedSlug;
+    if (LEGACY_TOPIC_ALIASES[strippedSlug]) {
+      const target = ALL_TOPICS.find(t => t.id === LEGACY_TOPIC_ALIASES[strippedSlug]);
+      if (target) return target;
+    }
+    if (LEGACY_TOPIC_ALIASES[`topic-${num}`]) {
+      const target = ALL_TOPICS.find(t => t.id === LEGACY_TOPIC_ALIASES[`topic-${num}`]);
+      if (target) return target;
+    }
     const byNum = ALL_TOPICS.find(t => t.topicNumber === num);
     if (byNum && (byNum.slug.toLowerCase() === strippedSlug || byNum.slug.toLowerCase().startsWith(strippedSlug))) {
       return byNum;

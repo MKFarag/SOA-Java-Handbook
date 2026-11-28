@@ -1,7 +1,7 @@
 ---
 id: topic-153
 slug: resetcontentdescriptor-switch-parser
-topicNumber: 156
+topicNumber: 150
 title: "ResetContentDescriptor Node: Switch Message Domain Mid-Flow"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 4
@@ -45,4 +45,4 @@ Sometimes a flow starts with **BLOB** (raw bytes) so it can inspect a header or 
 
 ---
 
-**Next:** [Route vs Filter Nodes: Content-Based Message Routing →](#topic-163)
+**Next:** [Routing Nodes: Route, Filter, RouteToLabel, and Label →](#topic-163)

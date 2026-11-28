@@ -1,7 +1,7 @@
 ---
 id: topic-215
 slug: odbc-vs-jdbc-in-ace
-topicNumber: 210
+topicNumber: 178
 title: "ODBC vs JDBC in ACE and SQL Server Network Prerequisites"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 11
@@ -22,7 +22,6 @@ synonyms:
   - "netstat 1433 sql server"
   - "test-netconnection 1433"
 ---
-
 # ODBC vs JDBC in ACE and SQL Server Network Prerequisites
 
 In IBM App Connect Enterprise (ACE), **the node you put on your flow decides whether you set up ODBC or JDBC** to talk to Microsoft SQL Server.

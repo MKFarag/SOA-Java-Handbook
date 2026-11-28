@@ -1,7 +1,7 @@
 ---
 id: topic-190
 slug: mqsideploy-command
-topicNumber: 189
+topicNumber: 166
 title: "Deploy and Remove BAR Applications (mqsideploy)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 8
@@ -19,7 +19,6 @@ synonyms:
   - "delete deployed app ace"
   - "mqsideploy independent server"
 ---
-
 # Deploy and Remove BAR Applications (mqsideploy)
 
 **`mqsideploy`** pushes a `.bar` archive onto a running Integration Server (or removes existing apps cleanly).
@@ -62,4 +61,4 @@ BIP1092I: The integration node successfully processed the deployment request.
 
 ---
 
-**Next:** [Start and Stop Message Flows and Applications (mqsistartmsgflow, mqsistopmsgflow) →](#topic-191)
+**Next:** [Control Message Flows and Reload Servers (mqsistartmsgflow, mqsistopmsgflow, mqsireload) →](#topic-191)

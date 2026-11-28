@@ -1,6 +1,8 @@
 import { chromium } from 'playwright';
 import { spawn } from 'child_process';
 import http from 'http';
+import fs from 'fs';
+import path from 'path';
 
 const PORT = 4192;
 const BASE_URL = `http://localhost:${PORT}`;
@@ -64,8 +66,13 @@ async function runMobileAudit() {
     });
     console.log('[mobile-audit] Home Page horizontal overflow detected?', homeOverflow);
 
-    // Test ALL 123 ACE & MQ + ESQL topics (topic-131 through topic-253)
-    const testTopics = Array.from({ length: 123 }, (_, i) => `topic-${131 + i}`);
+    // Test ALL Part 5 (ACE & MQ) and Part 6 (ESQL) topics
+    const generatedTopics = JSON.parse(
+      fs.readFileSync(path.resolve('src/data/generated-topics.json'), 'utf8')
+    );
+    const testTopics = generatedTopics
+      .filter((t) => t.part === 'Part 5: ACE & MQ' || t.part === 'Part 6: ESQL')
+      .map((t) => t.id);
 
     let anyAuditFailed = false;
     let totalImagesChecked = 0;

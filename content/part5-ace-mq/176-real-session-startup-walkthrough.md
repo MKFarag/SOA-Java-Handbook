@@ -1,7 +1,7 @@
 ---
 id: topic-176
 slug: real-session-startup-walkthrough
-topicNumber: 136
+topicNumber: 134
 title: "Start and Stop IBM MQ and ACE in Sequence (strmqm, mqsistart)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 1
@@ -18,7 +18,6 @@ synonyms:
   - "real session startup walkthrough"
   - "startup sequence mq ace"
 ---
-
 # Start and Stop IBM MQ and ACE in Sequence (strmqm, mqsistart)
 
 Start IBM MQ Queue Managers before ACE Integration Nodes, and stop ACE before MQ so in-flight transactions commit cleanly.
@@ -69,4 +68,4 @@ BIP8071I: Successful command completion.
 
 ---
 
-**Next Section — ACE Toolkit, Applications, Libraries & Policies:** [Launch ACE Toolkit and Configure a Workspace →](#topic-131)
+**Next Section — ACE Toolkit, Applications, Libraries & Policies:** [ACE Toolkit Setup, Workspace, and Workbench Panels →](#topic-131)

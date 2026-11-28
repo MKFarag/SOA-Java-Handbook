@@ -11,9 +11,9 @@
         "text": "Open MQ Explorer as administrator.",
         "links": [
           {
-            "topicId": "topic-167",
-            "slug": "what-is-ibm-mq-vs-ace",
-            "title": "IBM MQ vs App Connect Enterprise (Roles & Responsibilities)",
+            "topicId": "topic-133",
+            "slug": "ace-machine-hierarchy",
+            "title": "ACE & IBM MQ Architecture and Role Boundaries",
             "part": "Part 5: ACE & MQ"
           }
         ]
@@ -25,7 +25,7 @@
           {
             "topicId": "topic-199",
             "slug": "crtmqm-create-queue-manager",
-            "title": "Create a Queue Manager (crtmqm)",
+            "title": "Queue Manager Lifecycle and Status (crtmqm, strmqm, endmqm, dltmqm, dspmq, dspmqver)",
             "part": "Part 5: ACE & MQ"
           }
         ]
@@ -33,14 +33,7 @@
       {
         "number": 3,
         "text": "Create 2 local queues.",
-        "links": [
-          {
-            "topicId": "topic-202",
-            "slug": "define-qlocal-create-queue",
-            "title": "Create Local Queues (DEFINE QLOCAL)",
-            "part": "Part 5: ACE & MQ"
-          }
-        ]
+        "links": []
       },
       {
         "number": 4,
@@ -84,7 +77,7 @@
           {
             "topicId": "topic-154",
             "slug": "mq-nodes-overview",
-            "title": "IBM MQ Nodes Comparison (MQInput, MQOutput, MQGet, MQReply)",
+            "title": "IBM MQ Nodes: MQInput, MQOutput, MQGet, and MQReply",
             "part": "Part 5: ACE & MQ"
           }
         ],
@@ -140,13 +133,13 @@
           {
             "topicId": "topic-168",
             "slug": "link-node-to-queue-manager",
-            "title": "Associate an Integration Node with a Queue Manager (mqsicreatebroker -q)",
+            "title": "MQ Transport Modes and Direct Queue Manager Connectivity (LOCAL vs CLIENT, -q)",
             "part": "Part 5: ACE & MQ"
           },
           {
             "topicId": "topic-178",
             "slug": "mqsicreatebroker-and-mqsideletebroker",
-            "title": "Create and Delete Integration Nodes (mqsicreatebroker, mqsideletebroker)",
+            "title": "Integration Node Lifecycle (mqsicreatebroker, mqsistart, mqsistop, mqsideletebroker)",
             "part": "Part 5: ACE & MQ"
           }
         ]
@@ -159,7 +152,7 @@
           {
             "topicId": "topic-188",
             "slug": "bar-packaging-and-ibmint",
-            "title": "Package Applications into BAR Files (Toolkit & ibmint package)",
+            "title": "BAR Packaging, Inspection, and Environment Overrides (ibmint package, mqsireadbar, mqsiapplybaroverride)",
             "part": "Part 5: ACE & MQ"
           }
         ]
@@ -172,13 +165,13 @@
           {
             "topicId": "topic-168",
             "slug": "link-node-to-queue-manager",
-            "title": "Associate an Integration Node with a Queue Manager (mqsicreatebroker -q)",
+            "title": "MQ Transport Modes and Direct Queue Manager Connectivity (LOCAL vs CLIENT, -q)",
             "part": "Part 5: ACE & MQ"
           },
           {
             "topicId": "topic-178",
             "slug": "mqsicreatebroker-and-mqsideletebroker",
-            "title": "Create and Delete Integration Nodes (mqsicreatebroker, mqsideletebroker)",
+            "title": "Integration Node Lifecycle (mqsicreatebroker, mqsistart, mqsistop, mqsideletebroker)",
             "part": "Part 5: ACE & MQ"
           }
         ]
@@ -187,14 +180,7 @@
         "number": 12,
         "method": "Connection using a Policy",
         "text": "Verify the queue manager name and port using commands.",
-        "links": [
-          {
-            "topicId": "topic-171",
-            "slug": "qmgr-name-vs-policy-decision",
-            "title": "Queue Manager Name vs MQEndpoint Policy",
-            "part": "Part 5: ACE & MQ"
-          }
-        ],
+        "links": [],
         "blocks": [
           {
             "type": "code",
@@ -244,13 +230,7 @@
           {
             "topicId": "topic-154",
             "slug": "mq-nodes-overview",
-            "title": "IBM MQ Nodes Comparison (MQInput, MQOutput, MQGet, MQReply)",
-            "part": "Part 5: ACE & MQ"
-          },
-          {
-            "topicId": "topic-156",
-            "slug": "mqoutput-node",
-            "title": "MQOutput Node: Send Messages to Static or Dynamic Queues",
+            "title": "IBM MQ Nodes: MQInput, MQOutput, MQGet, and MQReply",
             "part": "Part 5: ACE & MQ"
           }
         ],
@@ -270,7 +250,7 @@
           {
             "topicId": "topic-188",
             "slug": "bar-packaging-and-ibmint",
-            "title": "Package Applications into BAR Files (Toolkit & ibmint package)",
+            "title": "BAR Packaging, Inspection, and Environment Overrides (ibmint package, mqsireadbar, mqsiapplybaroverride)",
             "part": "Part 5: ACE & MQ"
           },
           {

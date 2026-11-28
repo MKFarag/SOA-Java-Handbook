@@ -1,7 +1,7 @@
 ---
 id: topic-147
 slug: floworder-control-execution-order
-topicNumber: 159
+topicNumber: 152
 title: "FlowOrder Node: Enforce Sequential Branch Execution Order"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 4

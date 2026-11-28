@@ -1,7 +1,7 @@
 ---
 id: topic-138
 slug: subflows-reusable-blocks
-topicNumber: 142
+topicNumber: 138
 title: "Subflows (.subflow): Reusable Flow Blocks"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 2

@@ -1,7 +1,7 @@
 ---
 id: topic-139
 slug: policy-projects-and-packaging-rules
-topicNumber: 143
+topicNumber: 139
 title: "Policy Projects and Resource Packaging Rules"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 2
@@ -45,8 +45,8 @@ Never hardcode production queue managers, database hosts, or external URLs insid
 3. Deploy the Policy Project to the Integration Server. To switch environments later, update only the Policy XML and redeploy the Policy Project.
 
 > [!TIP]
-> If you don't set a Policy Project explicitly on a server, ACE looks in the server's **Default Policy Project** set in [`server.conf.yaml`](#topic-187).
+> If you don't set a Policy Project explicitly on a server, ACE looks in the server's **Default Policy Project** set in [`server.conf.yaml`](#topic-186).
 
 ---
 
-**Next Section — Message Flows & Execution Model:** [Message Flow Architecture (.msgflow) →](#topic-140)
+**Next Section — Message Flows & Execution Model:** [Message Flows (.msgflow): Architecture, Creation, and Wiring →](#topic-140)

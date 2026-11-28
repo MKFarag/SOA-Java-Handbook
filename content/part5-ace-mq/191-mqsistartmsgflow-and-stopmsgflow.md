@@ -1,42 +1,46 @@
 ---
 id: topic-191
 slug: mqsistartmsgflow-and-stopmsgflow
-topicNumber: 190
-title: "Start and Stop Message Flows and Applications (mqsistartmsgflow, mqsistopmsgflow)"
+topicNumber: 167
+title: "Control Message Flows and Reload Servers (mqsistartmsgflow, mqsistopmsgflow, mqsireload)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 8
 sectionTitle: 'BAR Packaging, Deployment & Runtime Control'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
-readingTime: 2 min read
-shortDescription: "Pause or resume individual Message Flows or entire Applications without stopping the Integration Server."
-object: "Message Flow Control"
-action: "Start & Stop Flows"
-commandName: "mqsistartmsgflow & mqsistopmsgflow"
+readingTime: 3 min read
+shortDescription: "Start and stop individual Message Flows or Applications with mqsistartmsgflow/mqsistopmsgflow and reload servers or credentials with mqsireload."
+object: "Flow & Server Control"
+action: "Start, Stop & Reload"
+commandName: "mqsistartmsgflow, mqsistopmsgflow & mqsireload"
 synonyms:
   - "mqsistartmsgflow"
   - "mqsistopmsgflow"
   - "stop application ace"
   - "pause message flow"
+  - "mqsireload"
+  - "mqsisetdbparms"
+  - "reload execution group"
+---
+# Control Message Flows and Reload Servers (mqsistartmsgflow, mqsistopmsgflow, mqsireload)
+Use **`mqsistopmsgflow`** and **`mqsistartmsgflow`** to pause or resume individual flows/applications without restarting the server, and **`mqsireload`** to bounce managed servers after credential or policy changes.
+
 ---
 
-# Start and Stop Message Flows and Applications (mqsistartmsgflow, mqsistopmsgflow)
-
-Need to pause one buggy flow during maintenance while keeping other flows on the same server running? Use **`mqsistopmsgflow`** and **`mqsistartmsgflow`**.
-
----
-
-## Syntax & Examples
+## 1. Start and Stop Flows or Applications (`mqsistartmsgflow`, `mqsistopmsgflow`)
 
 ```bash
-# Stop ONE specific message flow inside Application <ApplicationName>
+# Stop ONE specific message flow inside <ApplicationName>
 mqsistopmsgflow <IntegrationNodeName> -e <IntegrationServerName> -k <ApplicationName> -m <MessageFlowName>
 
-# Stop the ENTIRE Application <ApplicationName> (all flows inside it)
+# Stop the ENTIRE Application <ApplicationName>
 mqsistopmsgflow <IntegrationNodeName> -e <IntegrationServerName> -k <ApplicationName>
 
-# Start it back up cleanly
+# Start the flow back up
 mqsistartmsgflow <IntegrationNodeName> -e <IntegrationServerName> -k <ApplicationName> -m <MessageFlowName>
+
+# Same action on an Independent Integration Server (REST admin port 7600)
+mqsistopmsgflow -i localhost -p 7600 -k <ApplicationName> -m <MessageFlowName>
 ```
 
 <details data-type="output">
@@ -49,18 +53,26 @@ BIP8071I: Successful command completion.
 
 </details>
 
+> [!TIP]
+> Stopping `<ApplicationName>` pauses its input triggers (`MQInput` stops reading `<InputQueueName>`; `HTTPInput` returns `503`), allowing MQ messages to queue safely until `mqsistartmsgflow` resumes processing.
+
 ---
 
-## Same Action on an Independent Server
+## 2. Reload Managed Servers and Credentials (`mqsireload`)
 
-Replace `<IntegrationNodeName> -e <IntegrationServerName>` with `-i localhost -p 7600`:
+After updating database or MQ credentials via `mqsisetdbparms` or changing security profiles, reload the server so it picks up the new values:
+
 ```bash
-mqsistopmsgflow -i localhost -p 7600 -k <ApplicationName> -m <MessageFlowName>
+# 1. Update ODBC credentials on node <IntegrationNodeName>
+mqsisetdbparms <IntegrationNodeName> -n odbc::<DSN_Name> -u <UserName> -p <Password>
+
+# 2. Reload server <IntegrationServerName> (or omit -e to reload ALL managed servers)
+mqsireload <IntegrationNodeName> -e <IntegrationServerName>
 ```
 
-> [!TIP]
-> Notice stopping `<ApplicationName>` pauses its triggers (`MQInput` stops reading `<InputQueueName>`, `HTTPInput` returns `503`), letting messages build safely in IBM MQ until you call `mqsistartmsgflow`.
+> [!NOTE]
+> `mqsireload` stops and starts the Integration Server process atomically (add `-i` for immediate reload if a flow is stuck). For full SQL Server credential & `mqsicvp` setup, see [Configure Database Credentials, Verify with mqsicvp, and Query SQL Server →](#topic-218).
 
 ---
 
-**Next:** [Reload Integration Servers and Security Credentials (mqsireload) →](#topic-192)
+**Next:** [ACE CLI Commands Quick Reference →](#topic-196)

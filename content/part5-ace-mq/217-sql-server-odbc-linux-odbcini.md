@@ -1,7 +1,7 @@
 ---
 id: topic-217
 slug: sql-server-odbc-linux-odbcini
-topicNumber: 212
+topicNumber: 180
 title: "Connect ACE to SQL Server on Linux (odbc.ini & ODBCINI)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 11
@@ -19,8 +19,7 @@ synonyms:
   - "odbcini linux ace"
   - "datadirect sql server wire protocol"
 ---
-
-# Connect ACE to SQL Server on Linux (`odbc.ini` & `ODBCINI`)
+# Connect ACE to SQL Server on Linux (odbc.ini & ODBCINI)
 
 On **Linux and Docker containers**, ACE 12 ships with built-in **DataDirect** drivers inside `<ace-install>/server/ODBC/drivers/lib/`. For Microsoft SQL Server, copy a sample `odbc.ini` and point it to **`UKsqls95.so`**.
 

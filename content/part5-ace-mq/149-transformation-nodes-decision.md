@@ -1,12 +1,12 @@
 ---
 id: topic-149
 slug: transformation-nodes-decision
-topicNumber: 152
+topicNumber: 146
 title: "Choose a Transformation Node (Mapping vs Compute vs JavaCompute)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 4
 sectionTitle: 'Transformation, Routing & Flow Control Nodes'
-sectionDescription: "Mapping, Compute, JavaCompute, ResetContentDescriptor, Route/Filter, RouteToLabel, FlowOrder, TryCatch/Throw/Trace, and Aggregation nodes."
+sectionDescription: "Mapping, Compute, JavaCompute, ResetContentDescriptor, Route/Filter/RouteToLabel, FlowOrder, TryCatch/Throw/Trace, and Aggregation nodes."
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read

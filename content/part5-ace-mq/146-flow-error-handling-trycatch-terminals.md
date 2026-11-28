@@ -1,50 +1,61 @@
 ---
 id: topic-146
 slug: flow-error-handling-trycatch-terminals
-topicNumber: 149
-title: "Message Flow Error Handling (Rollback, Catch Terminals, TryCatch)"
+topicNumber: 142
+title: "Node Terminals and Flow Error Handling (Failure, Catch, TryCatch)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 3
 sectionTitle: 'Message Flows & Execution Model'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
-readingTime: 2 min read
-shortDescription: "Handle errors cleanly in a flow using TryCatch or Input Catch terminals so bad messages are logged safely."
-object: "Error Handling"
-action: "Handle Flow Errors"
-commandName: "TryCatch & Catch Terminals"
+readingTime: 3 min read
+shortDescription: "Wire In, Out, Failure, Catch, and Alternate terminals and handle flow errors using rollback, Input Catch, or TryCatch nodes."
+object: "Terminals & Error Handling"
+action: "Wire Terminals & Handle Errors"
+commandName: "Terminals, TryCatch & Catch"
 synonyms:
+  - "ace terminals"
+  - "catch terminal vs failure terminal"
+  - "alternate terminal"
+  - "out terminal"
   - "trycatch vs catch terminal"
   - "error handling message flow"
   - "exceptionlist"
   - "backout queue"
   - "trycatch node"
 ---
-# Message Flow Error Handling (Rollback, Catch Terminals, TryCatch)
+# Node Terminals and Flow Error Handling (Failure, Catch, TryCatch)
+Every node exposes connection pins called **terminals** that control how messages move on success and how errors are caught, rolled back, or recovered.
 
-Every production flow needs a plan when bad JSON arrives or a downstream API fails. You can catch errors either for the **whole flow** or around **one risky section** (see [TryCatch, Throw, and Trace Nodes](#topic-165)).
+![Diagram of Input, Processing, and Output node terminals including Out, Failure, Catch, and Alternate](/images/ace/diagram-terminals-wiring.svg)
+
+---
+
+## Node Terminal Reference
+
+| Terminal | Found On | Fires When... |
+| :--- | :--- | :--- |
+| **In** | Processing & Output nodes | A message arrives from an upstream node |
+| **Out** | Input & Processing nodes | The node finishes normally (or `MQOutput` succeeds) |
+| **Failure** | Almost every node | **This specific node** throws an error inside itself (e.g., bad XML parse or missing queue) |
+| **Catch** | **Input nodes** & **TryCatch** | An **unhandled error** occurred **downstream** and bubbled back to this node |
+| **Out1 / Match / Default** | `Compute`, `Route`, `Filter` | Explicit ESQL routing (`PROPAGATE TO TERMINAL 'out1'`) or XPath match |
+
+---
+
+## Flow Error Handling Strategies
 
 ![Error handler subflow recording a message in Flow Exerciser](/images/ace/subflow-error-handler-exerciser.png)
 
----
-
-## 3 Ways to Handle Errors in ACE
-
 | Strategy | How You Wire It | When to Use |
 | :--- | :--- | :--- |
-| **1. Let MQ Roll Back (Default)** | Leave `Catch` / `Failure` unwired | Message goes back to input queue (and Backout Queue after retries) |
-| **2. Whole-Flow Catch** | Wire `MQInput.Catch` -> `<ErrorSubflowName>` | One standard place to log `ExceptionList` and send an HTTP 500 or MQ error message |
-| **3. Local Section (`TryCatch` node)** | Wire `TryCatch.Try` -> Risky nodes, `TryCatch.Catch` -> Fallback | An optional enrichment API call failed, but the flow should continue with default values |
-
----
-
-## Reading What Went Wrong in ESQL
-
-When a message enters a **Catch** path, ACE puts the error details in `InputExceptionList`. Always wrap it or call your error subflow to extract the BIP number and message text.
+| **1. Automatic Rollback (Default)** | Leave `Catch` and `Failure` unwired | Transaction rolls back; MQ restores message to input queue (and moves to Backout Queue after retries) |
+| **2. Whole-Flow Catch** | Wire `MQInput.Catch` (and `MQInput.Failure` for input-node parse/header errors) -> `<ErrorSubflowName>` | Centralized `InputExceptionList` logging and HTTP 500 or error-queue output |
+| **3. Local `TryCatch` Scope** | Wire `TryCatch.Try` -> risky nodes, `TryCatch.Catch` -> fallback | Optional enrichment call fails, but the flow continues with a fallback response (see [TryCatch, Throw, and Trace Nodes](#topic-165)) |
 
 > [!WARNING]
-> Once you wire a `Catch` or `Failure` terminal and end that path normally (e.g., at an `MQOutput` to an error queue), ACE considers the transaction **succeeded** and removes the original message from the input queue!
+> **Handled error = Commit:** Once a `Catch` or `Failure` terminal is wired and finishes normally (such as writing to an error queue), ACE treats the transaction as **committed** and removes the original message from the input queue!
 
 ---
 
-**Next:** [Test and Inspect Flows with Flow Exerciser →](#topic-145)
+**Next:** [Message Domains and Parsers (JSON, XMLNSC, DFDL, BLOB, MIME, SOAP) →](#topic-144)

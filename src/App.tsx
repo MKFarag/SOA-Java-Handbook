@@ -15,7 +15,7 @@ import { BroadcastsModal } from './components/BroadcastsModal';
 import { MobileNav } from './components/MobileNav';
 import { KnowledgeBaseView } from './components/KnowledgeBaseView';
 import { TaskLogView } from './components/TaskLogView';
-import { ALL_TOPICS, getTopicById, resolveTopic, migrateProfileData, CURRENT_TOPIC_IDS } from './data/topics';
+import { ALL_TOPICS, getTopicById, resolveTopic, migrateProfileData, remapTopicIds, CURRENT_TOPIC_IDS } from './data/topics';
 import { TASK_LOG_ITEMS } from './data/tasks';
 import type { ChallengeStatus, PartType, StudentProfile, BroadcastItem, KnowledgeNote } from './types';
 import {
@@ -105,7 +105,7 @@ export function App() {
     try {
       const saved = localStorage.getItem('java_handbook_saved');
       const parsed = saved ? JSON.parse(saved) : ['topic-03', 'topic-66'];
-      return Array.isArray(parsed) ? parsed.filter((id: string) => CURRENT_TOPIC_IDS.has(id)) : ['topic-03', 'topic-66'];
+      return Array.isArray(parsed) ? remapTopicIds(parsed) : ['topic-03', 'topic-66'];
     } catch {
       return ['topic-03', 'topic-66'];
     }
@@ -455,24 +455,25 @@ export function App() {
 
   // Student Login callback
   const handleStudentLogin = (profile: StudentProfile) => {
-    setCurrentStudent(profile);
-    setUnlockedStudentName(profile.name);
-    localStorage.setItem('java_handbook_custom_name', profile.name);
+    const migratedProfile = migrateProfileData(profile);
+    setCurrentStudent(migratedProfile);
+    setUnlockedStudentName(migratedProfile.name);
+    localStorage.setItem('java_handbook_custom_name', migratedProfile.name);
 
     // Merge or load cloud progress
-    if (profile.completedTopics && profile.completedTopics.length > 0) {
-      setCompletedTopicIds(new Set(profile.completedTopics));
+    if (migratedProfile.completedTopics && migratedProfile.completedTopics.length > 0) {
+      setCompletedTopicIds(new Set(migratedProfile.completedTopics));
     }
-    if (profile.savedTopics && profile.savedTopics.length > 0) {
-      setSavedTopicIds(profile.savedTopics);
+    if (migratedProfile.savedTopics && migratedProfile.savedTopics.length > 0) {
+      setSavedTopicIds(migratedProfile.savedTopics);
     }
-    if (profile.challengeStates && Object.keys(profile.challengeStates).length > 0) {
-      setChallengeStates(profile.challengeStates);
+    if (migratedProfile.challengeStates && Object.keys(migratedProfile.challengeStates).length > 0) {
+      setChallengeStates(migratedProfile.challengeStates);
     }
-    if (profile.targetedReviewIds && profile.targetedReviewIds.length > 0) {
-      setTargetedReviewIds(new Set(profile.targetedReviewIds));
+    if (migratedProfile.targetedReviewIds && migratedProfile.targetedReviewIds.length > 0) {
+      setTargetedReviewIds(new Set(migratedProfile.targetedReviewIds));
     }
-    if (profile.certificateUnlocked) {
+    if (migratedProfile.certificateUnlocked) {
       setIsCertificateUnlocked(true);
     }
     setLastSyncTime(new Date());

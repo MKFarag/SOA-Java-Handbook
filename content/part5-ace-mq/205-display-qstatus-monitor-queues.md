@@ -1,7 +1,7 @@
 ---
 id: topic-205
 slug: display-qstatus-monitor-queues
-topicNumber: 201
+topicNumber: 172
 title: "Monitor Queue Depth and Active Handles (DISPLAY QSTATUS)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 9
@@ -19,7 +19,6 @@ synonyms:
   - "type handle runmqsc"
   - "who is reading my queue mq"
 ---
-
 # Monitor Queue Depth and Active Handles (DISPLAY QSTATUS)
 
 Messages piling up in `<InputQueueName>`? Run **`DISPLAY QSTATUS`** inside `runmqsc` to see **if ACE is actually listening** and **which exact process holds the queue open**.

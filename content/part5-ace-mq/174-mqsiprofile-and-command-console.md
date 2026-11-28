@@ -1,52 +1,58 @@
 ---
 id: topic-174
 slug: mqsiprofile-and-command-console
-topicNumber: 134
-title: "Initialize the ACE CLI Environment (mqsiprofile)"
+topicNumber: 133
+title: "Initialize ACE CLI Environment and Fix 'mqsi' Not Recognized (mqsiprofile)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 1
 sectionTitle: 'ACE & MQ Architecture & Environment'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
-readingTime: 2 min read
-shortDescription: "Load the IBM App Connect Enterprise environment with mqsiprofile (or open the ACE Console) before running any mqsi command."
+readingTime: 3 min read
+shortDescription: "Load the ACE CLI environment with mqsiprofile (CMD, PowerShell, Linux, or ACE Console) and resolve 'mqsi' command not found errors."
 object: "ACE CLI Environment"
-action: "Initialize Environment"
+action: "Initialize & Troubleshoot CLI"
 commandName: "mqsiprofile"
 synonyms:
   - "mqsiprofile"
   - "ace command console"
   - "ibm app connect enterprise console"
   - "initialize ace environment"
+  - "mqsilist is not recognized"
+  - "mqsistart command not found"
+  - "powershell mqsiprofile"
+  - "path fix ace"
+  - "mqsi not recognized"
 ---
-
-# Initialize the ACE CLI Environment (mqsiprofile)
-
+# Initialize ACE CLI Environment and Fix 'mqsi' Not Recognized (mqsiprofile)
 Every ACE CLI command (`mqsilist`, `mqsistart`, `mqsideploy`, `ibmint`) only works **after** your shell loads IBM's `mqsiprofile` paths and environment variables.
 
----
-
-## Easiest Way on Windows
-
-Open the Start Menu -> **IBM App Connect Enterprise 12.x -> IBM App Connect Enterprise Console**.
-It opens a shell with `mqsiprofile` **already loaded automatically**.
+If typing `mqsilist` prints `'mqsilist' is not recognized as an internal or external command` (Windows) or `command not found` (Linux), nothing is broken — `mqsiprofile` simply has not been loaded in that terminal session yet.
 
 ---
 
-## Using Your Own Terminal (CMD / Bash / Git Bash)
+## Initialize by Shell Environment
 
-```bat
-REM Windows CMD (runs once per open window)
-"C:\Program Files\IBM\ACE\12.0.x.x\server\bin\mqsiprofile.cmd"
-```
+| Shell / Environment | Setup Command / Action |
+| :--- | :--- |
+| **Windows Start Menu (Easiest)** | Open **IBM App Connect Enterprise 12.x -> IBM App Connect Enterprise Console** (`mqsiprofile` loads automatically) |
+| **Windows CMD** | `"C:\Program Files\IBM\ACE\12.0.x.x\server\bin\mqsiprofile.cmd"` |
+| **Windows PowerShell** | PowerShell cannot source `.cmd` directly — launch CMD inside PowerShell: `cmd /k "C:\Program Files\IBM\ACE\12.0.x.x\server\bin\mqsiprofile.cmd"` |
+| **Linux / Container / WSL** | `. /opt/ibm/ace-12/server/bin/mqsiprofile` *(notice the leading dot + space)* |
+
+> [!TIP]
+> On Linux, the leading `. ` *(dot space)* is mandatory so variables load into **your current shell** rather than disappearing in a child subshell.
+
+---
+
+## Verify the CLI Environment
 
 ```bash
-# Linux / Mac / Container shell (notice the dot + space at the start!)
-. /opt/ibm/ace-12/server/bin/mqsiprofile
+mqsilist -v
 ```
 
 <details data-type="output">
-<summary>Verify Environment Loaded</summary>
+<summary>Expected Output Once Loaded</summary>
 
 ```text
 MQSI_VERSION 12.0.11.0
@@ -55,11 +61,9 @@ BIP8071I: Successful command completion.
 
 </details>
 
----
-
-> [!TIP]
-> Notice the leading `. ` *(dot space)* on Linux! Running `/opt/ibm/.../mqsiprofile` without `. ` runs inside a child shell and disappears right after — `. ` loads variables into **your current terminal**.
+> [!WARNING]
+> Do **not** edit Windows global System `PATH` to mix different ACE versions (such as v11 and v12). Always initialize each shell via the ACE Console or `mqsiprofile`.
 
 ---
 
-**Next:** [Resolve 'mqsi' Command Not Recognized Errors →](#topic-175)
+**Next:** [Start and Stop IBM MQ and ACE in Sequence (strmqm, mqsistart) →](#topic-176)
