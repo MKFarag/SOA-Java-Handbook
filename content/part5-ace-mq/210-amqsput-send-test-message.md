@@ -1,7 +1,7 @@
 ---
 id: topic-210
 slug: amqsput-send-test-message
-topicNumber: 176
+topicNumber: 177
 title: "Test, Consume, and Browse MQ Queues from CLI (amqsput, amqsget, amqsbcg)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 10

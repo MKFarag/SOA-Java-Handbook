@@ -1,7 +1,7 @@
 ---
 id: topic-217
 slug: sql-server-odbc-linux-odbcini
-topicNumber: 180
+topicNumber: 181
 title: "Connect ACE to SQL Server on Linux (odbc.ini & ODBCINI)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 11

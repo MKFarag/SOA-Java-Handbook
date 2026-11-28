@@ -1,7 +1,7 @@
 ---
 id: topic-170
 slug: connect-by-mqendpoint-policy
-topicNumber: 159
+topicNumber: 160
 title: "Connect MQ Nodes via MQEndpoint Policy (Setup & Decision Matrix)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 6

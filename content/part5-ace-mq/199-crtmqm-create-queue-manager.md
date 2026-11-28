@@ -1,7 +1,7 @@
 ---
 id: topic-199
 slug: crtmqm-create-queue-manager
-topicNumber: 170
+topicNumber: 171
 title: "Queue Manager Lifecycle and Status (crtmqm, strmqm, endmqm, dltmqm, dspmq, dspmqver)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 9

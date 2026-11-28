@@ -1,7 +1,7 @@
 ---
 id: topic-207
 slug: mq-listeners-port-1414
-topicNumber: 174
+topicNumber: 175
 title: "Configure and Manage MQ Listeners (DEFINE LISTENER, DISPLAY LSSTATUS)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 10

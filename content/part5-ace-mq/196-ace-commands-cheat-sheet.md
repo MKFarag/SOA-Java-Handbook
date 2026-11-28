@@ -1,7 +1,7 @@
 ---
 id: topic-196
 slug: ace-commands-cheat-sheet
-topicNumber: 168
+topicNumber: 169
 title: "ACE CLI Commands Quick Reference"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 8

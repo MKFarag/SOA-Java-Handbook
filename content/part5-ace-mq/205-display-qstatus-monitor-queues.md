@@ -1,7 +1,7 @@
 ---
 id: topic-205
 slug: display-qstatus-monitor-queues
-topicNumber: 172
+topicNumber: 173
 title: "Monitor Queue Depth and Active Handles (DISPLAY QSTATUS)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 9

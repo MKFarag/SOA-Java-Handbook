@@ -1,7 +1,7 @@
 ---
 id: topic-202
 slug: define-qlocal-create-queue
-topicNumber: 171
+topicNumber: 172
 title: "Local Queue Management (DEFINE, DISPLAY, ALTER, CLEAR, DELETE QLOCAL)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 9

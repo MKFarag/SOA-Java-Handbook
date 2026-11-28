@@ -1,7 +1,7 @@
 ---
 id: topic-206
 slug: dead-letter-and-alias-queues
-topicNumber: 173
+topicNumber: 174
 title: "Configure Dead-Letter, Backout, and Alias Queues (DEADQ, BOQNAME, DEFINE QALIAS)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 9

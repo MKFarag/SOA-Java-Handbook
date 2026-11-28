@@ -1,7 +1,7 @@
 ---
 id: topic-177
 slug: mqsilist-inspect-nodes-servers
-topicNumber: 161
+topicNumber: 162
 title: "List and Inspect Integration Nodes, Servers, and Applications (mqsilist)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 7

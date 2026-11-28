@@ -1,7 +1,7 @@
 ---
 id: topic-219
 slug: bip-codes-reference-directory
-topicNumber: 184
+topicNumber: 185
 title: "ACE BIP Info and Error Codes Reference (mqsiexplain)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 12

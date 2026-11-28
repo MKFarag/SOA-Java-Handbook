@@ -1,7 +1,7 @@
 ---
 id: topic-182
 slug: integration-servers-managed
-topicNumber: 163
+topicNumber: 164
 title: "Managed Integration Servers: Architecture and Lifecycle Commands"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 7

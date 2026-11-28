@@ -1,7 +1,7 @@
 ---
 id: topic-218
 slug: sql-server-credentials-mqsicvp-test
-topicNumber: 181
+topicNumber: 182
 title: "Configure Database Credentials, Verify with mqsicvp, and Query SQL Server"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 11

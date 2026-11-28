@@ -1,7 +1,7 @@
 ---
 id: topic-208
 slug: mq-server-connection-channels
-topicNumber: 175
+topicNumber: 176
 title: "Server-Connection Channels (SVRCONN) and Channel Authentication (CHLAUTH, setmqaut)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 10

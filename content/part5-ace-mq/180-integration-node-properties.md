@@ -1,7 +1,7 @@
 ---
 id: topic-180
 slug: integration-node-properties
-topicNumber: 162
+topicNumber: 163
 title: "Inspect and Modify Runtime Properties (mqsireportproperties, mqsichangeproperties)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 7

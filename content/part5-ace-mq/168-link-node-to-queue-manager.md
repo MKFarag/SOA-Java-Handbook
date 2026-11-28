@@ -1,7 +1,7 @@
 ---
 id: topic-168
 slug: link-node-to-queue-manager
-topicNumber: 158
+topicNumber: 159
 title: "MQ Transport Modes and Direct Queue Manager Connectivity (LOCAL vs CLIENT, -q)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 6

@@ -1,7 +1,7 @@
 ---
 id: topic-197
 slug: runmqsc-and-mqsc-basics
-topicNumber: 169
+topicNumber: 170
 title: "IBM MQ Core Objects and the runmqsc Admin Shell"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 9

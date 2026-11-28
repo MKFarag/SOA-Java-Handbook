@@ -1,7 +1,7 @@
 ---
 id: topic-193
 slug: mqsichangetrace-troubleshooting
-topicNumber: 183
+topicNumber: 184
 title: "Capture, Extract, and Format ACE Trace Logs (mqsichangetrace, mqsireadlog, mqsiformatlog)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 12

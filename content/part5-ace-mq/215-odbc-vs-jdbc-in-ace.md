@@ -1,7 +1,7 @@
 ---
 id: topic-215
 slug: odbc-vs-jdbc-in-ace
-topicNumber: 178
+topicNumber: 179
 title: "ODBC vs JDBC in ACE and SQL Server Network Prerequisites"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 11

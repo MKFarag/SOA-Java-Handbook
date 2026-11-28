@@ -1,7 +1,7 @@
 ---
 id: topic-190
 slug: mqsideploy-command
-topicNumber: 166
+topicNumber: 167
 title: "Deploy and Remove BAR Applications (mqsideploy)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 8

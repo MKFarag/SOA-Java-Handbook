@@ -1,7 +1,7 @@
 ---
 id: topic-188
 slug: bar-packaging-and-ibmint
-topicNumber: 165
+topicNumber: 166
 title: "BAR Packaging, Inspection, and Environment Overrides (ibmint package, mqsireadbar, mqsiapplybaroverride)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 8

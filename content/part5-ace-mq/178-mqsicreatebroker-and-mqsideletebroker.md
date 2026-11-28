@@ -1,7 +1,7 @@
 ---
 id: topic-178
 slug: mqsicreatebroker-and-mqsideletebroker
-topicNumber: 160
+topicNumber: 161
 title: "Integration Node Lifecycle (mqsicreatebroker, mqsistart, mqsistop, mqsideletebroker)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 7

@@ -1,7 +1,7 @@
 ---
 id: topic-214
 slug: mq-commands-cheat-sheet
-topicNumber: 177
+topicNumber: 178
 title: "IBM MQ CLI Commands Quick Reference"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 10

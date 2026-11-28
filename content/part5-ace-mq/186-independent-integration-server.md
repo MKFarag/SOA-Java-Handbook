@@ -1,7 +1,7 @@
 ---
 id: topic-186
 slug: independent-integration-server
-topicNumber: 164
+topicNumber: 165
 title: "Independent Integration Servers and server.conf.yaml Configuration"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 7

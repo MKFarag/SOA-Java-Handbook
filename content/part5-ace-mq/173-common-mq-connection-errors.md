@@ -1,7 +1,7 @@
 ---
 id: topic-173
 slug: common-mq-connection-errors
-topicNumber: 185
+topicNumber: 186
 title: "Troubleshoot IBM MQ Errors (MQRC Codes, AMQERR01.LOG, and mqrc)"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 12

@@ -477,10 +477,11 @@
     "sectionNumber": 5,
     "title": "Transport & Integration Nodes (MQ, HTTP & File)",
     "part": "Part 5: ACE & MQ",
-    "description": "IBM MQ nodes (MQInput, MQOutput, MQGet, MQReply), HTTP/REST nodes (HTTPInput, HTTPReply, HTTPRequest), and File nodes (FileInput, FileOutput, FileRead).",
+    "description": "IBM MQ nodes (MQInput, MQOutput, MQGet, MQReply), HTTP nodes (HTTPInput, HTTPReply, HTTPRequest), REST API Projects (OpenAPI/Swagger, RESTRequest), and File nodes.",
     "topicIds": [
       "topic-154",
       "topic-159",
+      "topic-254",
       "topic-161"
     ]
   },

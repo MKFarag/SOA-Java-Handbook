@@ -1,6 +1,6 @@
 # ACE & MQ Section — Complete Implemented Inventory
 
-> Comprehensive index of everything currently implemented in **Part 5: ACE & MQ** (consolidated into **12 reference sections** and **55 non-redundant topics** `#131–#185` with legacy topic ID aliases preserved, plus Task Log items and related **Part 6: ESQL**).
+> Comprehensive index of everything currently implemented in **Part 5: ACE & MQ** (consolidated into **12 reference sections** and **56 non-redundant topics** `#131–#186` with legacy topic ID aliases preserved, plus Task Log items and related **Part 6: ESQL**).
 
 ---
 
@@ -8,14 +8,14 @@
 
 | Area | Status | Count / Details |
 | :--- | :--- | :--- |
-| **Curriculum Part** | Implemented | `Part 5: ACE & MQ` (Sections **1–12**, Order **#131–#185**) |
-| **Total Topics (Part 5)** | Implemented | **55 topics** (49 Beginner, 6 Intermediate; consolidated from 89) |
+| **Curriculum Part** | Implemented | `Part 5: ACE & MQ` (Sections **1–12**, Order **#131–#186**) |
+| **Total Topics (Part 5)** | Implemented | **56 topics** (49 Beginner, 7 Intermediate) |
 | **Task Log (Hands-On Tasks)** | Implemented | **1 task** in `content/tasks/ace-mq/` |
 | **Visual Assets** | Implemented | **47 files** in `public/images/ace/` (**40** PNG screenshots + **7** SVG diagrams) |
 | **Related Part 6: ESQL** | Implemented (Separate Part) | **34 topics** (Topics **220–253** across Sections **45–47**) |
 | **Milestone Challenges** | Not Implemented for Part 5/6 | `src/data/challenges.ts` covers Sections **1–30** only |
 | **Capstone Project** | Not Implemented for Part 5/6 | `src/data/capstoneProjects.ts` covers Parts **1–3** only |
-| **Verification Script** | Implemented | [`scripts/verify-ace-mq.mjs`](scripts/verify-ace-mq.mjs) (audits all **89** ACE & ESQL topics at 360px mobile & images) |
+| **Verification Script** | Implemented | [`scripts/verify-ace-mq.mjs`](scripts/verify-ace-mq.mjs) (audits all **90** ACE & ESQL topics at 360px mobile & images) |
 
 ---
 
@@ -27,18 +27,18 @@
 | **2** | [ACE Toolkit, Applications, Libraries & Policies](#section-2-ace-toolkit-applications-libraries-policies) | #135–139 | 5 | ACE Toolkit setup and workbench panels, Application projects, Static vs Shared Libraries, Subflows, and Policy Projects. |
 | **3** | [Message Flows & Execution Model](#section-3-message-flows-execution-model) | #140–145 | 6 | Message flow creation and wiring, lifecycle and transactions, terminals and error handling, message domains, Flow Exerciser, and flow patterns. |
 | **4** | [Transformation, Routing & Flow Control Nodes](#section-4-transformation-routing-flow-control-nodes) | #146–154 | 9 | Mapping, Compute, JavaCompute, ResetContentDescriptor, Route/Filter/RouteToLabel, FlowOrder, TryCatch/Throw/Trace, and Aggregation nodes. |
-| **5** | [Transport & Integration Nodes (MQ, HTTP & File)](#section-5-transport-integration-nodes-mq-http-file) | #155–157 | 3 | IBM MQ nodes (MQInput, MQOutput, MQGet, MQReply), HTTP/REST nodes (HTTPInput, HTTPReply, HTTPRequest), and File nodes (FileInput, FileOutput, FileRead). |
-| **6** | [ACE–IBM MQ Connectivity](#section-6-ace-ibm-mq-connectivity) | #158–159 | 2 | Local Bindings vs Client Mode, linking Integration Nodes with -q, direct node properties, and MQEndpoint policies. |
-| **7** | [Integration Nodes & Integration Servers](#section-7-integration-nodes-integration-servers) | #160–164 | 5 | Integration Node lifecycle, mqsilist inspection, runtime properties, Managed Integration Servers, and Independent Servers with server.conf.yaml. |
-| **8** | [BAR Packaging, Deployment & Runtime Control](#section-8-bar-packaging-deployment-runtime-control) | #165–168 | 4 | Package, inspect, override, and deploy BAR files, control running flows, reload credentials, and ACE CLI quick reference. |
-| **9** | [IBM MQ Queue Managers & Queues](#section-9-ibm-mq-queue-managers-queues) | #169–173 | 5 | Core MQ objects, runmqsc admin shell, Queue Manager lifecycle, local queue management, queue status monitoring, and safety queues. |
-| **10** | [IBM MQ Networking, Security & Message Testing](#section-10-ibm-mq-networking-security-message-testing) | #174–177 | 4 | TCP listeners, SVRCONN client channels, CHLAUTH/setmqaut channel security, amqs sample testing tools, and MQ CLI quick reference. |
-| **11** | [Database Connectivity (SQL Server, ODBC & JDBC)](#section-11-database-connectivity-sql-server-odbc-jdbc) | #178–181 | 4 | Choosing ODBC vs JDBC in ACE, Windows 64-bit ODBC DSN and Linux odbc.ini setup, mqsisetdbparms credentials, mqsicvp verification, and JDBCProviders. |
-| **12** | [Monitoring, Tracing & Troubleshooting](#section-12-monitoring-tracing-troubleshooting) | #182–185 | 4 | ACE Web UI monitoring, User/Service trace capture and log formatting, BIP error codes, MQRC reason codes, and AMQERR01.LOG analysis. |
+| **5** | [Transport & Integration Nodes (MQ, HTTP & File)](#section-5-transport-integration-nodes-mq-http-file) | #155–158 | 4 | IBM MQ nodes (MQInput, MQOutput, MQGet, MQReply), HTTP nodes (HTTPInput, HTTPReply, HTTPRequest), REST API Projects (OpenAPI/Swagger, RESTRequest), and File nodes. |
+| **6** | [ACE–IBM MQ Connectivity](#section-6-ace-ibm-mq-connectivity) | #159–160 | 2 | Local Bindings vs Client Mode, linking Integration Nodes with -q, direct node properties, and MQEndpoint policies. |
+| **7** | [Integration Nodes & Integration Servers](#section-7-integration-nodes-integration-servers) | #161–165 | 5 | Integration Node lifecycle, mqsilist inspection, runtime properties, Managed Integration Servers, and Independent Servers with server.conf.yaml. |
+| **8** | [BAR Packaging, Deployment & Runtime Control](#section-8-bar-packaging-deployment-runtime-control) | #166–169 | 4 | Package, inspect, override, and deploy BAR files, control running flows, reload credentials, and ACE CLI quick reference. |
+| **9** | [IBM MQ Queue Managers & Queues](#section-9-ibm-mq-queue-managers-queues) | #170–174 | 5 | Core MQ objects, runmqsc admin shell, Queue Manager lifecycle, local queue management, queue status monitoring, and safety queues. |
+| **10** | [IBM MQ Networking, Security & Message Testing](#section-10-ibm-mq-networking-security-message-testing) | #175–178 | 4 | TCP listeners, SVRCONN client channels, CHLAUTH/setmqaut channel security, amqs sample testing tools, and MQ CLI quick reference. |
+| **11** | [Database Connectivity (SQL Server, ODBC & JDBC)](#section-11-database-connectivity-sql-server-odbc-jdbc) | #179–182 | 4 | Choosing ODBC vs JDBC in ACE, Windows 64-bit ODBC DSN and Linux odbc.ini setup, mqsisetdbparms credentials, mqsicvp verification, and JDBCProviders. |
+| **12** | [Monitoring, Tracing & Troubleshooting](#section-12-monitoring-tracing-troubleshooting) | #183–186 | 4 | ACE Web UI monitoring, User/Service trace capture and log formatting, BIP error codes, MQRC reason codes, and AMQERR01.LOG analysis. |
 
 ---
 
-## 3. All Implemented Topics in Part 5: ACE & MQ (Order #131–#185)
+## 3. All Implemented Topics in Part 5: ACE & MQ (Order #131–#186)
 
 ### Section 1: ACE & MQ Architecture & Environment
 - **Order Range:** #131–134 (**4** topics)
@@ -93,91 +93,92 @@
 | 154 | `topic-166` | **Aggregation Nodes (AggregateControl, Request, Reply): Fan-Out / Fan-In** | Intermediate (2 min read) | `AggregateControl, AggregateRequest & AggregateReply` | [`166-aggregation-nodes-fan-out-in.md`](content/part5-ace-mq/166-aggregation-nodes-fan-out-in.md) | Call 2 or more backend services in parallel and combine their replies into one message with Aggregation nodes. |
 
 ### Section 5: Transport & Integration Nodes (MQ, HTTP & File)
-- **Order Range:** #155–157 (**3** topics)
-- **Overview:** IBM MQ nodes (MQInput, MQOutput, MQGet, MQReply), HTTP/REST nodes (HTTPInput, HTTPReply, HTTPRequest), and File nodes (FileInput, FileOutput, FileRead).
+- **Order Range:** #155–158 (**4** topics)
+- **Overview:** IBM MQ nodes (MQInput, MQOutput, MQGet, MQReply), HTTP nodes (HTTPInput, HTTPReply, HTTPRequest), REST API Projects (OpenAPI/Swagger, RESTRequest), and File nodes.
 
 | # | Topic ID | Title | Level | Command / Subject | Source File | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 155 | `topic-154` | **IBM MQ Nodes: MQInput, MQOutput, MQGet, and MQReply** | Beginner (5 min read) | `MQInput, MQOutput, MQGet & MQReply` | [`154-mq-nodes-overview.md`](content/part5-ace-mq/154-mq-nodes-overview.md) | Configure and compare all 4 IBM MQ nodes: MQInput (trigger), MQOutput (static/dynamic send), MQGet (mid-flow read), and MQReply (ReplyToQ). |
 | 156 | `topic-159` | **HTTP & REST Nodes: HTTPInput, HTTPReply, and HTTPRequest** | Beginner (4 min read) | `HTTPInput, HTTPReply & HTTPRequest` | [`159-httpinput-and-httpreply-nodes.md`](content/part5-ace-mq/159-httpinput-and-httpreply-nodes.md) | Expose HTTP/REST endpoints with HTTPInput and HTTPReply and call external REST APIs mid-flow with HTTPRequest. |
-| 157 | `topic-161` | **File Nodes: FileInput, FileOutput, and FileRead** | Beginner (3 min read) | `FileInput, FileOutput & FileRead` | [`161-fileinput-node.md`](content/part5-ace-mq/161-fileinput-node.md) | Poll folders with FileInput, write and stage files with FileOutput (Finish File), and read lookup files mid-flow with FileRead. |
+| 157 | `topic-254` | **ACE REST API Projects (OpenAPI/Swagger), Subflows, and RESTRequest Nodes** | Intermediate (4 min read) | `REST API Project, RESTRequest & RESTAsyncRequest` | [`254-ace-rest-api-openapi-swagger.md`](content/part5-ace-mq/254-ace-rest-api-openapi-swagger.md) | Build contract-first REST API Projects from OpenAPI/Swagger specs with operation subflows, read REST parameters in ESQL, and call external APIs with RESTRequest and RESTAsyncRequest. |
+| 158 | `topic-161` | **File Nodes: FileInput, FileOutput, and FileRead** | Beginner (3 min read) | `FileInput, FileOutput & FileRead` | [`161-fileinput-node.md`](content/part5-ace-mq/161-fileinput-node.md) | Poll folders with FileInput, write and stage files with FileOutput (Finish File), and read lookup files mid-flow with FileRead. |
 
 ### Section 6: ACE–IBM MQ Connectivity
-- **Order Range:** #158–159 (**2** topics)
+- **Order Range:** #159–160 (**2** topics)
 - **Overview:** Local Bindings vs Client Mode, linking Integration Nodes with -q, direct node properties, and MQEndpoint policies.
 
 | # | Topic ID | Title | Level | Command / Subject | Source File | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 158 | `topic-168` | **MQ Transport Modes and Direct Queue Manager Connectivity (LOCAL vs CLIENT, -q)** | Beginner (4 min read) | `LOCAL vs CLIENT & mqsicreatebroker -q` | [`168-link-node-to-queue-manager.md`](content/part5-ace-mq/168-link-node-to-queue-manager.md) | Compare Local Bindings vs. Client Mode, link an Integration Node with mqsicreatebroker -q, and configure direct MQ node properties. |
-| 159 | `topic-170` | **Connect MQ Nodes via MQEndpoint Policy (Setup & Decision Matrix)** | Beginner (4 min read) | `MQEndpoint Policy` | [`170-connect-by-mqendpoint-policy.md`](content/part5-ace-mq/170-connect-by-mqendpoint-policy.md) | Create an MQEndpoint Policy Project for multi-environment MQ connectivity and decide between direct QMGR names and policies. |
+| 159 | `topic-168` | **MQ Transport Modes and Direct Queue Manager Connectivity (LOCAL vs CLIENT, -q)** | Beginner (4 min read) | `LOCAL vs CLIENT & mqsicreatebroker -q` | [`168-link-node-to-queue-manager.md`](content/part5-ace-mq/168-link-node-to-queue-manager.md) | Compare Local Bindings vs. Client Mode, link an Integration Node with mqsicreatebroker -q, and configure direct MQ node properties. |
+| 160 | `topic-170` | **Connect MQ Nodes via MQEndpoint Policy (Setup & Decision Matrix)** | Beginner (4 min read) | `MQEndpoint Policy` | [`170-connect-by-mqendpoint-policy.md`](content/part5-ace-mq/170-connect-by-mqendpoint-policy.md) | Create an MQEndpoint Policy Project for multi-environment MQ connectivity and decide between direct QMGR names and policies. |
 
 ### Section 7: Integration Nodes & Integration Servers
-- **Order Range:** #160–164 (**5** topics)
+- **Order Range:** #161–165 (**5** topics)
 - **Overview:** Integration Node lifecycle, mqsilist inspection, runtime properties, Managed Integration Servers, and Independent Servers with server.conf.yaml.
 
 | # | Topic ID | Title | Level | Command / Subject | Source File | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 160 | `topic-178` | **Integration Node Lifecycle (mqsicreatebroker, mqsistart, mqsistop, mqsideletebroker)** | Beginner (3 min read) | `mqsicreatebroker, mqsistart, mqsistop & mqsideletebroker` | [`178-mqsicreatebroker-and-mqsideletebroker.md`](content/part5-ace-mq/178-mqsicreatebroker-and-mqsideletebroker.md) | Create, start, stop (graceful or immediate -i), and delete ACE Integration Nodes with mqsicreatebroker, mqsistart, mqsistop, and mqsideletebroker. |
-| 161 | `topic-177` | **List and Inspect Integration Nodes, Servers, and Applications (mqsilist)** | Beginner (2 min read) | `mqsilist` | [`177-mqsilist-inspect-nodes-servers.md`](content/part5-ace-mq/177-mqsilist-inspect-nodes-servers.md) | List all Integration Nodes, managed Integration Servers, deployed Applications, and live Message Flow statuses. |
-| 162 | `topic-180` | **Inspect and Modify Runtime Properties (mqsireportproperties, mqsichangeproperties)** | Intermediate (3 min read) | `mqsireportproperties & mqsichangeproperties` | [`180-integration-node-properties.md`](content/part5-ace-mq/180-integration-node-properties.md) | Inspect and modify live ACE Node and Server properties (HTTPConnector, ComIbmJVMManager, BrokerRegistry) with mqsireportproperties and mqsichangeproperties. |
-| 163 | `topic-182` | **Managed Integration Servers: Architecture and Lifecycle Commands** | Beginner (4 min read) | `mqsicreateexecutiongroup, mqsistart -e, mqsistop -e & mqsideleteexecutiongroup` | [`182-integration-servers-managed.md`](content/part5-ace-mq/182-integration-servers-managed.md) | Understand Managed Integration Server isolation and create, start, stop, or delete servers with mqsicreateexecutiongroup, mqsistart/mqsistop -e, and mqsideleteexecutiongroup. |
-| 164 | `topic-186` | **Independent Integration Servers and server.conf.yaml Configuration** | Beginner (4 min read) | `mqsicreateworkdir, IntegrationServer & server.conf.yaml` | [`186-independent-integration-server.md`](content/part5-ace-mq/186-independent-integration-server.md) | Create and launch a standalone Independent Integration Server with mqsicreateworkdir and IntegrationServer, and configure it via server.conf.yaml. |
+| 161 | `topic-178` | **Integration Node Lifecycle (mqsicreatebroker, mqsistart, mqsistop, mqsideletebroker)** | Beginner (3 min read) | `mqsicreatebroker, mqsistart, mqsistop & mqsideletebroker` | [`178-mqsicreatebroker-and-mqsideletebroker.md`](content/part5-ace-mq/178-mqsicreatebroker-and-mqsideletebroker.md) | Create, start, stop (graceful or immediate -i), and delete ACE Integration Nodes with mqsicreatebroker, mqsistart, mqsistop, and mqsideletebroker. |
+| 162 | `topic-177` | **List and Inspect Integration Nodes, Servers, and Applications (mqsilist)** | Beginner (2 min read) | `mqsilist` | [`177-mqsilist-inspect-nodes-servers.md`](content/part5-ace-mq/177-mqsilist-inspect-nodes-servers.md) | List all Integration Nodes, managed Integration Servers, deployed Applications, and live Message Flow statuses. |
+| 163 | `topic-180` | **Inspect and Modify Runtime Properties (mqsireportproperties, mqsichangeproperties)** | Intermediate (3 min read) | `mqsireportproperties & mqsichangeproperties` | [`180-integration-node-properties.md`](content/part5-ace-mq/180-integration-node-properties.md) | Inspect and modify live ACE Node and Server properties (HTTPConnector, ComIbmJVMManager, BrokerRegistry) with mqsireportproperties and mqsichangeproperties. |
+| 164 | `topic-182` | **Managed Integration Servers: Architecture and Lifecycle Commands** | Beginner (4 min read) | `mqsicreateexecutiongroup, mqsistart -e, mqsistop -e & mqsideleteexecutiongroup` | [`182-integration-servers-managed.md`](content/part5-ace-mq/182-integration-servers-managed.md) | Understand Managed Integration Server isolation and create, start, stop, or delete servers with mqsicreateexecutiongroup, mqsistart/mqsistop -e, and mqsideleteexecutiongroup. |
+| 165 | `topic-186` | **Independent Integration Servers and server.conf.yaml Configuration** | Beginner (4 min read) | `mqsicreateworkdir, IntegrationServer & server.conf.yaml` | [`186-independent-integration-server.md`](content/part5-ace-mq/186-independent-integration-server.md) | Create and launch a standalone Independent Integration Server with mqsicreateworkdir and IntegrationServer, and configure it via server.conf.yaml. |
 
 ### Section 8: BAR Packaging, Deployment & Runtime Control
-- **Order Range:** #165–168 (**4** topics)
+- **Order Range:** #166–169 (**4** topics)
 - **Overview:** Package, inspect, override, and deploy BAR files, control running flows, reload credentials, and ACE CLI quick reference.
 
 | # | Topic ID | Title | Level | Command / Subject | Source File | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 165 | `topic-188` | **BAR Packaging, Inspection, and Environment Overrides (ibmint package, mqsireadbar, mqsiapplybaroverride)** | Beginner (4 min read) | `ibmint package, mqsireadbar & mqsiapplybaroverride` | [`188-bar-packaging-and-ibmint.md`](content/part5-ace-mq/188-bar-packaging-and-ibmint.md) | Package Applications, Libraries, and Policies into BAR files (Toolkit or ibmint package), inspect keys with mqsireadbar, and apply overrides with mqsiapplybaroverride. |
-| 166 | `topic-190` | **Deploy and Remove BAR Applications (mqsideploy)** | Beginner (2 min read) | `mqsideploy` | [`190-mqsideploy-command.md`](content/part5-ace-mq/190-mqsideploy-command.md) | Deploy a .bar file from the CLI onto a managed server or an Independent Integration Server (or delete deployed apps). |
-| 167 | `topic-191` | **Control Message Flows and Reload Servers (mqsistartmsgflow, mqsistopmsgflow, mqsireload)** | Beginner (3 min read) | `mqsistartmsgflow, mqsistopmsgflow & mqsireload` | [`191-mqsistartmsgflow-and-stopmsgflow.md`](content/part5-ace-mq/191-mqsistartmsgflow-and-stopmsgflow.md) | Start and stop individual Message Flows or Applications with mqsistartmsgflow/mqsistopmsgflow and reload servers or credentials with mqsireload. |
-| 168 | `topic-196` | **ACE CLI Commands Quick Reference** | Beginner (2 min read) | `ACE CLI Reference` | [`196-ace-commands-cheat-sheet.md`](content/part5-ace-mq/196-ace-commands-cheat-sheet.md) | One-page copy-paste reference for every daily ACE CLI command covering Nodes, Servers, BARs, Flows, and Trace. |
+| 166 | `topic-188` | **BAR Packaging, Inspection, and Environment Overrides (ibmint package, mqsireadbar, mqsiapplybaroverride)** | Beginner (4 min read) | `ibmint package, mqsireadbar & mqsiapplybaroverride` | [`188-bar-packaging-and-ibmint.md`](content/part5-ace-mq/188-bar-packaging-and-ibmint.md) | Package Applications, Libraries, and Policies into BAR files (Toolkit or ibmint package), inspect keys with mqsireadbar, and apply overrides with mqsiapplybaroverride. |
+| 167 | `topic-190` | **Deploy and Remove BAR Applications (mqsideploy)** | Beginner (2 min read) | `mqsideploy` | [`190-mqsideploy-command.md`](content/part5-ace-mq/190-mqsideploy-command.md) | Deploy a .bar file from the CLI onto a managed server or an Independent Integration Server (or delete deployed apps). |
+| 168 | `topic-191` | **Control Message Flows and Reload Servers (mqsistartmsgflow, mqsistopmsgflow, mqsireload)** | Beginner (3 min read) | `mqsistartmsgflow, mqsistopmsgflow & mqsireload` | [`191-mqsistartmsgflow-and-stopmsgflow.md`](content/part5-ace-mq/191-mqsistartmsgflow-and-stopmsgflow.md) | Start and stop individual Message Flows or Applications with mqsistartmsgflow/mqsistopmsgflow and reload servers or credentials with mqsireload. |
+| 169 | `topic-196` | **ACE CLI Commands Quick Reference** | Beginner (2 min read) | `ACE CLI Reference` | [`196-ace-commands-cheat-sheet.md`](content/part5-ace-mq/196-ace-commands-cheat-sheet.md) | One-page copy-paste reference for every daily ACE CLI command covering Nodes, Servers, BARs, Flows, and Trace. |
 
 ### Section 9: IBM MQ Queue Managers & Queues
-- **Order Range:** #169–173 (**5** topics)
+- **Order Range:** #170–174 (**5** topics)
 - **Overview:** Core MQ objects, runmqsc admin shell, Queue Manager lifecycle, local queue management, queue status monitoring, and safety queues.
 
 | # | Topic ID | Title | Level | Command / Subject | Source File | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 169 | `topic-197` | **IBM MQ Core Objects and the runmqsc Admin Shell** | Beginner (3 min read) | `runmqsc & MQ Objects` | [`197-runmqsc-and-mqsc-basics.md`](content/part5-ace-mq/197-runmqsc-and-mqsc-basics.md) | Understand the 4 core IBM MQ objects (QMGR, Queue, Listener, Channel) and execute interactive or piped MQSC commands with runmqsc. |
-| 170 | `topic-199` | **Queue Manager Lifecycle and Status (crtmqm, strmqm, endmqm, dltmqm, dspmq, dspmqver)** | Beginner (4 min read) | `crtmqm, strmqm, endmqm, dltmqm, dspmq & dspmqver` | [`199-crtmqm-create-queue-manager.md`](content/part5-ace-mq/199-crtmqm-create-queue-manager.md) | Create, start, stop, delete, and check status/version of IBM MQ Queue Managers using crtmqm, strmqm, endmqm, dltmqm, dspmq, and dspmqver. |
-| 171 | `topic-202` | **Local Queue Management (DEFINE, DISPLAY, ALTER, CLEAR, DELETE QLOCAL)** | Beginner (4 min read) | `DEFINE, DISPLAY, ALTER, CLEAR & DELETE QLOCAL` | [`202-define-qlocal-create-queue.md`](content/part5-ace-mq/202-define-qlocal-create-queue.md) | Create, inspect, modify, empty, and delete IBM MQ local queues using DEFINE QLOCAL, DISPLAY QLOCAL, ALTER QLOCAL, CLEAR QLOCAL, and DELETE QLOCAL. |
-| 172 | `topic-205` | **Monitor Queue Depth and Active Handles (DISPLAY QSTATUS)** | Intermediate (2 min read) | `DISPLAY QSTATUS` | [`205-display-qstatus-monitor-queues.md`](content/part5-ace-mq/205-display-qstatus-monitor-queues.md) | Diagnose stuck queues by checking live open readers (IPPROCS), writers (OPPROCS), and exact connected PIDs with TYPE(HANDLE). |
-| 173 | `topic-206` | **Configure Dead-Letter, Backout, and Alias Queues (DEADQ, BOQNAME, DEFINE QALIAS)** | Intermediate (2 min read) | `DEADQ, BOQNAME & DEFINE QALIAS` | [`206-dead-letter-and-alias-queues.md`](content/part5-ace-mq/206-dead-letter-and-alias-queues.md) | Set up a Dead-Letter Queue + Backout Queue to capture poison messages, and create QALIAS shortcuts. |
+| 170 | `topic-197` | **IBM MQ Core Objects and the runmqsc Admin Shell** | Beginner (3 min read) | `runmqsc & MQ Objects` | [`197-runmqsc-and-mqsc-basics.md`](content/part5-ace-mq/197-runmqsc-and-mqsc-basics.md) | Understand the 4 core IBM MQ objects (QMGR, Queue, Listener, Channel) and execute interactive or piped MQSC commands with runmqsc. |
+| 171 | `topic-199` | **Queue Manager Lifecycle and Status (crtmqm, strmqm, endmqm, dltmqm, dspmq, dspmqver)** | Beginner (4 min read) | `crtmqm, strmqm, endmqm, dltmqm, dspmq & dspmqver` | [`199-crtmqm-create-queue-manager.md`](content/part5-ace-mq/199-crtmqm-create-queue-manager.md) | Create, start, stop, delete, and check status/version of IBM MQ Queue Managers using crtmqm, strmqm, endmqm, dltmqm, dspmq, and dspmqver. |
+| 172 | `topic-202` | **Local Queue Management (DEFINE, DISPLAY, ALTER, CLEAR, DELETE QLOCAL)** | Beginner (4 min read) | `DEFINE, DISPLAY, ALTER, CLEAR & DELETE QLOCAL` | [`202-define-qlocal-create-queue.md`](content/part5-ace-mq/202-define-qlocal-create-queue.md) | Create, inspect, modify, empty, and delete IBM MQ local queues using DEFINE QLOCAL, DISPLAY QLOCAL, ALTER QLOCAL, CLEAR QLOCAL, and DELETE QLOCAL. |
+| 173 | `topic-205` | **Monitor Queue Depth and Active Handles (DISPLAY QSTATUS)** | Intermediate (2 min read) | `DISPLAY QSTATUS` | [`205-display-qstatus-monitor-queues.md`](content/part5-ace-mq/205-display-qstatus-monitor-queues.md) | Diagnose stuck queues by checking live open readers (IPPROCS), writers (OPPROCS), and exact connected PIDs with TYPE(HANDLE). |
+| 174 | `topic-206` | **Configure Dead-Letter, Backout, and Alias Queues (DEADQ, BOQNAME, DEFINE QALIAS)** | Intermediate (2 min read) | `DEADQ, BOQNAME & DEFINE QALIAS` | [`206-dead-letter-and-alias-queues.md`](content/part5-ace-mq/206-dead-letter-and-alias-queues.md) | Set up a Dead-Letter Queue + Backout Queue to capture poison messages, and create QALIAS shortcuts. |
 
 ### Section 10: IBM MQ Networking, Security & Message Testing
-- **Order Range:** #174–177 (**4** topics)
+- **Order Range:** #175–178 (**4** topics)
 - **Overview:** TCP listeners, SVRCONN client channels, CHLAUTH/setmqaut channel security, amqs sample testing tools, and MQ CLI quick reference.
 
 | # | Topic ID | Title | Level | Command / Subject | Source File | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 174 | `topic-207` | **Configure and Manage MQ Listeners (DEFINE LISTENER, DISPLAY LSSTATUS)** | Beginner (3 min read) | `DEFINE LISTENER & DISPLAY LSSTATUS` | [`207-mq-listeners-port-1414.md`](content/part5-ace-mq/207-mq-listeners-port-1414.md) | Open a TCP/IP listening port (default 1414) on your Queue Manager, discover active or custom listener ports, and alter ports safely. |
-| 175 | `topic-208` | **Server-Connection Channels (SVRCONN) and Channel Authentication (CHLAUTH, setmqaut)** | Beginner (3 min read) | `DEFINE CHANNEL(SVRCONN), SET CHLAUTH & setmqaut` | [`208-mq-server-connection-channels.md`](content/part5-ace-mq/208-mq-server-connection-channels.md) | Define and monitor SVRCONN client channels and configure IBM MQ channel authentication and permissions using CHLAUTH, CONNAUTH, and setmqaut. |
-| 176 | `topic-210` | **Test, Consume, and Browse MQ Queues from CLI (amqsput, amqsget, amqsbcg)** | Beginner (4 min read) | `amqsput, amqsget & amqsbcg` | [`210-amqsput-send-test-message.md`](content/part5-ace-mq/210-amqsput-send-test-message.md) | Send test messages with amqsput, consume messages with amqsget, and browse payloads and MQMD headers non-destructively with amqsbcg. |
-| 177 | `topic-214` | **IBM MQ CLI Commands Quick Reference** | Beginner (2 min read) | `IBM MQ CLI Reference` | [`214-mq-commands-cheat-sheet.md`](content/part5-ace-mq/214-mq-commands-cheat-sheet.md) | One-page copy-paste reference for all IBM MQ OS commands, runmqsc object commands, and amqs sample testing tools. |
+| 175 | `topic-207` | **Configure and Manage MQ Listeners (DEFINE LISTENER, DISPLAY LSSTATUS)** | Beginner (3 min read) | `DEFINE LISTENER & DISPLAY LSSTATUS` | [`207-mq-listeners-port-1414.md`](content/part5-ace-mq/207-mq-listeners-port-1414.md) | Open a TCP/IP listening port (default 1414) on your Queue Manager, discover active or custom listener ports, and alter ports safely. |
+| 176 | `topic-208` | **Server-Connection Channels (SVRCONN) and Channel Authentication (CHLAUTH, setmqaut)** | Beginner (3 min read) | `DEFINE CHANNEL(SVRCONN), SET CHLAUTH & setmqaut` | [`208-mq-server-connection-channels.md`](content/part5-ace-mq/208-mq-server-connection-channels.md) | Define and monitor SVRCONN client channels and configure IBM MQ channel authentication and permissions using CHLAUTH, CONNAUTH, and setmqaut. |
+| 177 | `topic-210` | **Test, Consume, and Browse MQ Queues from CLI (amqsput, amqsget, amqsbcg)** | Beginner (4 min read) | `amqsput, amqsget & amqsbcg` | [`210-amqsput-send-test-message.md`](content/part5-ace-mq/210-amqsput-send-test-message.md) | Send test messages with amqsput, consume messages with amqsget, and browse payloads and MQMD headers non-destructively with amqsbcg. |
+| 178 | `topic-214` | **IBM MQ CLI Commands Quick Reference** | Beginner (2 min read) | `IBM MQ CLI Reference` | [`214-mq-commands-cheat-sheet.md`](content/part5-ace-mq/214-mq-commands-cheat-sheet.md) | One-page copy-paste reference for all IBM MQ OS commands, runmqsc object commands, and amqs sample testing tools. |
 
 ### Section 11: Database Connectivity (SQL Server, ODBC & JDBC)
-- **Order Range:** #178–181 (**4** topics)
+- **Order Range:** #179–182 (**4** topics)
 - **Overview:** Choosing ODBC vs JDBC in ACE, Windows 64-bit ODBC DSN and Linux odbc.ini setup, mqsisetdbparms credentials, mqsicvp verification, and JDBCProviders.
 
 | # | Topic ID | Title | Level | Command / Subject | Source File | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 178 | `topic-215` | **ODBC vs JDBC in ACE and SQL Server Network Prerequisites** | Beginner (2 min read) | `ODBC vs JDBC` | [`215-odbc-vs-jdbc-in-ace.md`](content/part5-ace-mq/215-odbc-vs-jdbc-in-ace.md) | Know when ACE needs an ODBC Data Source (Compute, Database, Filter) versus a JDBC Providers Policy (Mapping, JavaCompute). |
-| 179 | `topic-216` | **Connect ACE to SQL Server on Windows (64-bit ODBC)** | Beginner (3 min read) | `odbcad32.exe (64-bit)` | [`216-sql-server-odbc-windows-64bit.md`](content/part5-ace-mq/216-sql-server-odbc-windows-64bit.md) | Complete step-by-step guide to creating a 64-bit System DSN in Windows so IBM ACE can connect to Microsoft SQL Server. |
-| 180 | `topic-217` | **Connect ACE to SQL Server on Linux (odbc.ini & ODBCINI)** | Beginner (3 min read) | `odbc.ini & ODBCINI` | [`217-sql-server-odbc-linux-odbcini.md`](content/part5-ace-mq/217-sql-server-odbc-linux-odbcini.md) | Configure odbc.ini, ACE's bundled DataDirect SQL Server driver (UKsqls95.so), and ODBCINI on Linux or containers. |
-| 181 | `topic-218` | **Configure Database Credentials, Verify with mqsicvp, and Query SQL Server** | Beginner (3 min read) | `mqsisetdbparms & mqsicvp` | [`218-sql-server-credentials-mqsicvp-test.md`](content/part5-ace-mq/218-sql-server-credentials-mqsicvp-test.md) | Bind SQL Server login credentials with mqsisetdbparms, test live with mqsicvp, query SQL Server from ESQL, or configure JDBCProviders. |
+| 179 | `topic-215` | **ODBC vs JDBC in ACE and SQL Server Network Prerequisites** | Beginner (2 min read) | `ODBC vs JDBC` | [`215-odbc-vs-jdbc-in-ace.md`](content/part5-ace-mq/215-odbc-vs-jdbc-in-ace.md) | Know when ACE needs an ODBC Data Source (Compute, Database, Filter) versus a JDBC Providers Policy (Mapping, JavaCompute). |
+| 180 | `topic-216` | **Connect ACE to SQL Server on Windows (64-bit ODBC)** | Beginner (3 min read) | `odbcad32.exe (64-bit)` | [`216-sql-server-odbc-windows-64bit.md`](content/part5-ace-mq/216-sql-server-odbc-windows-64bit.md) | Complete step-by-step guide to creating a 64-bit System DSN in Windows so IBM ACE can connect to Microsoft SQL Server. |
+| 181 | `topic-217` | **Connect ACE to SQL Server on Linux (odbc.ini & ODBCINI)** | Beginner (3 min read) | `odbc.ini & ODBCINI` | [`217-sql-server-odbc-linux-odbcini.md`](content/part5-ace-mq/217-sql-server-odbc-linux-odbcini.md) | Configure odbc.ini, ACE's bundled DataDirect SQL Server driver (UKsqls95.so), and ODBCINI on Linux or containers. |
+| 182 | `topic-218` | **Configure Database Credentials, Verify with mqsicvp, and Query SQL Server** | Beginner (3 min read) | `mqsisetdbparms & mqsicvp` | [`218-sql-server-credentials-mqsicvp-test.md`](content/part5-ace-mq/218-sql-server-credentials-mqsicvp-test.md) | Bind SQL Server login credentials with mqsisetdbparms, test live with mqsicvp, query SQL Server from ESQL, or configure JDBCProviders. |
 
 ### Section 12: Monitoring, Tracing & Troubleshooting
-- **Order Range:** #182–185 (**4** topics)
+- **Order Range:** #183–186 (**4** topics)
 - **Overview:** ACE Web UI monitoring, User/Service trace capture and log formatting, BIP error codes, MQRC reason codes, and AMQERR01.LOG analysis.
 
 | # | Topic ID | Title | Level | Command / Subject | Source File | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 182 | `topic-195` | **Monitor and Administer Flows with ACE Web UI and REST Admin Port** | Beginner (2 min read) | `ACE Web UI` | [`195-ace-web-ui-and-rest-admin.md`](content/part5-ace-mq/195-ace-web-ui-and-rest-admin.md) | Monitor flows, deploy BARs, and toggle User Trace directly from your web browser using the built-in ACE Web UI. |
-| 183 | `topic-193` | **Capture, Extract, and Format ACE Trace Logs (mqsichangetrace, mqsireadlog, mqsiformatlog)** | Intermediate (3 min read) | `mqsichangetrace, mqsireadlog & mqsiformatlog` | [`193-mqsichangetrace-troubleshooting.md`](content/part5-ace-mq/193-mqsichangetrace-troubleshooting.md) | Enable and disable User or Service Trace with mqsichangetrace, export logs with mqsireadlog, and format readable traces with mqsiformatlog. |
-| 184 | `topic-219` | **ACE BIP Info and Error Codes Reference (mqsiexplain)** | Beginner (3 min read) | `BIP Codes & mqsiexplain` | [`219-bip-codes-reference-directory.md`](content/part5-ace-mq/219-bip-codes-reference-directory.md) | Instant plain-English guide to every common IBM ACE BIP info and error code grouped by what you were doing when you saw it. |
-| 185 | `topic-173` | **Troubleshoot IBM MQ Errors (MQRC Codes, AMQERR01.LOG, and mqrc)** | Beginner (3 min read) | `MQRC Codes, AMQERR01.LOG & mqrc` | [`173-common-mq-connection-errors.md`](content/part5-ace-mq/173-common-mq-connection-errors.md) | Diagnose common MQRC connection errors (2059, 2058, 2085, 2035, 2538), decode codes with mqrc, and locate AMQERR01.LOG on Windows and Linux. |
+| 183 | `topic-195` | **Monitor and Administer Flows with ACE Web UI and REST Admin Port** | Beginner (2 min read) | `ACE Web UI` | [`195-ace-web-ui-and-rest-admin.md`](content/part5-ace-mq/195-ace-web-ui-and-rest-admin.md) | Monitor flows, deploy BARs, and toggle User Trace directly from your web browser using the built-in ACE Web UI. |
+| 184 | `topic-193` | **Capture, Extract, and Format ACE Trace Logs (mqsichangetrace, mqsireadlog, mqsiformatlog)** | Intermediate (3 min read) | `mqsichangetrace, mqsireadlog & mqsiformatlog` | [`193-mqsichangetrace-troubleshooting.md`](content/part5-ace-mq/193-mqsichangetrace-troubleshooting.md) | Enable and disable User or Service Trace with mqsichangetrace, export logs with mqsireadlog, and format readable traces with mqsiformatlog. |
+| 185 | `topic-219` | **ACE BIP Info and Error Codes Reference (mqsiexplain)** | Beginner (3 min read) | `BIP Codes & mqsiexplain` | [`219-bip-codes-reference-directory.md`](content/part5-ace-mq/219-bip-codes-reference-directory.md) | Instant plain-English guide to every common IBM ACE BIP info and error code grouped by what you were doing when you saw it. |
+| 186 | `topic-173` | **Troubleshoot IBM MQ Errors (MQRC Codes, AMQERR01.LOG, and mqrc)** | Beginner (3 min read) | `MQRC Codes, AMQERR01.LOG & mqrc` | [`173-common-mq-connection-errors.md`](content/part5-ace-mq/173-common-mq-connection-errors.md) | Diagnose common MQRC connection errors (2059, 2058, 2085, 2035, 2538), decode codes with mqrc, and locate AMQERR01.LOG on Windows and Linux. |
 
 ---
 
@@ -214,7 +215,7 @@
 | **Task Compiler** | [`scripts/compile-tasks.mjs`](scripts/compile-tasks.mjs) | Compiles `content/tasks/ace-mq/*.md` with auto-linking into `src/data/generated-tasks.json` |
 | **Home, Sidebar & Search Views** | [`src/components/HomeView.tsx`](src/components/HomeView.tsx), [`src/components/Sidebar.tsx`](src/components/Sidebar.tsx), [`src/components/SearchModal.tsx`](src/components/SearchModal.tsx) | Part-scoped section listing, accordion persistence (`part::sectionNumber`), and section filter dropdown |
 | **Progress & Knowledge Base** | [`src/components/ProgressView.tsx`](src/components/ProgressView.tsx), [`src/components/KnowledgeBaseView.tsx`](src/components/KnowledgeBaseView.tsx) | Dedicated ACE & MQ progress tracking bar and `ACE & MQ` category filter |
-| **QA / Mobile Audit** | [`scripts/verify-ace-mq.mjs`](scripts/verify-ace-mq.mjs) | Playwright audit across `topic-131` to `topic-253` for 360px overflow, tables, colors, and images |
+| **QA / Mobile Audit** | [`scripts/verify-ace-mq.mjs`](scripts/verify-ace-mq.mjs) | Playwright audit across all **90** ACE & ESQL topics for 360px overflow, tables, colors, and images |
 
 ---
 

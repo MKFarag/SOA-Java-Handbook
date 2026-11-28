@@ -126,7 +126,7 @@ export const LEGACY_TOPIC_ALIASES: Record<string, string> = {
   'production-dockerization-layered-jars': 'topic-89',
   'graalvm-native-image-aot-compilation': 'topic-89',
 
-  // ACE & MQ & ESQL Legacy Aliases (Part 5: 131-185, Part 6: 220-253)
+  // ACE & MQ & ESQL Legacy Aliases (Part 5: 131-186, Part 6: 220-253)
   'scenario-start-everything-from-scratch': 'topic-176',
   'scenario-receive-json-transform-send': 'topic-154',
   'scenario-troubleshoot-and-fix': 'topic-173',
@@ -265,7 +265,9 @@ export const LEGACY_TOPIC_ALIASES: Record<string, string> = {
   'amqsget-read-test-message': 'topic-210',
   'amqsbcg-browse-without-removing': 'topic-210',
   'mqsireadlog-and-mqsiformatlog': 'topic-193',
-  'mq-errors-log-var-mqm': 'topic-173'
+  'mq-errors-log-var-mqm': 'topic-173',
+  'ace-rest-api-project': 'topic-254',
+  'restrequest-node': 'topic-254'
 };
 
 /**
