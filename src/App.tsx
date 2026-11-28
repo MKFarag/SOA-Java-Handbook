@@ -726,7 +726,7 @@ export function App() {
       />
 
       {/* Main Layout Area */}
-      <div className="flex-1 flex w-full pt-20 md:pt-16">
+      <div className="flex-1 flex w-full pt-24 sm:pt-[104px] lg:pt-16">
         {/* Dynamic Curriculum Sidebar Navigation */}
         <Sidebar
           selectedPart={selectedSectionPart}

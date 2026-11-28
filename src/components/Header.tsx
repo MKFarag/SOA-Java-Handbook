@@ -148,10 +148,10 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        {/* Center: Main Section Navigation (Desktop / Tablet) */}
+        {/* Center: Main Section Navigation (Desktop) */}
         <nav 
           aria-label="Main Section Tabs" 
-          className="hidden md:flex items-center p-1 rounded-xl bg-zinc-100/90 dark:bg-zinc-800/70 border border-zinc-200/70 dark:border-zinc-700/60 shrink-0"
+          className="hidden lg:flex items-center p-1 rounded-xl bg-zinc-100/90 dark:bg-zinc-800/70 border border-zinc-200/70 dark:border-zinc-700/60 min-w-0 overflow-x-auto no-scrollbar"
         >
           {MAIN_SECTIONS.map((sec) => {
             const isSelected = selectedPart === sec.part;
@@ -160,14 +160,14 @@ export const Header: React.FC<HeaderProps> = ({
                 key={sec.part}
                 type="button"
                 onClick={() => onSelectPart(sec.part)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
+                className={`px-2 xl:px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   isSelected
                     ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 font-semibold shadow-xs'
                     : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200/50 dark:hover:bg-zinc-700/40'
                 }`}
               >
-                <span className="hidden lg:inline">{sec.label}</span>
-                <span className="lg:hidden">{sec.shortLabel}</span>
+                <span className="hidden xl:inline">{sec.label}</span>
+                <span className="xl:hidden">{sec.shortLabel}</span>
               </button>
             );
           })}
@@ -180,7 +180,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onOpenSearch}
-            className="flex items-center justify-between px-2 sm:px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#1e1e22] hover:border-sky-500/50 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 text-xs transition-all shadow-2xs cursor-pointer min-w-[32px] sm:min-w-[140px] md:min-w-[180px]"
+            className="flex items-center justify-between px-2 sm:px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#1e1e22] hover:border-sky-500/50 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 text-xs transition-all shadow-2xs cursor-pointer min-w-[32px] sm:min-w-[130px] lg:min-w-[130px] xl:min-w-[155px]"
             title="Search documentation (Ctrl+K)"
           >
             <div className="flex items-center gap-2 truncate">
@@ -290,8 +290,8 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
-      {/* Mobile Horizontal Section Tabs Strip (Visible only below md breakpoint) */}
-      <div className="md:hidden flex items-center px-3 py-1.5 border-t border-zinc-200/60 dark:border-zinc-800/60 overflow-x-auto no-scrollbar gap-1.5 bg-zinc-50/50 dark:bg-[#18181b]/50">
+      {/* Mobile & Tablet Horizontal Section Tabs Strip (Visible below lg breakpoint) */}
+      <div className="lg:hidden flex items-center px-3 py-1.5 border-t border-zinc-200/60 dark:border-zinc-800/60 overflow-x-auto no-scrollbar gap-1.5 bg-zinc-50/50 dark:bg-[#18181b]/50">
         {MAIN_SECTIONS.map((sec) => {
           const isSelected = selectedPart === sec.part;
           return (
