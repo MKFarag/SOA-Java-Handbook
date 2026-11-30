@@ -37,6 +37,16 @@ function findTaskBySlugParam(param: string | null): TaskLogEntry | null {
   );
 }
 
+function getDefaultTopic(initialTask: TaskLogEntry | null): string {
+  if (initialTask && TASK_TOPICS.includes(initialTask.topic)) {
+    return initialTask.topic;
+  }
+  const firstPopulated = TASK_TOPICS.find(label =>
+    TASK_LOG_ITEMS.some(task => task.topic === label)
+  );
+  return firstPopulated ?? TASK_TOPICS[0] ?? '';
+}
+
 function getVisibleFocusableElements(container: HTMLElement | null): HTMLElement[] {
   if (!container) return [];
   return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
@@ -147,7 +157,11 @@ function groupStepsByMethod(steps: TaskStep[]): StepGroup[] {
 
 export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedTopic, setSelectedTopic] = useState<string>('All');
+  const [selectedTopic, setSelectedTopic] = useState<string>(() => {
+    if (typeof window === 'undefined') return getDefaultTopic(null);
+    const params = new URLSearchParams(window.location.search);
+    return getDefaultTopic(findTaskBySlugParam(params.get('task')));
+  });
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(() => {
     if (typeof window === 'undefined') return null;
     const params = new URLSearchParams(window.location.search);
@@ -210,6 +224,9 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
       setLightboxImage(null);
       setActiveLinkKey(null);
       setSelectedTaskId(matched ? matched.id : null);
+      if (matched && TASK_TOPICS.includes(matched.topic)) {
+        setSelectedTopic(matched.topic);
+      }
     };
 
     window.addEventListener('popstate', onPopState);
@@ -340,12 +357,12 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [activeLinkKey]);
 
-  const topicFilters = useMemo(() => ['All', ...TASK_TOPICS], []);
+  const topicFilters = TASK_TOPICS;
 
   // Compute counts per topic matching current search query
   const topicCounts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    const counts: Record<string, number> = { All: 0 };
+    const counts: Record<string, number> = {};
     for (const label of TASK_TOPICS) {
       counts[label] = 0;
     }
@@ -356,7 +373,6 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
         task.title.toLowerCase().includes(q) ||
         task.steps.some(step => stepMatchesQuery(step, q));
       if (matches) {
-        counts.All += 1;
         counts[task.topic] = (counts[task.topic] || 0) + 1;
       }
     }
@@ -367,7 +383,7 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
   const filteredTasks = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return TASK_LOG_ITEMS.filter(task => {
-      if (selectedTopic !== 'All' && task.topic !== selectedTopic) {
+      if (task.topic !== selectedTopic) {
         return false;
       }
       if (!q) return true;
@@ -645,19 +661,24 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
         </div>
       ) : filteredTasks.length === 0 ? (
         <div className="py-12 px-4 text-center rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800 space-y-3 bg-white/50 dark:bg-[#1a1a1e]/40">
-          <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-            No tasks match your current search or topic filter.
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setSearchQuery('');
-              setSelectedTopic('All');
-            }}
-            className="text-xs font-semibold px-3 py-1.5 rounded-lg tasklog-chip-active border cursor-pointer transition-opacity hover:opacity-90"
-          >
-            Reset filters
-          </button>
+          {searchQuery.trim() ? (
+            <>
+              <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                No tasks in {selectedTopic} match your search.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="text-xs font-semibold px-3 py-1.5 rounded-lg tasklog-chip-active border cursor-pointer transition-opacity hover:opacity-90"
+              >
+                Clear search
+              </button>
+            </>
+          ) : (
+            <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+              No tasks logged for {selectedTopic} yet.
+            </p>
+          )}
         </div>
       ) : (
         <div className="space-y-2.5">

@@ -570,6 +570,15 @@
     ]
   },
   {
+    "sectionNumber": 44,
+    "title": "Message Tree Roots",
+    "part": "Part 6: ESQL",
+    "description": "Master path lookup tables for every ESQL message tree root — InputRoot, OutputRoot, InputBody, Root, Environment, LocalEnvironment, and ExceptionList — showing what each path reads/writes and where it comes from.",
+    "topicIds": [
+      "topic-255"
+    ]
+  },
+  {
     "sectionNumber": 45,
     "title": "Fundamentals",
     "part": "Part 6: ESQL",
@@ -609,22 +618,6 @@
       "topic-243",
       "topic-244",
       "topic-245"
-    ]
-  },
-  {
-    "sectionNumber": 47,
-    "title": "Tasks",
-    "part": "Part 6: ESQL",
-    "description": "Solved ACE task: convert an incoming MQ XML order (with attribute id and repeating Item elements) into a typed JSON object with an items array.",
-    "topicIds": [
-      "topic-246",
-      "topic-247",
-      "topic-248",
-      "topic-249",
-      "topic-250",
-      "topic-251",
-      "topic-252",
-      "topic-253"
     ]
   }
 ]

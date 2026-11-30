@@ -533,6 +533,7 @@ export function buildTopicIndex(topics, aliasesByTopicId) {
 export function matchStepToTopics(stepText, taskPart, topicIndex) {
   const cleanText = String(stepText || '').trim();
   if (!cleanText) return [];
+  const allowedParts = new Set(Array.isArray(taskPart) ? taskPart : [taskPart]);
 
   const codeSpans = [];
   const codeRegex = /`([^`\n]+)`/g;
@@ -572,7 +573,7 @@ export function matchStepToTopics(stepText, taskPart, topicIndex) {
 
   for (const entry of topicIndex) {
     let bestScore = 0;
-    const isSameDomain = entry.part === taskPart;
+    const isSameDomain = allowedParts.has(entry.part);
     const domainAdjust = isSameDomain ? 18 : -25;
 
     let matchedCommandFlag = false;
@@ -903,10 +904,11 @@ export function parseNumberedSteps(markdownBody) {
  */
 export function compileAllTasks(repoRoot = process.cwd()) {
   const { mainSections, aliasesByTopicId } = loadTopNavAndAliases(repoRoot);
+  const taskSections = mainSections.filter(sec => sec.part !== 'Part 6: ESQL');
 
   const labelToSection = new Map();
   const slugToSection = new Map();
-  for (const sec of mainSections) {
+  for (const sec of taskSections) {
     labelToSection.set(sec.label, sec);
     slugToSection.set(sec.slug, sec);
   }
@@ -928,6 +930,11 @@ export function compileAllTasks(repoRoot = process.cwd()) {
       .sort();
 
     for (const topicSlug of topicDirs) {
+      if (topicSlug === 'esql') {
+        throw new Error(
+          'Folder "content/tasks/esql" is not allowed: ESQL tasks belong under "content/tasks/ace-mq/" (Topic: ACE & MQ).'
+        );
+      }
       const folderSection = slugToSection.get(topicSlug);
       if (!folderSection) {
         throw new Error(
@@ -955,10 +962,15 @@ export function compileAllTasks(repoRoot = process.cwd()) {
         const data = parsed.data || {};
 
         const topicLabel = typeof data.topic === 'string' ? data.topic.trim() : '';
+        if (topicLabel === 'ESQL') {
+          throw new Error(
+            `Topic "ESQL" in ${topicSlug}/${file} is merged with "ACE & MQ". Use "topic: ACE & MQ" under "content/tasks/ace-mq/".`
+          );
+        }
         const matchedSection = labelToSection.get(topicLabel);
         if (!matchedSection) {
           throw new Error(
-            `Invalid topic "${topicLabel}" in ${topicSlug}/${file}. Allowed topics: ${mainSections.map(s => s.label).join(', ')}`
+            `Invalid topic "${topicLabel}" in ${topicSlug}/${file}. Allowed topics: ${taskSections.map(s => s.label).join(', ')}`
           );
         }
         if (matchedSection.slug !== topicSlug) {
@@ -987,11 +999,16 @@ export function compileAllTasks(repoRoot = process.cwd()) {
           throw new Error(`No numbered steps found in ${topicSlug}/${file}`);
         }
 
+        const matchParts =
+          matchedSection.part === 'Part 5: ACE & MQ'
+            ? ['Part 5: ACE & MQ', 'Part 6: ESQL']
+            : matchedSection.part;
+
         const steps = parsedSteps.map(step => ({
           ...(typeof step.number === 'number' ? { number: step.number } : {}),
           ...(step.method ? { method: step.method } : {}),
           text: step.text,
-          links: matchStepToTopics(step.text, matchedSection.part, topicIndex),
+          links: matchStepToTopics(step.text, matchParts, topicIndex),
           ...(step.blocks.length > 0 ? { blocks: step.blocks } : {})
         }));
 

@@ -1,5 +1,832 @@
 [
   {
+    "id": "ace-mq/14-extract-deepest-bip-error-from-exceptionlist",
+    "order": 14,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "title": "Return Deepest BIP Number and Text from ExceptionList as JSON",
+    "steps": [
+      {
+        "number": 1,
+        "text": "Wire a Catch `Compute` node (`Compute mode` = `LocalEnvironment And Message`) on the flow `Catch` path leading to `HTTPReply`.",
+        "links": [
+          {
+            "topicId": "topic-159",
+            "slug": "httpinput-and-httpreply-nodes",
+            "title": "HTTP & REST Nodes: HTTPInput, HTTPReply, and HTTPRequest",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-151",
+            "slug": "compute-node-esql-transform",
+            "title": "Compute Node: Transform Messages with ESQL",
+            "part": "Part 5: ACE & MQ"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "Walk `InputExceptionList.*[1]` downward with `MOVE e LASTCHILD` to extract the deepest `e.Number`, `e.Text`, and `e.Insert[1].Text`, set `OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 500`, and write the `JSON` response.",
+        "links": [
+          {
+            "topicId": "topic-240",
+            "slug": "esql-exception-handling",
+            "title": "Error Handling: THROW, Handlers & ExceptionList",
+            "part": "Part 6: ESQL"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "esql",
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <CatchComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        SET OutputRoot.Properties = InputRoot.Properties;\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE bipNum  INTEGER   0;\n        DECLARE bipText CHARACTER 'Unknown ACE error';\n        DECLARE detail  CHARACTER '';\n        DECLARE e       REFERENCE TO InputExceptionList.*[1];\n\n        WHILE LASTMOVE(e) DO\n            IF e.Number IS NOT NULL THEN\n                SET bipNum = e.Number;\n            END IF;\n            IF e.Text IS NOT NULL THEN\n                SET bipText = e.Text;\n            END IF;\n            IF e.Insert[1].Text IS NOT NULL THEN\n                SET detail = e.Insert[1].Text;\n            END IF;\n            MOVE e LASTCHILD;\n        END WHILE;\n\n        SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 500;\n        SET OutputRoot.JSON.Data.bipNumber = bipNum;\n        SET OutputRoot.JSON.Data.bipText   = bipText;\n        SET OutputRoot.JSON.Data.detail    = CASE WHEN detail <> '' THEN detail ELSE bipText END;\n\n        RETURN TRUE;\n    END;\nEND MODULE;"
+          },
+          {
+            "type": "note",
+            "text": "Outer nodes in `InputExceptionList` are generic flow wrappers while the deepest child holds the root-cause error (such as `ParserException`); remember `Compute mode` = `LocalEnvironment And Message` so HTTP `500` is applied."
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "text": "Verify the formatted HTTP `500` JSON error output.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "json",
+            "code": "{\n  \"bipNumber\": 5025,\n  \"bipText\": \"XML parsing errors have occurred.\",\n  \"detail\": \"Unexpected character at line 1\"\n}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ace-mq/13-cache-currency-lookup-in-shared-row",
+    "order": 13,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "title": "Cache a Currency Lookup Table in a SHARED ROW",
+    "steps": [
+      {
+        "number": 1,
+        "text": "Configure the `Compute` node `Data source` property to `<DSN_Name>` and register credentials using `mqsisetdbparms` or the ACE vault.",
+        "links": [
+          {
+            "topicId": "topic-218",
+            "slug": "sql-server-credentials-mqsicvp-test",
+            "title": "Configure Database Credentials, Verify with mqsicvp, and Query SQL Server",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-191",
+            "slug": "mqsistartmsgflow-and-stopmsgflow",
+            "title": "Control Message Flows and Reload Servers (mqsistartmsgflow, mqsistopmsgflow, mqsireload)",
+            "part": "Part 5: ACE & MQ"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "Declare `DECLARE CURRENCY_CACHE SHARED ROW;` at module scope, load `CURRENCY_CACHE.Rate[]` once via `PASSTHRU` inside double-checked `BEGIN ATOMIC`, and query the cached rows with `THE(SELECT ITEM ...)`.",
+        "links": [
+          {
+            "topicId": "topic-239",
+            "slug": "esql-database-passthru-select",
+            "title": "Database Access: PASSTHRU, Parameters & Setup",
+            "part": "Part 6: ESQL"
+          },
+          {
+            "topicId": "topic-236",
+            "slug": "esql-select-on-message-tree",
+            "title": "SELECT on Message Trees (SELECT ITEM, THE & COUNT)",
+            "part": "Part 6: ESQL"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "esql",
+            "code": "BROKER SCHEMA <SchemaName>\n\nDECLARE CURRENCY_CACHE SHARED ROW;\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        -- Double-checked lazy initialization protected by BEGIN ATOMIC\n        IF NOT EXISTS(CURRENCY_CACHE.Rate[]) THEN\n            BEGIN ATOMIC\n                IF NOT EXISTS(CURRENCY_CACHE.Rate[]) THEN\n                    SET CURRENCY_CACHE.Rate[] = PASSTHRU(\n                        'SELECT CODE, RATE_TO_EGP FROM <CurrencyTableName>'\n                    );\n                END IF;\n            END;\n        END IF;\n\n        DECLARE curr CHARACTER UPPER(TRIM(COALESCE(InputRoot.JSON.Data.currency, 'EGP')));\n        DECLARE amt  DECIMAL   CAST(COALESCE(InputRoot.JSON.Data.amount, 0) AS DECIMAL DEFAULT 0);\n        DECLARE rate DECIMAL;\n\n        IF curr = 'EGP' THEN\n            SET rate = 1.00;\n        ELSE\n            SET rate = THE(\n                SELECT ITEM R.RATE_TO_EGP\n                FROM CURRENCY_CACHE.Rate[] AS R\n                WHERE R.CODE = curr\n            );\n        END IF;\n\n        IF rate IS NULL THEN\n            THROW USER EXCEPTION MESSAGE 2951 VALUES('Unsupported currency: ' || curr);\n        END IF;\n\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n        SET OutputRoot.JSON.Data.currency  = curr;\n        SET OutputRoot.JSON.Data.amount    = amt;\n        SET OutputRoot.JSON.Data.rate      = rate;\n        SET OutputRoot.JSON.Data.amountEgp = ROUND(amt * rate, 2);\n        RETURN TRUE;\n    END;\nEND MODULE;"
+          },
+          {
+            "type": "note",
+            "text": "`SHARED ROW` persists across messages and threads until the Integration Server or flow restarts; double-checked `BEGIN ATOMIC` guarantees the SQL `PASSTHRU` executes only once on startup without locking subsequent requests."
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "text": "Verify the converted `JSON` output for a sample `USD` request (with rate `49.50`).",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "json",
+            "code": "// Input:\n{ \"currency\": \"USD\", \"amount\": 100 }\n\n// Output:\n{ \"currency\": \"USD\", \"amount\": 100, \"rate\": 49.50, \"amountEgp\": 4950.00 }"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ace-mq/12-route-by-amount-using-filter-node",
+    "order": 12,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "title": "Route by Amount Using a Filter Node",
+    "steps": [
+      {
+        "number": 1,
+        "text": "Wire the `Filter` node `True` terminal to the approval queue, `False` to the standard queue, and `Unknown` to a manual-review queue.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "text",
+            "code": "{\"amount\": 75000} -> 'True' terminal  (approval queue)\n{\"amount\": 50000} -> 'False' terminal (standard queue)\n{}                -> 'Unknown' terminal"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "Implement `CREATE FILTER MODULE` reading `Root.JSON.Data.amount` and returning `TRUE` when strictly greater than `50000`, `FALSE` when `<= 50000`, and `UNKNOWN` when `amount` is missing or non-numeric.",
+        "links": [
+          {
+            "topicId": "topic-220",
+            "slug": "esql-introduction-and-nodes",
+            "title": "Introduction: Compute, Filter & Database Nodes",
+            "part": "Part 6: ESQL"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "esql",
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE FILTER MODULE <FilterModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        IF Root.JSON.Data.amount IS NULL THEN\n            RETURN UNKNOWN;\n        END IF;\n\n        DECLARE amt DECIMAL CAST(Root.JSON.Data.amount AS DECIMAL DEFAULT NULL);\n        IF amt IS NULL THEN\n            RETURN UNKNOWN;\n        ELSEIF amt > 50000 THEN\n            RETURN TRUE;\n        ELSE\n            RETURN FALSE;\n        END IF;\n    END;\nEND MODULE;"
+          },
+          {
+            "type": "note",
+            "text": "Inside a `Filter` node, the incoming tree is named `Root` (never `InputRoot`), and `Filter` modules cannot construct `OutputRoot` or modify the message body."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ace-mq/11-validate-egyptian-mobile-number",
+    "order": 11,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "title": "Validate an Egyptian Mobile Number",
+    "steps": [
+      {
+        "number": 1,
+        "text": "Receive an incoming `JSON` payload containing `mobile` and validate that it has 11 numeric digits starting with `010`, `011`, `012`, or `015`.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "text",
+            "code": "\"01012345678\"  -> valid: true\n\"01812345678\"  -> throws BIP2951 ('Invalid Egyptian mobile number')\n\"0101234abcd\"  -> throws BIP2951 ('Invalid Egyptian mobile number')"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "In a `Compute` node, verify `LENGTH(num) = 11`, `LEFT(num, 3) IN ('010', '011', '012', '015')`, and `TRANSLATE(num, '0123456789', '') = ''`, raising `THROW USER EXCEPTION MESSAGE 2951` if invalid or returning `{\"valid\": true, \"mobile\": \"...\"}`.",
+        "links": [
+          {
+            "topicId": "topic-151",
+            "slug": "compute-node-esql-transform",
+            "title": "Compute Node: Transform Messages with ESQL",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "esql",
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        DECLARE num CHARACTER TRIM(COALESCE(InputRoot.JSON.Data.mobile, ''));\n\n        DECLARE hasValidLen    BOOLEAN (LENGTH(num) = 11);\n        DECLARE hasValidPrefix BOOLEAN (LEFT(num, 3) IN ('010', '011', '012', '015'));\n        DECLARE isAllDigits    BOOLEAN (TRANSLATE(num, '0123456789', '') = '');\n\n        IF NOT (hasValidLen AND hasValidPrefix AND isAllDigits) THEN\n            THROW USER EXCEPTION\n                MESSAGE 2951\n                VALUES('Invalid Egyptian mobile number');\n        END IF;\n\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n        SET OutputRoot.JSON.Data.valid  = TRUE;\n        SET OutputRoot.JSON.Data.mobile = num;\n        RETURN TRUE;\n    END;\nEND MODULE;"
+          },
+          {
+            "type": "note",
+            "text": "`TRANSLATE(num, '0123456789', '')` removes every digit `0`–`9`; if any character remains (`<> ''`), the input contained letters or symbols."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ace-mq/10-group-transactions-by-currency",
+    "order": 10,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "title": "Group Transactions by Currency and Return Totals",
+    "steps": [
+      {
+        "number": 1,
+        "text": "Receive an incoming `JSON` payload containing a `transactions` array with `currency` and `amount`.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "json",
+            "code": "{\n  \"transactions\": [\n    { \"currency\": \"EGP\", \"amount\": 120.50 },\n    { \"currency\": \"USD\", \"amount\": 40.00 },\n    { \"currency\": \"EGP\", \"amount\": 80.00 }\n  ]\n}"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "In a `Compute` node, create the `totals` target object with `CREATE FIELD`, iterate using `REFERENCE` and `MOVE NEXTSIBLING`, normalize currency keys with `UPPER(TRIM(...))`, and accumulate totals dynamically using field-name braces `totalsRef.{curr}`.",
+        "links": [
+          {
+            "topicId": "topic-234",
+            "slug": "esql-create-field-lastchild-delete",
+            "title": "Tree Mutation: CREATE FIELD, LASTCHILD, DELETE & DETACH",
+            "part": "Part 6: ESQL"
+          },
+          {
+            "topicId": "topic-151",
+            "slug": "compute-node-esql-transform",
+            "title": "Compute Node: Transform Messages with ESQL",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "esql",
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE totalsRef REFERENCE TO OutputRoot;\n        CREATE FIELD OutputRoot.JSON.Data.totals AS totalsRef;\n\n        DECLARE curr CHARACTER;\n        DECLARE amt  DECIMAL;\n        DECLARE t    REFERENCE TO InputRoot.JSON.Data.transactions.Item[1];\n\n        WHILE LASTMOVE(t) DO\n            SET curr = UPPER(TRIM(COALESCE(t.currency, 'UNKNOWN')));\n            SET amt  = CAST(COALESCE(t.amount, 0) AS DECIMAL DEFAULT 0);\n\n            SET totalsRef.{curr} = ROUND(COALESCE(totalsRef.{curr}, 0) + amt, 2);\n            MOVE t NEXTSIBLING;\n        END WHILE;\n\n        RETURN TRUE;\n    END;\nEND MODULE;"
+          },
+          {
+            "type": "note",
+            "text": "On the first record for each currency, `totalsRef.{curr}` evaluates to `NULL`, so `COALESCE(totalsRef.{curr}, 0)` safely starts the running sum at `0`."
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "text": "Verify the grouped `JSON` output object.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "json",
+            "code": "{\n  \"totals\": {\n    \"EGP\": 200.50,\n    \"USD\": 40.00\n  }\n}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ace-mq/09-convert-json-customer-to-namespaced-xml",
+    "order": 9,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "title": "Convert JSON Customer to Namespaced XML with Attribute",
+    "steps": [
+      {
+        "number": 1,
+        "text": "Receive an incoming `JSON` customer payload with `id`, `name`, and `email`.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "json",
+            "code": "{\n  \"id\": \"C-10\",\n  \"name\": \"Mona\",\n  \"email\": \"mona@example.com\"\n}"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "Declare `DECLARE ns NAMESPACE '<NamespaceUri>';`, create `DOMAIN('XMLNSC')`, build `<ns:Customer>` with `NAMESPACE ns NAME 'Customer'`, emit `xmlns:ns` via `(XMLNSC.NamespaceDecl)xmlns:ns`, attach `(XMLNSC.Attribute)id`, and set `ns:Name` and `ns:Email`.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "esql",
+            "code": "BROKER SCHEMA <SchemaName>\n\nDECLARE ns NAMESPACE '<NamespaceUri>';\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        SET OutputRoot.Properties.ContentType = 'application/xml';\n\n        CREATE LASTCHILD OF OutputRoot DOMAIN('XMLNSC');\n\n        DECLARE inRef   REFERENCE TO InputRoot.JSON.Data;\n        DECLARE custRef REFERENCE TO OutputRoot;\n\n        CREATE LASTCHILD OF OutputRoot.XMLNSC AS custRef NAMESPACE ns NAME 'Customer';\n        SET custRef.(XMLNSC.NamespaceDecl)xmlns:ns = ns;\n        SET custRef.(XMLNSC.Attribute)id           = COALESCE(inRef.id, '');\n        SET custRef.ns:Name                        = COALESCE(inRef.name, '');\n        SET custRef.ns:Email                       = COALESCE(inRef.email, '');\n\n        RETURN TRUE;\n    END;\nEND MODULE;"
+          },
+          {
+            "type": "note",
+            "text": "Setting `(XMLNSC.NamespaceDecl)xmlns:ns = ns` explicitly emits the `xmlns:ns` declaration with the clean `ns` prefix on `<ns:Customer>`."
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "text": "Verify the namespaced `XMLNSC` output message.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "xml",
+            "code": "<ns:Customer xmlns:ns=\"<NamespaceUri>\" id=\"C-10\">\n  <ns:Name>Mona</ns:Name>\n  <ns:Email>mona@example.com</ns:Email>\n</ns:Customer>"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ace-mq/08-transform-json-order-to-xmlnsc",
+    "order": 8,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "title": "Transform a JSON Order to XMLNSC",
+    "steps": [
+      {
+        "number": 1,
+        "text": "Receive the incoming `JSON` order message containing `orderId`, `customer`, and an `items` array with `sku`, `qty`, and `price`.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "json",
+            "code": "{\n  \"orderId\": \"ORD-9\",\n  \"customer\": \"Mona\",\n  \"items\": [\n    { \"sku\": \"A1\", \"qty\": 2, \"price\": 15.50 },\n    { \"sku\": \"B2\", \"qty\": 1, \"price\": 9.95 }\n  ]\n}"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "In a `Compute` node, copy headers, set `ContentType` to `'application/xml'`, create `DOMAIN('XMLNSC')`, build `<Order id=\"...\">` with `(XMLNSC.Attribute)id`, append `<Lines><Line>` children via `CREATE LASTCHILD ... AS`, and compute the rounded `DECIMAL` `<Total>`.",
+        "links": [
+          {
+            "topicId": "topic-151",
+            "slug": "compute-node-esql-transform",
+            "title": "Compute Node: Transform Messages with ESQL",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-135",
+            "slug": "create-first-application",
+            "title": "Create an ACE Application Project",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "esql",
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        SET OutputRoot.Properties.ContentType = 'application/xml';\n\n        DECLARE outOrder REFERENCE TO OutputRoot;\n        DECLARE linesRef REFERENCE TO OutputRoot;\n        DECLARE lineRef  REFERENCE TO OutputRoot;\n        DECLARE inOrder  REFERENCE TO InputRoot.JSON.Data;\n        DECLARE total    DECIMAL 0;\n\n        CREATE LASTCHILD OF OutputRoot DOMAIN('XMLNSC');\n        CREATE LASTCHILD OF OutputRoot.XMLNSC AS outOrder NAME 'Order';\n\n        SET outOrder.(XMLNSC.Attribute)id = COALESCE(inOrder.orderId, 'UNKNOWN');\n        SET outOrder.Customer             = COALESCE(inOrder.customer, 'Guest');\n\n        CREATE LASTCHILD OF outOrder AS linesRef NAME 'Lines';\n\n        FOR item AS inOrder.items.Item[] DO\n            CREATE LASTCHILD OF linesRef AS lineRef NAME 'Line';\n            SET lineRef.Sku   = item.sku;\n            SET lineRef.Qty   = item.qty;\n            SET lineRef.Price = item.price;\n\n            SET total = total + (\n                CAST(COALESCE(item.qty, 0)   AS DECIMAL DEFAULT 0) *\n                CAST(COALESCE(item.price, 0) AS DECIMAL DEFAULT 0)\n            );\n        END FOR;\n\n        SET outOrder.Total = ROUND(total, 2);\n        RETURN TRUE;\n    END;\nEND MODULE;"
+          },
+          {
+            "type": "note",
+            "text": "Declare `REFERENCE` placeholders at the top of `Main()` before rebinding them with `CREATE LASTCHILD ... AS`, and cast `qty` and `price` safely with `COALESCE(..., 0)` + `DEFAULT 0` before multiplying."
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "text": "Verify the generated `XMLNSC` output message.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "xml",
+            "code": "<Order id=\"ORD-9\">\n  <Customer>Mona</Customer>\n  <Lines>\n    <Line>\n      <Sku>A1</Sku>\n      <Qty>2</Qty>\n      <Price>15.5</Price>\n    </Line>\n    <Line>\n      <Sku>B2</Sku>\n      <Qty>1</Qty>\n      <Price>9.95</Price>\n    </Line>\n  </Lines>\n  <Total>40.95</Total>\n</Order>"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ace-mq/07-validate-input-and-return-http-400-error",
+    "order": 7,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "title": "Validate Input and Return a Clean HTTP 400 Error",
+    "steps": [
+      {
+        "number": 1,
+        "text": "Wire `HTTPInput` -> Main `Compute` node -> `HTTPReply`, and wire the `HTTPInput` `Catch` terminal (or a `TryCatch` `Catch` terminal) -> Catch `Compute` node (`Compute mode` = `LocalEnvironment And Message`) -> `HTTPReply`.",
+        "links": [
+          {
+            "topicId": "topic-159",
+            "slug": "httpinput-and-httpreply-nodes",
+            "title": "HTTP & REST Nodes: HTTPInput, HTTPReply, and HTTPRequest",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-146",
+            "slug": "flow-error-handling-trycatch-terminals",
+            "title": "Node Terminals and Flow Error Handling (Failure, Catch, TryCatch)",
+            "part": "Part 5: ACE & MQ"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "Send an incoming `JSON` payload missing the required `email` field.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "json",
+            "code": "{\n  \"name\": \"Mona\"\n}"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "text": "In the Main `Compute` node, validate `InputRoot.JSON.Data.email` with `COALESCE` and raise `THROW USER EXCEPTION MESSAGE 2951` when missing or empty.",
+        "links": [
+          {
+            "topicId": "topic-225",
+            "slug": "esql-read-fields-and-nulls",
+            "title": "NULL Handling, COALESCE & Three-Valued Logic",
+            "part": "Part 6: ESQL"
+          },
+          {
+            "topicId": "topic-151",
+            "slug": "compute-node-esql-transform",
+            "title": "Compute Node: Transform Messages with ESQL",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "esql",
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        IF COALESCE(InputRoot.JSON.Data.email, '') = '' THEN\n            THROW USER EXCEPTION\n                MESSAGE 2951\n                VALUES('email is required');\n        END IF;\n\n        CALL CopyEntireMessage();\n        RETURN TRUE;\n    END;\nEND MODULE;"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "text": "In the Catch `Compute` node, walk `InputExceptionList.*[1]` downward using `MOVE e LASTCHILD` to capture the deepest `Insert[1].Text`, set `OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 400`, and return a clean `JSON` error.",
+        "links": [
+          {
+            "topicId": "topic-151",
+            "slug": "compute-node-esql-transform",
+            "title": "Compute Node: Transform Messages with ESQL",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "esql",
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <CatchComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        SET OutputRoot.Properties = InputRoot.Properties;\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE msg CHARACTER 'Unexpected error';\n        DECLARE e   REFERENCE TO InputExceptionList.*[1];\n\n        WHILE LASTMOVE(e) DO\n            IF e.Insert[1].Text IS NOT NULL THEN\n                SET msg = e.Insert[1].Text;\n            END IF;\n            MOVE e LASTCHILD;\n        END WHILE;\n\n        SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 400;\n        SET OutputRoot.JSON.Data.error = msg;\n\n        RETURN TRUE;\n    END;\nEND MODULE;"
+          },
+          {
+            "type": "note",
+            "text": "Walking with `MOVE e LASTCHILD` traverses outer flow wrappers down to the deepest root cause so the last `Insert[1].Text` wins; set `Compute mode` = `LocalEnvironment And Message` on the Catch `Compute` node so `HTTPReply` sends status `400`."
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "text": "Verify the HTTP `400` JSON response body.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "json",
+            "code": "{\n  \"error\": \"email is required\"\n}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ace-mq/06-enrich-request-from-database-http-404",
+    "order": 6,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "title": "Enrich a Request from a Database (HTTP 404)",
+    "steps": [
+      {
+        "number": 1,
+        "text": "Configure the `Compute` node `Data source` property to `<DSN_Name>`, register DSN credentials with `mqsisetdbparms` (or the ACE vault), and set `Compute mode` to `LocalEnvironment And Message`.",
+        "links": [
+          {
+            "topicId": "topic-218",
+            "slug": "sql-server-credentials-mqsicvp-test",
+            "title": "Configure Database Credentials, Verify with mqsicvp, and Query SQL Server",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-191",
+            "slug": "mqsistartmsgflow-and-stopmsgflow",
+            "title": "Control Message Flows and Reload Servers (mqsistartmsgflow, mqsistopmsgflow, mqsireload)",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "note",
+            "text": "Leaving `Compute mode` as `Message` causes ACE to discard `OutputLocalEnvironment` and return HTTP `200 OK` even for a `404` error payload."
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "Receive the incoming `JSON` request containing `customerId`.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "json",
+            "code": "{\n  \"customerId\": \"1001\"\n}"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "text": "Run a parameterized `PASSTHRU` lookup into `Environment.Variables.cust[]`, branch on `EXISTS(Environment.Variables.cust[])`, and set `OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 404` when no row matches.",
+        "links": [
+          {
+            "topicId": "topic-239",
+            "slug": "esql-database-passthru-select",
+            "title": "Database Access: PASSTHRU, Parameters & Setup",
+            "part": "Part 6: ESQL"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "esql",
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE id CHARACTER InputRoot.JSON.Data.customerId;\n\n        SET Environment.Variables.cust[] = PASSTHRU(\n            'SELECT NAME, STATUS FROM <TableName> WHERE CUST_ID = ?',\n            id\n        );\n\n        IF EXISTS(Environment.Variables.cust[]) THEN\n            SET OutputRoot.JSON.Data.name   = Environment.Variables.cust.NAME;\n            SET OutputRoot.JSON.Data.status = Environment.Variables.cust.STATUS;\n        ELSE\n            SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 404;\n            SET OutputRoot.JSON.Data.error = 'Customer not found';\n        END IF;\n\n        RETURN TRUE;\n    END;\nEND MODULE;"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "text": "Verify the enriched HTTP `200` response versus the HTTP `404` miss response.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "json",
+            "code": "// When CUST_ID = '1001' exists (HTTP 200):\n{\n  \"name\": \"Mona\",\n  \"status\": \"ACTIVE\"\n}\n\n// When CUST_ID = '9999' does not exist (HTTP 404):\n{\n  \"error\": \"Customer not found\"\n}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ace-mq/05-split-batch-and-route-each-record",
+    "order": 5,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "title": "Split a Batch and Route Each Record",
+    "steps": [
+      {
+        "number": 1,
+        "text": "Wire two output terminals on the `Compute` node: `Out` for standard records and `Out1` for `VIP` records.",
+        "links": [
+          {
+            "topicId": "topic-151",
+            "slug": "compute-node-esql-transform",
+            "title": "Compute Node: Transform Messages with ESQL",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-146",
+            "slug": "flow-error-handling-trycatch-terminals",
+            "title": "Node Terminals and Flow Error Handling (Failure, Catch, TryCatch)",
+            "part": "Part 5: ACE & MQ"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "Receive the incoming `JSON` batch message containing a `records` array.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "json",
+            "code": "{\n  \"records\": [\n    { \"id\": \"C1\", \"name\": \"Mona\", \"segment\": \"VIP\" },\n    { \"id\": \"C2\", \"name\": \"Omar\", \"segment\": \"RETAIL\" },\n    { \"id\": \"C3\", \"name\": \"Sara\", \"segment\": \"VIP\" }\n  ]\n}"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "text": "In the `Compute` module, loop with `FOR rec AS InputRoot.JSON.Data.records.Item[] DO`, build `Properties` and `DOMAIN('JSON')` inside the loop, route each record using `PROPAGATE TO TERMINAL`, and end `Main()` with `RETURN FALSE;`.",
+        "links": [
+          {
+            "topicId": "topic-222",
+            "slug": "esql-compute-module-and-mode",
+            "title": "Compute Module, Main() & Compute Mode",
+            "part": "Part 6: ESQL"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "esql",
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        FOR rec AS InputRoot.JSON.Data.records.Item[] DO\n            SET OutputRoot.Properties = InputRoot.Properties;\n            CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n            SET OutputRoot.JSON.Data = rec;\n\n            IF rec.segment = 'VIP' THEN\n                PROPAGATE TO TERMINAL 'out1';\n            ELSE\n                PROPAGATE TO TERMINAL 'out';\n            END IF;\n        END FOR;\n\n        RETURN FALSE; -- already sent everything\n    END;\nEND MODULE;"
+          },
+          {
+            "type": "note",
+            "text": "Rebuild `OutputRoot.Properties` and `DOMAIN('JSON')` inside the `FOR` loop because `PROPAGATE` clears `OutputRoot` (`DELETE DEFAULT`) after every message (use `CALL CopyMessageHeaders();` instead if downstream MQ nodes need `MQMD`), and end with `RETURN FALSE;` so ACE does not emit an extra empty message."
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "text": "Verify the individual messages emitted to terminals `out1` and `out`.",
+        "links": [
+          {
+            "topicId": "topic-146",
+            "slug": "flow-error-handling-trycatch-terminals",
+            "title": "Node Terminals and Flow Error Handling (Failure, Catch, TryCatch)",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "text",
+            "code": "Terminal 'out1' receives 2 separate messages:\n  Message 1: {\"id\":\"C1\",\"name\":\"Mona\",\"segment\":\"VIP\"}\n  Message 2: {\"id\":\"C3\",\"name\":\"Sara\",\"segment\":\"VIP\"}\n\nTerminal 'out' receives 1 separate message:\n  Message 1: {\"id\":\"C2\",\"name\":\"Omar\",\"segment\":\"RETAIL\"}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ace-mq/04-mask-card-number-and-reformat-dates",
+    "order": 4,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "title": "Mask a Card Number and Reformat Dates",
+    "steps": [
+      {
+        "number": 1,
+        "text": "Receive the incoming `JSON` payload containing `cardNumber` and a `dd/MM/yyyy` `txnDate`.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "json",
+            "code": "{\n  \"cardNumber\": \" 5123451234561234 \",\n  \"txnDate\": \"26/11/2026\"\n}"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "In a `Compute` node, trim and mask the card number keeping the first 6 and last 4 digits with `LEFT`, `REPLICATE`, and `RIGHT`, parse and format `txnDate` using `CAST ... FORMAT`, and attach `CURRENT_TIMESTAMP`.",
+        "links": [
+          {
+            "topicId": "topic-151",
+            "slug": "compute-node-esql-transform",
+            "title": "Compute Node: Transform Messages with ESQL",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "esql",
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        -- 1. Mask card number (keep first 6 and last 4 digits)\n        DECLARE card CHARACTER TRIM(COALESCE(InputRoot.JSON.Data.cardNumber, ''));\n        DECLARE n    INTEGER   LENGTH(card);\n\n        IF n > 10 THEN\n            SET OutputRoot.JSON.Data.maskedCard =\n                LEFT(card, 6) || REPLICATE('*', n - 10) || RIGHT(card, 4);\n        ELSE\n            SET OutputRoot.JSON.Data.maskedCard = REPLICATE('*', n);\n        END IF;\n\n        -- 2. Parse dd/MM/yyyy into DATE, then format as ISO yyyy-MM-dd\n        DECLARE d DATE CAST(InputRoot.JSON.Data.txnDate AS DATE FORMAT 'dd/MM/yyyy');\n        SET OutputRoot.JSON.Data.txnDate =\n            CAST(d AS CHARACTER FORMAT 'yyyy-MM-dd');\n\n        -- 3. Add ISO timestamp (''T'' escapes literal 'T' inside ESQL string)\n        SET OutputRoot.JSON.Data.processedAt =\n            CAST(CURRENT_TIMESTAMP AS CHARACTER FORMAT 'yyyy-MM-dd''T''HH:mm:ss');\n\n        RETURN TRUE;\n    END;\nEND MODULE;"
+          },
+          {
+            "type": "note",
+            "text": "Guard `n > 10` before calling `REPLICATE('*', n - 10)` so short strings cannot pass a negative count, use `''T''` to escape literal `'T'` in the timestamp format, and mask sensitive card numbers before writing anything to `Environment` or trace logs."
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "text": "Verify the masked and reformatted `JSON` output.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "json",
+            "code": "{\n  \"maskedCard\": \"512345******1234\",\n  \"txnDate\": \"2026-11-26\",\n  \"processedAt\": \"2026-11-26T21:30:00\"\n}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ace-mq/03-total-and-aggregate-paid-transactions",
+    "order": 3,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "title": "Total and Aggregate Paid Transactions",
+    "steps": [
+      {
+        "number": 1,
+        "text": "Receive the incoming `JSON` payload containing an `items` transaction array.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "json",
+            "code": "{\n  \"items\": [\n    { \"status\": \"PAID\",    \"amount\": 150.75 },\n    { \"status\": \"PAID\",    \"amount\": 200.00 },\n    { \"status\": \"PENDING\", \"amount\": 90.00 }\n  ]\n}"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "In a `Compute` node, declare `DECIMAL` accumulators and iterate over `InputRoot.JSON.Data.items.Item[1]` with `REFERENCE` and `MOVE NEXTSIBLING` to calculate `count`, `paidTotal` (only for `PAID` entries), and `maxAmount`.",
+        "links": [
+          {
+            "topicId": "topic-151",
+            "slug": "compute-node-esql-transform",
+            "title": "Compute Node: Transform Messages with ESQL",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-235",
+            "slug": "esql-reference-pointers",
+            "title": "REFERENCE Pointers, MOVE & LASTMOVE (Fast Loops)",
+            "part": "Part 6: ESQL"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "esql",
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE total  DECIMAL 0;\n        DECLARE maxAmt DECIMAL 0;\n        DECLARE cnt    INTEGER 0;\n        DECLARE amt    DECIMAL 0;\n        DECLARE t      REFERENCE TO InputRoot.JSON.Data.items.Item[1];\n\n        WHILE LASTMOVE(t) DO\n            SET cnt = cnt + 1;\n            SET amt = CAST(COALESCE(t.amount, 0) AS DECIMAL DEFAULT 0);\n\n            IF t.status = 'PAID' THEN\n                SET total = total + amt;\n            END IF;\n\n            IF amt > maxAmt THEN\n                SET maxAmt = amt;\n            END IF;\n\n            MOVE t NEXTSIBLING;\n        END WHILE;\n\n        SET OutputRoot.JSON.Data.count     = cnt;\n        SET OutputRoot.JSON.Data.paidTotal = ROUND(total, 2);\n        SET OutputRoot.JSON.Data.maxAmount = ROUND(maxAmt, 2);\n\n        RETURN TRUE;\n    END;\nEND MODULE;"
+          },
+          {
+            "type": "note",
+            "text": "Always use `DECIMAL` instead of `FLOAT` for monetary amounts to avoid binary rounding drift, and wrap `t.amount` with `COALESCE(..., 0)` and `DEFAULT 0` so missing fields do not break arithmetic."
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "text": "Verify the aggregated `JSON` summary output.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "json",
+            "code": "{\n  \"count\": 3,\n  \"paidTotal\": 350.75,\n  \"maxAmount\": 200.00\n}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ace-mq/02-convert-xml-order-to-json",
+    "order": 2,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "title": "Convert an XML Order to JSON",
+    "steps": [
+      {
+        "number": 1,
+        "text": "Receive the incoming `XMLNSC` order message containing an `id` XML attribute and repeating `Item` elements.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "xml",
+            "code": "<Order id=\"A1\">\n  <Customer>Mona</Customer>\n  <Item><Sku>X1</Sku><Qty>2</Qty></Item>\n  <Item><Sku>Y2</Sku><Qty>5</Qty></Item>\n</Order>"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "In a `Compute` node (`Compute mode` = `Message`), create the `JSON` output domain, read `(XMLNSC.Attribute)id`, create a `JSON.Array` for `items`, and loop through `Item` nodes using `REFERENCE` and `MOVE NEXTSIBLING REPEAT TYPE NAME`.",
+        "links": [
+          {
+            "topicId": "topic-228",
+            "slug": "esql-arrays-and-cardinality",
+            "title": "Arrays, CARDINALITY & JSON.Array",
+            "part": "Part 6: ESQL"
+          },
+          {
+            "topicId": "topic-222",
+            "slug": "esql-compute-module-and-mode",
+            "title": "Compute Module, Main() & Compute Mode",
+            "part": "Part 6: ESQL"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "esql",
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        SET OutputRoot.Properties = InputRoot.Properties;\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE o REFERENCE TO InputRoot.XMLNSC.Order;\n        SET OutputRoot.JSON.Data.orderId  = o.(XMLNSC.Attribute)id;\n        SET OutputRoot.JSON.Data.customer = o.Customer;\n\n        CREATE FIELD OutputRoot.JSON.Data.items\n            IDENTITY (JSON.Array)items;\n\n        DECLARE i INTEGER 1;\n        DECLARE r REFERENCE TO o.Item[1];\n\n        WHILE LASTMOVE(r) DO\n            SET OutputRoot.JSON.Data.items.Item[i].sku = r.Sku;\n            SET OutputRoot.JSON.Data.items.Item[i].qty = CAST(r.Qty AS INTEGER);\n            SET i = i + 1;\n            MOVE r NEXTSIBLING REPEAT TYPE NAME;\n        END WHILE;\n\n        RETURN TRUE;\n    END;\nEND MODULE;"
+          },
+          {
+            "type": "note",
+            "text": "Wrap `r.Qty` in `CAST(r.Qty AS INTEGER)` so `JSON` outputs a number instead of text, and use `IDENTITY (JSON.Array)items` so `items` always serializes as `[...]` even with zero or one item."
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "text": "Verify the resulting `JSON` payload.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "json",
+            "code": "{\n  \"orderId\": \"A1\",\n  \"customer\": \"Mona\",\n  \"items\": [\n    { \"sku\": \"X1\", \"qty\": 2 },\n    { \"sku\": \"Y2\", \"qty\": 5 }\n  ]\n}"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "ace-mq/01-connect-two-applications-through-mq-queues",
     "order": 1,
     "topic": "ACE & MQ",

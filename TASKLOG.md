@@ -20,7 +20,7 @@ Method: <optional method label when steps branch into alternative methods>
 2. ...
 ```
 
-- `Topic`: Required. Must match one of the existing handbook area labels from `MAIN_SECTIONS` in `src/data/topics.ts` (`Java Core`, `Jakarta EE`, `Spring Boot`, `Database Systems`, `ACE & MQ`).
+- `Topic`: Required. Must match one of the Task Log area labels (`Java Core`, `Jakarta EE`, `Spring Boot`, `Database Systems`, `ACE & MQ`). **Note:** ESQL tasks are merged into `ACE & MQ` (never use `ESQL` as a separate Task Log topic).
 - `Title`: Required. Short English title.
 - `Reference`: Optional. A PDF name + page number, or a URL. Omit `reference` from frontmatter if not provided.
 - `Steps`: Required. Numbered list (`1.`, `2.`, ...). Each step may optionally include `Code:`, `Image:`, and/or `Note:` blocks underneath in any order.
@@ -32,9 +32,9 @@ Method: <optional method label when steps branch into alternative methods>
 
 On every invocation of `Follow TASKLOG.md`, perform these exact steps in order:
 
-1. **Validate `Topic` against the existing top-nav config**:
-   - Read `MAIN_SECTIONS` in `src/data/topics.ts` (`Java Core`, `Jakarta EE`, `Spring Boot`, `Database Systems`, `ACE & MQ`).
-   - Do not hardcode or invent a new topic area. If the provided `Topic` does not match an existing `MAIN_SECTIONS` label, stop immediately and tell the user without creating any files.
+1. **Validate `Topic` against the allowed Task Log areas**:
+   - Read `MAIN_SECTIONS` in `src/data/topics.ts` (`Java Core`, `Jakarta EE`, `Spring Boot`, `Database Systems`, `ACE & MQ` — note that ESQL tasks also belong under `ACE & MQ`).
+   - Do not hardcode or invent a new topic area. If the provided `Topic` does not match one of those five Task Log areas, stop immediately and tell the user without creating any files.
 2. **Validate referenced images in `content/tasks/_inbox/` BEFORE writing anything**:
    - For every `Image: <file name from _inbox> | <short caption>` line, verify that `content/tasks/_inbox/<file name>` actually exists.
    - If a referenced image is **not** in `content/tasks/_inbox/`, **stop immediately and tell the user** — never invent, guess, copy another image, or generate a placeholder.
@@ -43,7 +43,7 @@ On every invocation of `Follow TASKLOG.md`, perform these exact steps in order:
    - If the user supplied the language, use it; otherwise detect it automatically from the snippet.
    - If you are unsure about a snippet's language, **stop and ask the user** before writing the task file.
 4. **Compute folder, task slug, and next `NN` sequence number**:
-   - Compute `<topic-slug>` from `Topic` (`java-core`, `jakarta-ee`, `spring-boot`, `database-systems`, `ace-mq`).
+   - Compute `<topic-slug>` from `Topic` (`java-core`, `jakarta-ee`, `spring-boot`, `database-systems`, `ace-mq` — ESQL tasks go in `ace-mq/`).
    - Compute `<title-slug>` from `Title` (lowercase ASCII alphanumeric and hyphens).
    - Scan all existing `*.md` files across `content/tasks/*/*.md` (ignoring `_inbox` and any `_`-prefixed folders), find the highest numeric prefix `NN` globally (`0` if none exist), and set `nextNN = String(maxNN + 1).padStart(2, '0')`.
    - Set `<task-slug>` = `<nextNN>-<title-slug>` (so task file is `content/tasks/<topic-slug>/<task-slug>.md`).

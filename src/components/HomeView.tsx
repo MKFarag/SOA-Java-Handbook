@@ -174,7 +174,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       label: 'ESQL',
       tag: 'Part 6',
       subtitle: 'Message Tree Programming',
-      description: 'IBM ACE Extended SQL in W3Schools style: Fundamentals, Advanced Tree & DB patterns, 6 Solved Tasks, and Hands-On Practice.',
+      description: 'IBM ACE Extended SQL in W3Schools style: Message Tree Roots Reference, Fundamentals, and Advanced Tree, DB & Error patterns.',
       icon: FileCode2,
       accentText: 'text-violet-600 dark:text-violet-400',
       accentBg: 'bg-violet-500/10 dark:bg-violet-500/15',

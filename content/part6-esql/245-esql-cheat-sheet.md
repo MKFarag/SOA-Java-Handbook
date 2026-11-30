@@ -72,4 +72,4 @@ Keep this one-page reference open while writing **Compute**, **Filter**, and **D
 
 ---
 
-**Next Section — Tasks:** [Task 1: Convert an XML Order to JSON →](#topic-246)
+**Back to Top of ESQL:** [ESQL Root Trees & Path Reference →](#topic-255) · *(Hands-on ESQL tasks are now in the **Task Log** in the navigation bar.)*

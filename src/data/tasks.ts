@@ -30,4 +30,6 @@ export const TASK_LOG_ITEMS: TaskLogEntry[] = (rawTasks as unknown as TaskLogEnt
   }))
 }));
 
-export const TASK_TOPICS: string[] = MAIN_SECTIONS.map(sec => sec.label);
+export const TASK_TOPICS: string[] = MAIN_SECTIONS
+  .filter(sec => sec.part !== 'Part 6: ESQL')
+  .map(sec => sec.label);

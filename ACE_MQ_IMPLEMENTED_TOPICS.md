@@ -10,12 +10,12 @@
 | :--- | :--- | :--- |
 | **Curriculum Part** | Implemented | `Part 5: ACE & MQ` (Sections **1–12**, Order **#131–#186**) |
 | **Total Topics (Part 5)** | Implemented | **56 topics** (49 Beginner, 7 Intermediate) |
-| **Task Log (Hands-On Tasks)** | Implemented | **1 task** in `content/tasks/ace-mq/` |
+| **Task Log (Hands-On Tasks)** | Implemented | **14 tasks** in `content/tasks/ace-mq/` (ACE & MQ + moved ESQL tasks) |
 | **Visual Assets** | Implemented | **47 files** in `public/images/ace/` (**40** PNG screenshots + **7** SVG diagrams) |
-| **Related Part 6: ESQL** | Implemented (Separate Part) | **34 topics** (Topics **220–253** across Sections **45–47**) |
+| **Related Part 6: ESQL** | Implemented (Separate Part) | **27 topics** (Topic **255** in Section **44**, Topics **220–245** across Sections **45–46**) |
 | **Milestone Challenges** | Not Implemented for Part 5/6 | `src/data/challenges.ts` covers Sections **1–30** only |
 | **Capstone Project** | Not Implemented for Part 5/6 | `src/data/capstoneProjects.ts` covers Parts **1–3** only |
-| **Verification Script** | Implemented | [`scripts/verify-ace-mq.mjs`](scripts/verify-ace-mq.mjs) (audits all **90** ACE & ESQL topics at 360px mobile & images) |
+| **Verification Script** | Implemented | [`scripts/verify-ace-mq.mjs`](scripts/verify-ace-mq.mjs) (audits all **83** ACE & ESQL topics at 360px mobile & images) |
 
 ---
 
@@ -219,9 +219,15 @@
 
 ---
 
-## 7. Related Section: Part 6 — ESQL (Topics 220–253)
+## 7. Related Section: Part 6 — ESQL (Topic 255 & Topics 220–245)
 
-> Note: ESQL is maintained as a separate top-level part (**Part 6: ESQL**) and was kept completely unchanged.
+> Note: ESQL is maintained as a separate top-level part (**Part 6: ESQL**). The hands-on tasks & exercises previously in Section 47 (`246–253`) were moved into the **Task Log** under `content/tasks/ace-mq/` (`02–14`), and **Section 44** was added at the very top as the ESQL Message Tree Roots reference.
+
+### Section 44: Message Tree Roots (Topic 255, 1 topic)
+
+| # | Topic ID | Title | Level | Source File | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 255 | `topic-255` | **ESQL Root Trees & Path Reference (Input, Output, Environment, LocalEnvironment)** | Beginner | [`255-esql-message-tree-roots-reference.md`](content/part6-esql/255-esql-message-tree-roots-reference.md) | Complete lookup tables for every ESQL root path — InputRoot, OutputRoot, InputBody, Root, Environment, InputLocalEnvironment, OutputLocalEnvironment, and ExceptionList — showing what each reads/writes and from where. |
 
 ### Section 45: Fundamentals (Topics 220–233, 14 topics)
 
@@ -259,15 +265,4 @@
 | 244 | `topic-244` | **Production Best Practices & Performance** | Intermediate | [`244-esql-production-best-practices.md`](content/part6-esql/244-esql-production-best-practices.md) | Six production habits that keep ACE integrations fast, thread-safe, and secure: REFERENCE loops, COALESCE, Compute mode, BEGIN ATOMIC, secret hygiene, and Shared Library reuse. |
 | 245 | `topic-245` | **Quick Reference Cheat Sheet** | Beginner | [`245-esql-cheat-sheet.md`](content/part6-esql/245-esql-cheat-sheet.md) | One-page ESQL cheat sheet organized by Read, Build, Control, Errors & Best Practices — covering navigation, tree mutation, SELECT, dates, PASSTHRU, PROPAGATE, and handlers. |
 
-### Section 47: Tasks (Topics 246–253, 8 topics)
-
-| # | Topic ID | Title | Level | Source File | Summary |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 246 | `topic-246` | **Task 1: Convert an XML Order to JSON** | Beginner | [`246-esql-task-1-xml-to-json.md`](content/part6-esql/246-esql-task-1-xml-to-json.md) | Solved ACE task: convert an incoming MQ XML order (with attribute id and repeating Item elements) into a typed JSON object with an items array. |
-| 247 | `topic-247` | **Task 2: Total & Aggregate Paid Transactions** | Beginner | [`247-esql-task-2-aggregate-transactions.md`](content/part6-esql/247-esql-task-2-aggregate-transactions.md) | Solved ACE task: iterate a JSON transaction array with REFERENCE/MOVE and compute total count, PAID sum, and largest amount. |
-| 248 | `topic-248` | **Task 3: Mask a Card Number & Reformat Dates** | Beginner | [`248-esql-task-3-mask-card-and-dates.md`](content/part6-esql/248-esql-task-3-mask-card-and-dates.md) | Solved ACE task: mask a PAN keeping first 6 and last 4 digits (LEFT/REPLICATE/RIGHT), convert dd/MM/yyyy to ISO yyyy-MM-dd, and format CURRENT_TIMESTAMP. |
-| 249 | `topic-249` | **Task 4: Split a Batch & Route Each Record** | Intermediate | [`249-esql-task-4-split-and-route-batch.md`](content/part6-esql/249-esql-task-4-split-and-route-batch.md) | Solved ACE task: split a batch JSON array into individual messages and route VIP records to 'out1' and all others to 'out' using PROPAGATE TO TERMINAL. |
-| 250 | `topic-250` | **Task 5: Enrich a Request from a Database (HTTP 404)** | Intermediate | [`250-esql-task-5-database-lookup-enrich.md`](content/part6-esql/250-esql-task-5-database-lookup-enrich.md) | Solved ACE task: look up a customer by ID using parameterized PASSTHRU, return enriched JSON on hit, or set HTTP 404 via OutputLocalEnvironment on miss. |
-| 251 | `topic-251` | **Task 6: Validate Input & Return a Clean HTTP 400 Error** | Intermediate | [`251-esql-task-6-validate-and-clean-error.md`](content/part6-esql/251-esql-task-6-validate-and-clean-error.md) | Solved ACE task: validate missing email with THROW USER EXCEPTION MESSAGE 2951 and walk InputExceptionList in the Catch path to return HTTP 400 JSON. |
-| 252 | `topic-252` | **Bonus Task: Transform a JSON Order to XMLNSC** | Beginner | [`252-esql-json-to-xml-example.md`](content/part6-esql/252-esql-json-to-xml-example.md) | End-to-end solved Compute node example converting an incoming JSON order (with array items) into XMLNSC with an id attribute, Lines wrapper, and rounded total. |
-| 253 | `topic-253` | **Practice Exercises (6 Hands-On Challenges)** | Intermediate | [`253-esql-practice-exercises.md`](content/part6-esql/253-esql-practice-exercises.md) | Six real-world ESQL exercises to solve on your own — covering XML namespaces, grouping totals, Egyptian mobile validation, Filter nodes, SHARED ROW DB caching, and ExceptionList JSON — each with a click-to-reveal solution. |
+> Hands-on ESQL tasks (`02–14`) are stored in `content/tasks/ace-mq/` and displayed under **ACE & MQ** in the navbar **Task Log**.
