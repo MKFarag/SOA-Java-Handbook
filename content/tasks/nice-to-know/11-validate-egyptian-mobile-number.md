@@ -1,5 +1,6 @@
 ---
-topic: ACE & MQ
+topic: Nice to know
+linkDomain: ACE & MQ
 title: Validate an Egyptian Mobile Number
 ---
 
@@ -35,5 +36,25 @@ title: Validate an Egyptian Mobile Number
            RETURN TRUE;
        END;
    END MODULE;
+   ```
+   ```explain
+   1: Declares the broker schema namespace containing this validation module.
+   3: Defines the ESQL `Compute` module checking Egyptian mobile formats.
+   4: Declares the `Main()` entry point returning `BOOLEAN`.
+   5: Opens the function body.
+   6: Reads `mobile`, substitutes `''` if `NULL`, and trims surrounding whitespace into `num`.
+   8: Checks rule 1: length is strictly 11 characters.
+   9: Checks rule 2: the first 3 characters match one of Egypt's carrier prefixes (`010`, `011`, `012`, `015`).
+   10: Checks rule 3: deletes every ASCII digit `0`–`9` via `TRANSLATE` and asserts nothing remains (rejecting letters or symbols).
+   12: Rejects the payload whenever any of the three validation booleans is `FALSE`.
+   13-15: Throws user exception `BIP2951` with `'Invalid Egyptian mobile number'` so an error handler can catch it.
+   16: Closes the validation failure branch.
+   18: Copies `Properties` and incoming headers into `OutputRoot` for valid requests.
+   19: Attaches the `JSON` domain root on `OutputRoot`.
+   20: Sets boolean `OutputRoot.JSON.Data.valid` to `TRUE`.
+   21: Echoes the trimmed valid `mobile` number in the response JSON.
+   22: Returns `TRUE` to emit the success JSON response downstream.
+   23: Ends `Main()`.
+   24: Ends the `Compute` module.
    ```
    > Note: `TRANSLATE(num, '0123456789', '')` removes every digit `0`–`9`; if any character remains (`<> ''`), the input contained letters or symbols.

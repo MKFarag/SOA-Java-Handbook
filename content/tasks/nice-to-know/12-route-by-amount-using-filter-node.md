@@ -1,5 +1,6 @@
 ---
-topic: ACE & MQ
+topic: Nice to know
+linkDomain: ACE & MQ
 title: Route by Amount Using a Filter Node
 ---
 
@@ -30,5 +31,24 @@ title: Route by Amount Using a Filter Node
            END IF;
        END;
    END MODULE;
+   ```
+   ```explain
+   1: Declares the broker schema namespace containing this `Filter` module.
+   3: Defines a `CREATE FILTER MODULE` (which routes unmodified messages without constructing `OutputRoot`).
+   4: Entry-point `Main()` function returning three-valued ESQL `BOOLEAN` (`TRUE`, `FALSE`, or `UNKNOWN`).
+   5: Begins the filter evaluation logic.
+   6: Inspects `Root.JSON.Data.amount` (`Filter` nodes use `Root`, not `InputRoot`) to detect missing or `NULL` values.
+   7: Routes messages lacking an `amount` field to the `Unknown` terminal for manual review.
+   8: Closes the missing-field check.
+   10: Attempts to parse `amount` as `DECIMAL`, returning `NULL` cleanly instead of throwing a cast error if non-numeric.
+   11: Checks whether casting failed (`amt IS NULL`).
+   12: Routes non-numeric `amount` values to the `Unknown` terminal.
+   13: Checks whether the numeric amount strictly exceeds `50000`.
+   14: Routes high-value messages (`> 50000`) to the `True` (approval) terminal.
+   15: Fallback branch for valid numeric amounts `<= 50000`.
+   16: Routes standard-amount messages (`<= 50000`) to the `False` (standard) terminal.
+   17: Ends the amount routing conditional.
+   18: Ends `Main()`.
+   19: Ends the `Filter` module.
    ```
    > Note: Inside a `Filter` node, the incoming tree is named `Root` (never `InputRoot`), and `Filter` modules cannot construct `OutputRoot` or modify the message body.

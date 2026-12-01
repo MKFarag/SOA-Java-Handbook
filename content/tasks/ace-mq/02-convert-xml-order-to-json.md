@@ -42,6 +42,29 @@ title: Convert an XML Order to JSON
        END;
    END MODULE;
    ```
+   ```explain
+   1: Declares the broker schema namespace that organizes this ESQL file inside the ACE application.
+   3: Defines the ESQL `Compute` module bound to the flow's `Compute` node.
+   4: Declares the `Main` entry-point function returning `BOOLEAN` to control whether `OutputRoot` propagates downstream.
+   5: Begins the executable body of `Main()`.
+   6: Copies message metadata (CCSID, Encoding, ContentType) from `InputRoot.Properties` into `OutputRoot.Properties`.
+   7: Appends a `JSON` parser domain root at the end of `OutputRoot` so ACE serializes `OutputRoot.JSON.Data` as JSON.
+   9: Binds a cursor `REFERENCE` `o` to `InputRoot.XMLNSC.Order` to avoid repeating long path lookups.
+   10: Reads XML attribute `id` from `<Order id="...">` using `(XMLNSC.Attribute)` and writes it to `orderId`.
+   11: Copies the `<Customer>` child element text value into `OutputRoot.JSON.Data.customer`.
+   13-14: Uses `IDENTITY (JSON.Array)items` so `items` always serializes as a JSON `[...]` array even with zero or one element.
+   16: Initializes a `1`-based counter `i` because ESQL arrays and lists start at index `1`.
+   17: Moves a second `REFERENCE` cursor `r` onto the first `<Item>` child element inside `<Order>`.
+   19: Loops while the previous cursor move succeeded (`LASTMOVE(r)` returns `TRUE`).
+   20: Copies the current item's `<Sku>` value to `items.Item[i].sku`.
+   21: Casts `<Qty>` text to `INTEGER` so JSON outputs a numeric `2` instead of a quoted string `"2"`.
+   22: Increments the output JSON array index `i` by `1`.
+   23: Advances `r` strictly to the next sibling element sharing the same name and type (`Item`).
+   24: Ends the `WHILE` iteration loop.
+   26: Returns `TRUE` so ACE propagates the constructed `OutputRoot` JSON tree to the `Out` terminal.
+   27: Ends the `Main` function body.
+   28: Ends the `Compute` module block.
+   ```
    > Note: Wrap `r.Qty` in `CAST(r.Qty AS INTEGER)` so `JSON` outputs a number instead of text, and use `IDENTITY (JSON.Array)items` so `items` always serializes as `[...]` even with zero or one item.
 3. Verify the resulting `JSON` payload.
    ```json

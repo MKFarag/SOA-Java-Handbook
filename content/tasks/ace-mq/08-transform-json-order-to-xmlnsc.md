@@ -55,6 +55,35 @@ title: Transform a JSON Order to XMLNSC
        END;
    END MODULE;
    ```
+   ```explain
+   1: Declares the broker schema namespace containing this transformation module.
+   3: Defines the ESQL `Compute` module converting JSON input to XMLNSC output.
+   4: Declares the `Main()` entry point returning `BOOLEAN`.
+   5: Begins the function body.
+   6: Copies `Properties` and transport headers (e.g., `MQMD` or `HTTPInputHeader`) to `OutputRoot`.
+   7: Overrides `Properties.ContentType` to `'application/xml'` so HTTP/MQ consumers identify the XML payload.
+   9: Declares placeholder `REFERENCE` `outOrder` (ESQL requires references to be initialized at declaration before `CREATE ... AS` rebinds them).
+   10: Declares placeholder `REFERENCE` `linesRef` for the `<Lines>` wrapper element.
+   11: Declares placeholder `REFERENCE` `lineRef` for each `<Line>` element created inside the loop.
+   12: Points cursor `inOrder` directly at the incoming `InputRoot.JSON.Data` root object.
+   13: Initializes an exact `DECIMAL` accumulator `total` at `0` to avoid floating-point money drift.
+   15: Creates the `XMLNSC` parser domain root at the end of `OutputRoot`.
+   16: Creates the root `<Order>` XML element inside `OutputRoot.XMLNSC` and binds `outOrder` to it via `AS`.
+   18: Writes XML attribute `id="..."` on `<Order>`, falling back to `'UNKNOWN'` if `orderId` is missing.
+   19: Creates child element `<Customer>` on `<Order>`, defaulting missing names to `'Guest'`.
+   21: Appends `<Lines>` inside `<Order>` and binds `linesRef` to it for appending line-item children.
+   23: Loops through every item object in the JSON array `items.Item[]` using cursor `item`.
+   24: Creates a new `<Line>` child inside `<Lines>` and rebinds `lineRef` to that newly appended node.
+   25: Writes child `<Sku>` from `item.sku` under the current `<Line>`.
+   26: Writes child `<Qty>` from `item.qty` under the current `<Line>`.
+   27: Writes child `<Price>` from `item.price` under the current `<Line>`.
+   29-32: Casts both `item.qty` and `item.price` cleanly to `DECIMAL` (defaulting `NULL`/invalid values to `0`), multiplies them, and adds the line subtotal to `total`.
+   33: Closes the `FOR` loop over JSON order items.
+   35: Rounds the final `DECIMAL` total to 2 decimal places and writes it into `<Total>`.
+   36: Returns `TRUE` to emit the complete `XMLNSC` message downstream.
+   37: Ends `Main()`.
+   38: Ends the `Compute` module.
+   ```
    > Note: Declare `REFERENCE` placeholders at the top of `Main()` before rebinding them with `CREATE LASTCHILD ... AS`, and cast `qty` and `price` safely with `COALESCE(..., 0)` + `DEFAULT 0` before multiplying.
 3. Verify the generated `XMLNSC` output message.
    ```xml

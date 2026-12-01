@@ -6,9 +6,10 @@ import {
   Link2,
   FileText,
   ExternalLink,
-  ArrowUpRight
+  ArrowUpRight,
+  Sparkles
 } from 'lucide-react';
-import { TASK_LOG_ITEMS, TASK_TOPICS } from '../data/tasks';
+import { TASK_LOG_ITEMS, TASK_TOPICS, EXTRA_TASK_TOPICS } from '../data/tasks';
 import { CodeBlock } from './CodeBlock';
 import type { TaskLogEntry, TaskStep } from '../types';
 
@@ -123,7 +124,15 @@ function stepMatchesQuery(step: TaskStep, q: string): boolean {
   if (lower.includes(q) || lower.replace(/`/g, '').includes(q)) return true;
   if (!step.blocks) return false;
   return step.blocks.some(block => {
-    if (block.type === 'code') return block.code.toLowerCase().includes(q);
+    if (block.type === 'code') {
+      if (block.code.toLowerCase().includes(q)) return true;
+      return Boolean(
+        block.explanations?.some(exp => {
+          const expLower = exp.text.toLowerCase();
+          return expLower.includes(q) || expLower.replace(/`/g, '').includes(q);
+        })
+      );
+    }
     if (block.type === 'note') {
       const noteLower = block.text.toLowerCase();
       return noteLower.includes(q) || noteLower.replace(/`/g, '').includes(q);
@@ -371,6 +380,7 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
       const matches =
         !q ||
         task.title.toLowerCase().includes(q) ||
+        Boolean(task.domain && task.domain.toLowerCase().includes(q)) ||
         task.steps.some(step => stepMatchesQuery(step, q));
       if (matches) {
         counts[task.topic] = (counts[task.topic] || 0) + 1;
@@ -388,6 +398,7 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
       }
       if (!q) return true;
       if (task.title.toLowerCase().includes(q)) return true;
+      if (task.domain && task.domain.toLowerCase().includes(q)) return true;
       return task.steps.some(step => stepMatchesQuery(step, q));
     });
   }, [searchQuery, selectedTopic]);
@@ -513,12 +524,15 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
               {step.blocks.map((block, blockIndex) => {
                 if (block.type === 'code') {
                   const isCmd = COMMAND_LANGUAGES.has(block.language.toLowerCase());
+                  const codeBlockKey = `${task.id}-${stepIndex}-${blockIndex}`;
                   return (
-                    <div key={blockIndex} className="w-full max-w-full min-w-0">
+                    <div key={codeBlockKey} className="w-full max-w-full min-w-0">
                       <CodeBlock
+                        key={codeBlockKey}
                         code={block.code}
                         language={block.language}
                         title={isCmd ? 'Command' : 'Code Snippet'}
+                        lineExplanations={block.explanations}
                       />
                     </div>
                   );
@@ -624,28 +638,48 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
           aria-label="Filter tasks by topic"
           className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
         >
-          {topicFilters.map(topic => {
+          {topicFilters.map((topic, idx) => {
             const isActive = selectedTopic === topic;
             const count = topicCounts[topic] ?? 0;
+            const isExtra = EXTRA_TASK_TOPICS.includes(topic);
+            const showExtraDivider =
+              isExtra && idx > 0 && !EXTRA_TASK_TOPICS.includes(topicFilters[idx - 1]);
             return (
-              <button
-                key={topic}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setSelectedTopic(topic)}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0 flex items-center gap-1.5 transition-all cursor-pointer ${
-                  isActive
-                    ? 'tasklog-chip-active font-semibold shadow-2xs'
-                    : 'bg-white dark:bg-[#1e1e22] border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:border-zinc-300 dark:hover:border-zinc-700'
-                }`}
-              >
-                <span>{topic}</span>
-                <span className="text-[10px] font-mono opacity-75">{count}</span>
-              </button>
+              <React.Fragment key={topic}>
+                {showExtraDivider && (
+                  <span
+                    aria-hidden="true"
+                    className="h-4 w-px bg-zinc-300 dark:bg-zinc-700 shrink-0 mx-0.5"
+                  />
+                )}
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setSelectedTopic(topic)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0 flex items-center gap-1.5 transition-all cursor-pointer ${
+                    isActive
+                      ? 'tasklog-chip-active font-semibold shadow-2xs'
+                      : 'bg-white dark:bg-[#1e1e22] border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:border-zinc-300 dark:hover:border-zinc-700'
+                  }`}
+                >
+                  {isExtra && <Sparkles className="w-3 h-3 shrink-0 opacity-85" aria-hidden="true" />}
+                  <span>{topic}</span>
+                  <span className="text-[10px] font-mono opacity-75">{count}</span>
+                </button>
+              </React.Fragment>
             );
           })}
         </div>
+
+        {selectedTopic === 'Nice to know' && (
+          <div className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-zinc-600 dark:text-zinc-400 bg-zinc-100/80 dark:bg-[#1e1e22]/80 border border-zinc-200/80 dark:border-zinc-800">
+            <Sparkles className="w-3.5 h-3.5 tasklog-accent-text shrink-0" aria-hidden="true" />
+            <span>
+              Extra practice &amp; reference tasks — kept separate from your main Task Log sections.
+            </span>
+          </div>
+        )}
       </div>
 
       {/* Compact Task Cards List */}
@@ -703,7 +737,7 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5 min-w-0 flex-1">
                     <span className="tasklog-badge self-start sm:self-auto px-2 py-0.5 rounded-md text-[11px] font-semibold whitespace-nowrap shrink-0">
-                      {task.topic}
+                      {task.domain || task.topic}
                     </span>
                     <h2 className="text-sm sm:text-base font-bold text-zinc-900 dark:text-zinc-100 leading-snug break-words">
                       {task.title}
@@ -749,12 +783,24 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
             className="tasklog-drawer-panel fixed inset-x-0 bottom-0 md:inset-y-0 md:right-0 md:left-auto bg-white dark:bg-[#1e1e1e] border-zinc-200 dark:border-zinc-800 md:border-y-0 md:border-r-0 shadow-2xl flex flex-col text-left focus:outline-none"
           >
             {/* Drawer Header */}
-            <div className="shrink-0 px-4 sm:px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-[#18181b]/90 flex items-start justify-between gap-3">
+            <div className="shrink-0 px-4 sm:px-6 lg:px-8 py-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-[#18181b]/90 flex items-start justify-between gap-3">
               <div className="space-y-1.5 min-w-0 flex-1">
-                <span className="tasklog-badge inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold whitespace-nowrap">
-                  {selectedTask.topic}
-                </span>
-                <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 leading-snug break-words">
+                {selectedTask.domain && selectedTask.domain !== selectedTask.topic ? (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="tasklog-badge inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold whitespace-nowrap">
+                      {selectedTask.domain}
+                    </span>
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium whitespace-nowrap bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-zinc-700/80">
+                      <Sparkles className="w-3 h-3 shrink-0 tasklog-accent-text" aria-hidden="true" />
+                      <span>{selectedTask.topic}</span>
+                    </span>
+                  </div>
+                ) : (
+                  <span className="tasklog-badge inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold whitespace-nowrap">
+                    {selectedTask.topic}
+                  </span>
+                )}
+                <h2 className="text-base sm:text-xl font-bold text-zinc-900 dark:text-zinc-100 leading-snug break-words">
                   {selectedTask.title}
                 </h2>
               </div>
@@ -772,7 +818,7 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
             </div>
 
             {/* Scrollable Drawer Content */}
-            <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 py-4 space-y-4">
+            <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 lg:px-8 py-4 sm:py-5 space-y-4">
               {selectedTask.reference && (
                 <div className="pb-3 border-b border-zinc-100 dark:border-zinc-800/80 flex items-start gap-2 text-xs text-zinc-500 dark:text-zinc-400">
                   <FileText className="w-3.5 h-3.5 mt-0.5 shrink-0 tasklog-accent-text opacity-80" />

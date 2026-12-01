@@ -37,6 +37,25 @@ title: Split a Batch and Route Each Record
        END;
    END MODULE;
    ```
+   ```explain
+   1: Declares the broker schema namespace containing this ESQL module.
+   3: Defines the ESQL `Compute` module attached to the batch-splitting `Compute` node.
+   4: Entry-point `Main()` function executed once for the incoming batch message.
+   5: Opens the `Main` function block.
+   6: Iterates over every element inside the `records` JSON array, binding `rec` as an implicit cursor to the current object.
+   7: Copies `InputRoot.Properties` on every iteration because `PROPAGATE` deletes and resets `OutputRoot` afterward.
+   8: Recreates the `JSON` domain root inside `OutputRoot` for each individual output message.
+   9: Copies the current record's fields (`id`, `name`, `segment`) directly into `OutputRoot.JSON.Data`.
+   11: Checks whether the current record belongs to the `'VIP'` segment.
+   12: Immediately emits the constructed single-record message out of terminal `'out1'` and clears `OutputRoot`.
+   13: Fallback branch for all non-`VIP` records.
+   14: Immediately emits the message out of the standard `'out'` terminal and clears `OutputRoot`.
+   15: Closes the routing `IF` statement.
+   16: Advances `rec` to the next item in `records.Item[]` or exits when finished.
+   18: Returns `FALSE` after the loop so ACE does not propagate an extra empty message after all records were sent.
+   19: Ends the `Main` function body.
+   20: Ends the `Compute` module block.
+   ```
    > Note: Rebuild `OutputRoot.Properties` and `DOMAIN('JSON')` inside the `FOR` loop because `PROPAGATE` clears `OutputRoot` (`DELETE DEFAULT`) after every message (use `CALL CopyMessageHeaders();` instead if downstream MQ nodes need `MQMD`), and end with `RETURN FALSE;` so ACE does not emit an extra empty message.
 4. Verify the individual messages emitted to terminals `out1` and `out`.
    ```text

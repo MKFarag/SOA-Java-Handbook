@@ -20,10 +20,11 @@ Method: <optional method label when steps branch into alternative methods>
 2. ...
 ```
 
-- `Topic`: Required. Must match one of the Task Log area labels (`Java Core`, `Jakarta EE`, `Spring Boot`, `Database Systems`, `ACE & MQ`). **Note:** ESQL tasks are merged into `ACE & MQ` (never use `ESQL` as a separate Task Log topic).
+- `Topic`: Required. Must match one of the Task Log area labels (`Java Core`, `Jakarta EE`, `Spring Boot`, `Database Systems`, `ACE & MQ`) or the extra section `Nice to know` (`content/tasks/nice-to-know/`). **Note:** ESQL tasks belong in `ACE & MQ` (or `Nice to know` with optional `linkDomain: ACE & MQ` or `domain: ACE & MQ`, which both scopes handbook auto-linking to `Part 5: ACE & MQ` and `Part 6: ESQL` and displays the task's domain badge such as `ACE & MQ` on the card and inside the drawer).
 - `Title`: Required. Short English title.
 - `Reference`: Optional. A PDF name + page number, or a URL. Omit `reference` from frontmatter if not provided.
 - `Steps`: Required. Numbered list (`1.`, `2.`, ...). Each step may optionally include `Code:`, `Image:`, and/or `Note:` blocks underneath in any order.
+- Line-by-line code explanations: Optional ```` ```explain ```` block placed immediately after a fenced code block (using `<line>: <text>` or `<start>-<end>: <text>`) adds an interactive **Explain Code** toggle inside `CodeBlock` without altering copyable raw code.
 - `Method`: Optional section header (`Method: <label>`) placed before a group of numbered steps when a task branches into alternative methods. Each method group renders as its own labeled section in Task Log while preserving its step numbers.
 
 ---
@@ -33,8 +34,8 @@ Method: <optional method label when steps branch into alternative methods>
 On every invocation of `Follow TASKLOG.md`, perform these exact steps in order:
 
 1. **Validate `Topic` against the allowed Task Log areas**:
-   - Read `MAIN_SECTIONS` in `src/data/topics.ts` (`Java Core`, `Jakarta EE`, `Spring Boot`, `Database Systems`, `ACE & MQ` — note that ESQL tasks also belong under `ACE & MQ`).
-   - Do not hardcode or invent a new topic area. If the provided `Topic` does not match one of those five Task Log areas, stop immediately and tell the user without creating any files.
+   - Read `MAIN_SECTIONS` in `src/data/topics.ts` (`Java Core`, `Jakarta EE`, `Spring Boot`, `Database Systems`, `ACE & MQ`) plus `EXTRA_TASK_TOPICS` in `src/data/tasks.ts` (`Nice to know`).
+   - Do not hardcode or invent a new topic area. If the provided `Topic` does not match one of those Task Log areas, stop immediately and tell the user without creating any files.
 2. **Validate referenced images in `content/tasks/_inbox/` BEFORE writing anything**:
    - For every `Image: <file name from _inbox> | <short caption>` line, verify that `content/tasks/_inbox/<file name>` actually exists.
    - If a referenced image is **not** in `content/tasks/_inbox/`, **stop immediately and tell the user** — never invent, guess, copy another image, or generate a placeholder.

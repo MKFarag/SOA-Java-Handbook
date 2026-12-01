@@ -1,5 +1,6 @@
 ---
-topic: ACE & MQ
+topic: Nice to know
+linkDomain: ACE & MQ
 title: Group Transactions by Currency and Return Totals
 ---
 
@@ -41,6 +42,28 @@ title: Group Transactions by Currency and Return Totals
            RETURN TRUE;
        END;
    END MODULE;
+   ```
+   ```explain
+   1: Declares the broker schema namespace containing this grouping module.
+   3: Defines the ESQL `Compute` module aggregating amounts per currency.
+   4: Declares the `Main()` entry point returning `BOOLEAN`.
+   5: Opens the function body.
+   6: Copies `Properties` and transport headers into `OutputRoot`.
+   7: Creates the `JSON` domain root on `OutputRoot`.
+   9: Declares placeholder `REFERENCE` `totalsRef` before binding it to the `totals` object.
+   10: Creates empty JSON object `OutputRoot.JSON.Data.totals` and binds `totalsRef` to it via `AS`.
+   12: Declares string key variable `curr` to hold the normalized currency code per iteration.
+   13: Declares `DECIMAL` amount variable `amt` to avoid floating-point rounding drift.
+   14: Initializes cursor `t` on the first transaction object in `transactions.Item[1]`.
+   16: Iterates while `t` points to a valid sibling transaction element.
+   17: Normalizes the currency code (`UPPER(TRIM(...))`), falling back to `'UNKNOWN'` when missing.
+   18: Safely casts `t.amount` to `DECIMAL` (defaulting `NULL` or invalid text to `0`).
+   20: Dynamically addresses or creates field `totals.<curr>` using `{curr}`, defaulting an uninitialized bucket to `0` via `COALESCE` before adding `amt` and rounding to 2 decimals.
+   21: Moves cursor `t` to the next transaction item in the array.
+   22: Ends the `WHILE` loop.
+   24: Returns `TRUE` to emit the grouped totals JSON object downstream.
+   25: Ends `Main()`.
+   26: Ends the `Compute` module.
    ```
    > Note: On the first record for each currency, `totalsRef.{curr}` evaluates to `NULL`, so `COALESCE(totalsRef.{curr}, 0)` safely starts the running sum at `0`.
 3. Verify the grouped `JSON` output object.

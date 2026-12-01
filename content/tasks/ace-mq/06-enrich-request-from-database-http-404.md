@@ -40,6 +40,26 @@ title: Enrich a Request from a Database (HTTP 404)
        END;
    END MODULE;
    ```
+   ```explain
+   1: Declares the broker schema namespace organizing this module.
+   3: Defines the ESQL `Compute` module linked to the enrichment node.
+   4: Declares `Main()`, which returns `BOOLEAN` to propagate `OutputRoot` and `OutputLocalEnvironment`.
+   5: Begins the function body.
+   6: Copies `Properties` and protocol headers (such as `HTTPInputHeader`) from `InputRoot` into `OutputRoot`.
+   7: Creates the `JSON` domain root on `OutputRoot` for the response body.
+   9: Reads `customerId` from the incoming JSON payload into a `CHARACTER` variable `id`.
+   11-14: Runs a parameterized `PASSTHRU` SQL query against `<DSN_Name>` (binding `id` to `?` to block SQL injection) and stores result rows in `Environment.Variables.cust[]`.
+   16: Checks whether the database returned at least one matching customer row.
+   17: Maps the matched database column `NAME` into `OutputRoot.JSON.Data.name`.
+   18: Maps the matched database column `STATUS` into `OutputRoot.JSON.Data.status`.
+   19: Handles the empty-result branch when no row matched `customerId`.
+   20: Sets HTTP `404` on `OutputLocalEnvironment` so `HTTPReply` returns a `404 Not Found` status (requires `Compute mode` = `LocalEnvironment And Message`).
+   21: Populates the JSON error payload with `'Customer not found'`.
+   22: Closes the `EXISTS(...)` branch.
+   24: Returns `TRUE` to propagate both `OutputLocalEnvironment` and `OutputRoot` to `HTTPReply`.
+   25: Closes the `Main` function.
+   26: Ends the `Compute` module.
+   ```
 4. Verify the enriched HTTP `200` response versus the HTTP `404` miss response.
    ```json
    // When CUST_ID = '1001' exists (HTTP 200):

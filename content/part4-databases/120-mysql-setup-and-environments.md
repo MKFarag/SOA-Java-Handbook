@@ -55,6 +55,9 @@ Local MySQL development environments provide a relational database server and vi
 - **Password:** `""` (Empty string by default)
 - **JDBC URL Example:** `jdbc:mysql://localhost:3306/my_database?serverTimezone=UTC`
 
+> [!TIP] Creating Your Own Dedicated User Account
+> In real projects, avoid using `root`. See [MySQL Users, Server Login & Privileges (DCL)](#topic-256) to create a dedicated user account, grant permissions, and log in to the server.
+
 ---
 
 ## Option B: Setup via Docker Container

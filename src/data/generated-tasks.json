@@ -1,9 +1,165 @@
 [
   {
-    "id": "ace-mq/14-extract-deepest-bip-error-from-exceptionlist",
-    "order": 14,
+    "id": "ace-mq/15-connect-and-test-the-database-sql-server-with-ace-through-an-odbc-dsn",
+    "order": 15,
     "topic": "ACE & MQ",
     "topicSlug": "ace-mq",
+    "title": "Connect and Test the Database (SQL Server with ACE through an ODBC DSN)",
+    "steps": [
+      {
+        "number": 1,
+        "text": "Open SSMS, connect to the server, choose Windows Authentication, and select Trust server certificate.",
+        "links": []
+      },
+      {
+        "number": 2,
+        "text": "Right-click the server, open Properties, then Security, and select SQL Server and Windows authentication mode.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/15-connect-and-test-the-database-sql-server-with-ace-through-an-odbc-dsn-step-2.png",
+            "alt": "Server authentication mode"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "text": "Create the database and tables, either from the UI or with queries.",
+        "links": []
+      },
+      {
+        "number": 4,
+        "text": "Create the user and give it permissions, either from the UI or with the query below.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "note",
+            "text": "This assumes the database and tables were already created from the UI."
+          },
+          {
+            "type": "note",
+            "text": "The same can be done from the UI: Server > Security > Logins > right-click > New Login, then configure its properties."
+          },
+          {
+            "type": "code",
+            "language": "sql",
+            "code": "USE DatabaseName;\nGO\n\nCREATE LOGIN UserName\nWITH PASSWORD = 'Password',\nDEFAULT_DATABASE = DatabaseName,\nCHECK_POLICY = ON,\nCHECK_EXPIRATION = OFF;\nGO\n\nCREATE USER UserName FOR LOGIN UserName;\n\nALTER ROLE db_datareader ADD MEMBER UserName;\nALTER ROLE db_datawriter ADD MEMBER UserName;\nGO"
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "text": "Open SQL Server Configuration Manager.",
+        "links": []
+      },
+      {
+        "number": 6,
+        "text": "Go to SQL Server Network Configuration, then Protocols for YourServer, then TCP/IP, and enable the protocol.",
+        "links": []
+      },
+      {
+        "number": 7,
+        "text": "Open the IP Addresses tab, go to IPAll, and make sure the values match the image.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/15-connect-and-test-the-database-sql-server-with-ace-through-an-odbc-dsn-step-7.png",
+            "alt": "TCP/IP IPAll settings"
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "text": "Go to SQL Server Services, select SQL Server (YourServer), and restart it.",
+        "links": []
+      },
+      {
+        "number": 9,
+        "text": "Check that the server is listening on the port from the command prompt.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "bash",
+            "code": "netstat -ano | findstr :1433"
+          }
+        ]
+      },
+      {
+        "number": 10,
+        "text": "Open ODBC Data Sources (64-bit) as administrator.",
+        "links": [
+          {
+            "topicId": "topic-216",
+            "slug": "sql-server-odbc-windows-64bit",
+            "title": "Connect ACE to SQL Server on Windows (64-bit ODBC)",
+            "part": "Part 5: ACE & MQ"
+          }
+        ]
+      },
+      {
+        "number": 11,
+        "text": "Go to System DSN and click Add.",
+        "links": []
+      },
+      {
+        "number": 12,
+        "text": "Select ODBC Driver 17 for SQL Server and enter the DSN name.",
+        "links": []
+      },
+      {
+        "number": 13,
+        "text": "Set the server to `localhost,1433`.",
+        "links": []
+      },
+      {
+        "number": 14,
+        "text": "Click Next, select SQL Server authentication, and enter the username and password created earlier.",
+        "links": []
+      },
+      {
+        "number": 15,
+        "text": "Click Next twice, then select Use strong encryption for data and Trust server certificate.",
+        "links": []
+      },
+      {
+        "number": 16,
+        "text": "Click Finish, then Test Data Source, and confirm that you see TESTS COMPLETED SUCCESSFULLY!",
+        "links": []
+      },
+      {
+        "number": 17,
+        "text": "In ACE, enter the DSN name in the Compute node properties.",
+        "links": [
+          {
+            "topicId": "topic-151",
+            "slug": "compute-node-esql-transform",
+            "title": "Compute Node: Transform Messages with ESQL",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/15-connect-and-test-the-database-sql-server-with-ace-through-an-odbc-dsn-step-17.png",
+            "alt": "DSN in the Compute node properties"
+          },
+          {
+            "type": "note",
+            "text": "To read from and write to the database, see the related handbook sections."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nice-to-know/14-extract-deepest-bip-error-from-exceptionlist",
+    "order": 14,
+    "topic": "Nice to know",
+    "topicSlug": "nice-to-know",
+    "domain": "ACE & MQ",
     "title": "Return Deepest BIP Number and Text from ExceptionList as JSON",
     "steps": [
       {
@@ -39,7 +195,125 @@
           {
             "type": "code",
             "language": "esql",
-            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <CatchComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        SET OutputRoot.Properties = InputRoot.Properties;\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE bipNum  INTEGER   0;\n        DECLARE bipText CHARACTER 'Unknown ACE error';\n        DECLARE detail  CHARACTER '';\n        DECLARE e       REFERENCE TO InputExceptionList.*[1];\n\n        WHILE LASTMOVE(e) DO\n            IF e.Number IS NOT NULL THEN\n                SET bipNum = e.Number;\n            END IF;\n            IF e.Text IS NOT NULL THEN\n                SET bipText = e.Text;\n            END IF;\n            IF e.Insert[1].Text IS NOT NULL THEN\n                SET detail = e.Insert[1].Text;\n            END IF;\n            MOVE e LASTCHILD;\n        END WHILE;\n\n        SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 500;\n        SET OutputRoot.JSON.Data.bipNumber = bipNum;\n        SET OutputRoot.JSON.Data.bipText   = bipText;\n        SET OutputRoot.JSON.Data.detail    = CASE WHEN detail <> '' THEN detail ELSE bipText END;\n\n        RETURN TRUE;\n    END;\nEND MODULE;"
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <CatchComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        SET OutputRoot.Properties = InputRoot.Properties;\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE bipNum  INTEGER   0;\n        DECLARE bipText CHARACTER 'Unknown ACE error';\n        DECLARE detail  CHARACTER '';\n        DECLARE e       REFERENCE TO InputExceptionList.*[1];\n\n        WHILE LASTMOVE(e) DO\n            IF e.Number IS NOT NULL THEN\n                SET bipNum = e.Number;\n            END IF;\n            IF e.Text IS NOT NULL THEN\n                SET bipText = e.Text;\n            END IF;\n            IF e.Insert[1].Text IS NOT NULL THEN\n                SET detail = e.Insert[1].Text;\n            END IF;\n            MOVE e LASTCHILD;\n        END WHILE;\n\n        SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 500;\n        SET OutputRoot.JSON.Data.bipNumber = bipNum;\n        SET OutputRoot.JSON.Data.bipText   = bipText;\n        SET OutputRoot.JSON.Data.detail    = CASE WHEN detail <> '' THEN detail ELSE bipText END;\n\n        RETURN TRUE;\n    END;\nEND MODULE;",
+            "explanations": [
+              {
+                "line": 1,
+                "text": "Declares the broker schema namespace containing this fault-handler module."
+              },
+              {
+                "line": 3,
+                "text": "Defines the Catch `Compute` module extracting root-cause diagnostics from `InputExceptionList`."
+              },
+              {
+                "line": 4,
+                "text": "Declares the `Main()` entry point returning `BOOLEAN`."
+              },
+              {
+                "line": 5,
+                "text": "Opens the function body."
+              },
+              {
+                "line": 6,
+                "text": "Copies `InputRoot.Properties` into `OutputRoot.Properties` to retain encoding/CCSID metadata."
+              },
+              {
+                "line": 7,
+                "text": "Attaches the `JSON` domain root on `OutputRoot`."
+              },
+              {
+                "line": 9,
+                "text": "Initializes fallback integer `bipNum` to `0`."
+              },
+              {
+                "line": 10,
+                "text": "Initializes fallback summary `bipText` to `'Unknown ACE error'`."
+              },
+              {
+                "line": 11,
+                "text": "Initializes `detail` to `''` to hold the deepest `Insert[1].Text` value if present."
+              },
+              {
+                "line": 12,
+                "text": "Points cursor `e` at the top-level wrapper exception child in `InputExceptionList.*[1]`."
+              },
+              {
+                "line": 14,
+                "text": "Loops downward while `MOVE e LASTCHILD` successfully navigates into nested child exceptions."
+              },
+              {
+                "line": 15,
+                "text": "Checks if the current exception level contains a BIP catalog `Number`."
+              },
+              {
+                "line": 16,
+                "text": "Updates `bipNum` so the deepest exception's BIP code overwrites outer flow wrapper codes."
+              },
+              {
+                "line": 17,
+                "text": "Ends the `Number` check."
+              },
+              {
+                "line": 18,
+                "text": "Checks if the current exception level carries a `Text` description."
+              },
+              {
+                "line": 19,
+                "text": "Updates `bipText` so the deepest exception message wins."
+              },
+              {
+                "line": 20,
+                "text": "Ends the `Text` check."
+              },
+              {
+                "line": 21,
+                "text": "Checks if the current exception carries an `Insert[1].Text` cause string."
+              },
+              {
+                "line": 22,
+                "text": "Updates `detail` with the deepest insert parameter text."
+              },
+              {
+                "line": 23,
+                "text": "Ends the `Insert` check."
+              },
+              {
+                "line": 24,
+                "text": "Descends one level deeper to the last child element (moving toward the root cause)."
+              },
+              {
+                "line": 25,
+                "text": "Ends the `WHILE` traversal loop."
+              },
+              {
+                "line": 27,
+                "text": "Sets HTTP `500` on `OutputLocalEnvironment` so `HTTPReply` returns a `500 Internal Server Error` status."
+              },
+              {
+                "line": 28,
+                "text": "Writes the extracted deepest BIP error number into `OutputRoot.JSON.Data.bipNumber`."
+              },
+              {
+                "line": 29,
+                "text": "Writes the extracted deepest BIP message into `OutputRoot.JSON.Data.bipText`."
+              },
+              {
+                "line": 30,
+                "text": "Writes `detail` when non-empty, or falls back cleanly to `bipText`."
+              },
+              {
+                "line": 32,
+                "text": "Returns `TRUE` to propagate `OutputLocalEnvironment` and the error JSON to `HTTPReply`."
+              },
+              {
+                "line": 33,
+                "text": "Ends `Main()`."
+              },
+              {
+                "line": 34,
+                "text": "Ends the Catch `Compute` module."
+              }
+            ]
           },
           {
             "type": "note",
@@ -107,7 +381,139 @@
           {
             "type": "code",
             "language": "esql",
-            "code": "BROKER SCHEMA <SchemaName>\n\nDECLARE CURRENCY_CACHE SHARED ROW;\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        -- Double-checked lazy initialization protected by BEGIN ATOMIC\n        IF NOT EXISTS(CURRENCY_CACHE.Rate[]) THEN\n            BEGIN ATOMIC\n                IF NOT EXISTS(CURRENCY_CACHE.Rate[]) THEN\n                    SET CURRENCY_CACHE.Rate[] = PASSTHRU(\n                        'SELECT CODE, RATE_TO_EGP FROM <CurrencyTableName>'\n                    );\n                END IF;\n            END;\n        END IF;\n\n        DECLARE curr CHARACTER UPPER(TRIM(COALESCE(InputRoot.JSON.Data.currency, 'EGP')));\n        DECLARE amt  DECIMAL   CAST(COALESCE(InputRoot.JSON.Data.amount, 0) AS DECIMAL DEFAULT 0);\n        DECLARE rate DECIMAL;\n\n        IF curr = 'EGP' THEN\n            SET rate = 1.00;\n        ELSE\n            SET rate = THE(\n                SELECT ITEM R.RATE_TO_EGP\n                FROM CURRENCY_CACHE.Rate[] AS R\n                WHERE R.CODE = curr\n            );\n        END IF;\n\n        IF rate IS NULL THEN\n            THROW USER EXCEPTION MESSAGE 2951 VALUES('Unsupported currency: ' || curr);\n        END IF;\n\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n        SET OutputRoot.JSON.Data.currency  = curr;\n        SET OutputRoot.JSON.Data.amount    = amt;\n        SET OutputRoot.JSON.Data.rate      = rate;\n        SET OutputRoot.JSON.Data.amountEgp = ROUND(amt * rate, 2);\n        RETURN TRUE;\n    END;\nEND MODULE;"
+            "code": "BROKER SCHEMA <SchemaName>\n\nDECLARE CURRENCY_CACHE SHARED ROW;\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        -- Double-checked lazy initialization protected by BEGIN ATOMIC\n        IF NOT EXISTS(CURRENCY_CACHE.Rate[]) THEN\n            BEGIN ATOMIC\n                IF NOT EXISTS(CURRENCY_CACHE.Rate[]) THEN\n                    SET CURRENCY_CACHE.Rate[] = PASSTHRU(\n                        'SELECT CODE, RATE_TO_EGP FROM <CurrencyTableName>'\n                    );\n                END IF;\n            END;\n        END IF;\n\n        DECLARE curr CHARACTER UPPER(TRIM(COALESCE(InputRoot.JSON.Data.currency, 'EGP')));\n        DECLARE amt  DECIMAL   CAST(COALESCE(InputRoot.JSON.Data.amount, 0) AS DECIMAL DEFAULT 0);\n        DECLARE rate DECIMAL;\n\n        IF curr = 'EGP' THEN\n            SET rate = 1.00;\n        ELSE\n            SET rate = THE(\n                SELECT ITEM R.RATE_TO_EGP\n                FROM CURRENCY_CACHE.Rate[] AS R\n                WHERE R.CODE = curr\n            );\n        END IF;\n\n        IF rate IS NULL THEN\n            THROW USER EXCEPTION MESSAGE 2951 VALUES('Unsupported currency: ' || curr);\n        END IF;\n\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n        SET OutputRoot.JSON.Data.currency  = curr;\n        SET OutputRoot.JSON.Data.amount    = amt;\n        SET OutputRoot.JSON.Data.rate      = rate;\n        SET OutputRoot.JSON.Data.amountEgp = ROUND(amt * rate, 2);\n        RETURN TRUE;\n    END;\nEND MODULE;",
+            "explanations": [
+              {
+                "line": 1,
+                "text": "Declares the broker schema namespace containing this shared-cache module."
+              },
+              {
+                "line": 3,
+                "text": "Declares a `SHARED ROW` tree (`CURRENCY_CACHE`) at module scope so cached rows persist across messages and threads until flow or server restart."
+              },
+              {
+                "line": 5,
+                "text": "Defines the ESQL `Compute` module that performs cached currency conversion."
+              },
+              {
+                "line": 6,
+                "text": "Entry-point `Main()` function executed for each incoming conversion request."
+              },
+              {
+                "line": 7,
+                "text": "Opens the `Main` function body."
+              },
+              {
+                "line": 9,
+                "text": "Fast lock-free outer check: skips synchronization entirely once `CURRENCY_CACHE.Rate[]` is already populated."
+              },
+              {
+                "line": 10,
+                "text": "Enters an atomic mutex section (`BEGIN ATOMIC`) so only one flow instance/thread can initialize the cache on cold start."
+              },
+              {
+                "line": 11,
+                "text": "Re-checks `NOT EXISTS(CURRENCY_CACHE.Rate[])` inside the lock (double-checked locking) in case another thread finished loading while this thread waited."
+              },
+              {
+                "line": 12,
+                "endLine": 14,
+                "text": "Runs `PASSTHRU` once against `<DSN_Name>` to fetch all currency rows (`CODE`, `RATE_TO_EGP`) into `CURRENCY_CACHE.Rate[]`."
+              },
+              {
+                "line": 15,
+                "text": "Closes the inner existence check."
+              },
+              {
+                "line": 16,
+                "text": "Exits `BEGIN ATOMIC` and releases the thread lock."
+              },
+              {
+                "line": 17,
+                "text": "Closes the outer cold-start initialization check."
+              },
+              {
+                "line": 19,
+                "text": "Reads `currency`, defaults `NULL` to `'EGP'`, trims whitespace, and converts to uppercase for uniform matching."
+              },
+              {
+                "line": 20,
+                "text": "Parses `amount` as an exact `DECIMAL`, using `COALESCE(..., 0)` and `DEFAULT 0` to guard against missing or malformed values."
+              },
+              {
+                "line": 21,
+                "text": "Declares the lookup variable `rate` (starts as `NULL` until resolved)."
+              },
+              {
+                "line": 23,
+                "text": "Short-circuits local Egyptian Pound inputs (`curr = 'EGP'`)."
+              },
+              {
+                "line": 24,
+                "text": "Sets conversion `rate` directly to `1.00` without scanning `CURRENCY_CACHE`."
+              },
+              {
+                "line": 25,
+                "text": "Lookup branch for foreign currency codes (`USD`, `EUR`, etc.)."
+              },
+              {
+                "line": 26,
+                "endLine": 30,
+                "text": "Filters the in-memory `CURRENCY_CACHE.Rate[]` list by `R.CODE = curr` and unwraps the scalar `RATE_TO_EGP` value using `THE(SELECT ITEM ...)`."
+              },
+              {
+                "line": 31,
+                "text": "Closes the rate resolution branch."
+              },
+              {
+                "line": 33,
+                "text": "Guards against unknown currencies where `THE(SELECT ITEM ...)` returned `NULL`."
+              },
+              {
+                "line": 34,
+                "text": "Aborts the flow by throwing user exception `BIP2951` with `'Unsupported currency: ' || curr`."
+              },
+              {
+                "line": 35,
+                "text": "Closes the unsupported-currency guard."
+              },
+              {
+                "line": 37,
+                "text": "Copies input `Properties` and transport headers into `OutputRoot`."
+              },
+              {
+                "line": 38,
+                "text": "Creates the `JSON` parser domain root at the end of `OutputRoot`."
+              },
+              {
+                "line": 39,
+                "text": "Writes the normalized currency code to `OutputRoot.JSON.Data.currency`."
+              },
+              {
+                "line": 40,
+                "text": "Writes the parsed `DECIMAL` input amount to `OutputRoot.JSON.Data.amount`."
+              },
+              {
+                "line": 41,
+                "text": "Writes the resolved exchange rate to `OutputRoot.JSON.Data.rate`."
+              },
+              {
+                "line": 42,
+                "text": "Computes the converted EGP value (`amt * rate`) rounded to 2 decimal places using exact `DECIMAL` arithmetic."
+              },
+              {
+                "line": 43,
+                "text": "Returns `TRUE` to emit the converted JSON payload downstream."
+              },
+              {
+                "line": 44,
+                "text": "Ends `Main()`."
+              },
+              {
+                "line": 45,
+                "text": "Ends the `Compute` module."
+              }
+            ]
           },
           {
             "type": "note",
@@ -130,10 +536,11 @@
     ]
   },
   {
-    "id": "ace-mq/12-route-by-amount-using-filter-node",
+    "id": "nice-to-know/12-route-by-amount-using-filter-node",
     "order": 12,
-    "topic": "ACE & MQ",
-    "topicSlug": "ace-mq",
+    "topic": "Nice to know",
+    "topicSlug": "nice-to-know",
+    "domain": "ACE & MQ",
     "title": "Route by Amount Using a Filter Node",
     "steps": [
       {
@@ -163,7 +570,77 @@
           {
             "type": "code",
             "language": "esql",
-            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE FILTER MODULE <FilterModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        IF Root.JSON.Data.amount IS NULL THEN\n            RETURN UNKNOWN;\n        END IF;\n\n        DECLARE amt DECIMAL CAST(Root.JSON.Data.amount AS DECIMAL DEFAULT NULL);\n        IF amt IS NULL THEN\n            RETURN UNKNOWN;\n        ELSEIF amt > 50000 THEN\n            RETURN TRUE;\n        ELSE\n            RETURN FALSE;\n        END IF;\n    END;\nEND MODULE;"
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE FILTER MODULE <FilterModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        IF Root.JSON.Data.amount IS NULL THEN\n            RETURN UNKNOWN;\n        END IF;\n\n        DECLARE amt DECIMAL CAST(Root.JSON.Data.amount AS DECIMAL DEFAULT NULL);\n        IF amt IS NULL THEN\n            RETURN UNKNOWN;\n        ELSEIF amt > 50000 THEN\n            RETURN TRUE;\n        ELSE\n            RETURN FALSE;\n        END IF;\n    END;\nEND MODULE;",
+            "explanations": [
+              {
+                "line": 1,
+                "text": "Declares the broker schema namespace containing this `Filter` module."
+              },
+              {
+                "line": 3,
+                "text": "Defines a `CREATE FILTER MODULE` (which routes unmodified messages without constructing `OutputRoot`)."
+              },
+              {
+                "line": 4,
+                "text": "Entry-point `Main()` function returning three-valued ESQL `BOOLEAN` (`TRUE`, `FALSE`, or `UNKNOWN`)."
+              },
+              {
+                "line": 5,
+                "text": "Begins the filter evaluation logic."
+              },
+              {
+                "line": 6,
+                "text": "Inspects `Root.JSON.Data.amount` (`Filter` nodes use `Root`, not `InputRoot`) to detect missing or `NULL` values."
+              },
+              {
+                "line": 7,
+                "text": "Routes messages lacking an `amount` field to the `Unknown` terminal for manual review."
+              },
+              {
+                "line": 8,
+                "text": "Closes the missing-field check."
+              },
+              {
+                "line": 10,
+                "text": "Attempts to parse `amount` as `DECIMAL`, returning `NULL` cleanly instead of throwing a cast error if non-numeric."
+              },
+              {
+                "line": 11,
+                "text": "Checks whether casting failed (`amt IS NULL`)."
+              },
+              {
+                "line": 12,
+                "text": "Routes non-numeric `amount` values to the `Unknown` terminal."
+              },
+              {
+                "line": 13,
+                "text": "Checks whether the numeric amount strictly exceeds `50000`."
+              },
+              {
+                "line": 14,
+                "text": "Routes high-value messages (`> 50000`) to the `True` (approval) terminal."
+              },
+              {
+                "line": 15,
+                "text": "Fallback branch for valid numeric amounts `<= 50000`."
+              },
+              {
+                "line": 16,
+                "text": "Routes standard-amount messages (`<= 50000`) to the `False` (standard) terminal."
+              },
+              {
+                "line": 17,
+                "text": "Ends the amount routing conditional."
+              },
+              {
+                "line": 18,
+                "text": "Ends `Main()`."
+              },
+              {
+                "line": 19,
+                "text": "Ends the `Filter` module."
+              }
+            ]
           },
           {
             "type": "note",
@@ -174,10 +651,11 @@
     ]
   },
   {
-    "id": "ace-mq/11-validate-egyptian-mobile-number",
+    "id": "nice-to-know/11-validate-egyptian-mobile-number",
     "order": 11,
-    "topic": "ACE & MQ",
-    "topicSlug": "ace-mq",
+    "topic": "Nice to know",
+    "topicSlug": "nice-to-know",
+    "domain": "ACE & MQ",
     "title": "Validate an Egyptian Mobile Number",
     "steps": [
       {
@@ -207,7 +685,82 @@
           {
             "type": "code",
             "language": "esql",
-            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        DECLARE num CHARACTER TRIM(COALESCE(InputRoot.JSON.Data.mobile, ''));\n\n        DECLARE hasValidLen    BOOLEAN (LENGTH(num) = 11);\n        DECLARE hasValidPrefix BOOLEAN (LEFT(num, 3) IN ('010', '011', '012', '015'));\n        DECLARE isAllDigits    BOOLEAN (TRANSLATE(num, '0123456789', '') = '');\n\n        IF NOT (hasValidLen AND hasValidPrefix AND isAllDigits) THEN\n            THROW USER EXCEPTION\n                MESSAGE 2951\n                VALUES('Invalid Egyptian mobile number');\n        END IF;\n\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n        SET OutputRoot.JSON.Data.valid  = TRUE;\n        SET OutputRoot.JSON.Data.mobile = num;\n        RETURN TRUE;\n    END;\nEND MODULE;"
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        DECLARE num CHARACTER TRIM(COALESCE(InputRoot.JSON.Data.mobile, ''));\n\n        DECLARE hasValidLen    BOOLEAN (LENGTH(num) = 11);\n        DECLARE hasValidPrefix BOOLEAN (LEFT(num, 3) IN ('010', '011', '012', '015'));\n        DECLARE isAllDigits    BOOLEAN (TRANSLATE(num, '0123456789', '') = '');\n\n        IF NOT (hasValidLen AND hasValidPrefix AND isAllDigits) THEN\n            THROW USER EXCEPTION\n                MESSAGE 2951\n                VALUES('Invalid Egyptian mobile number');\n        END IF;\n\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n        SET OutputRoot.JSON.Data.valid  = TRUE;\n        SET OutputRoot.JSON.Data.mobile = num;\n        RETURN TRUE;\n    END;\nEND MODULE;",
+            "explanations": [
+              {
+                "line": 1,
+                "text": "Declares the broker schema namespace containing this validation module."
+              },
+              {
+                "line": 3,
+                "text": "Defines the ESQL `Compute` module checking Egyptian mobile formats."
+              },
+              {
+                "line": 4,
+                "text": "Declares the `Main()` entry point returning `BOOLEAN`."
+              },
+              {
+                "line": 5,
+                "text": "Opens the function body."
+              },
+              {
+                "line": 6,
+                "text": "Reads `mobile`, substitutes `''` if `NULL`, and trims surrounding whitespace into `num`."
+              },
+              {
+                "line": 8,
+                "text": "Checks rule 1: length is strictly 11 characters."
+              },
+              {
+                "line": 9,
+                "text": "Checks rule 2: the first 3 characters match one of Egypt's carrier prefixes (`010`, `011`, `012`, `015`)."
+              },
+              {
+                "line": 10,
+                "text": "Checks rule 3: deletes every ASCII digit `0`–`9` via `TRANSLATE` and asserts nothing remains (rejecting letters or symbols)."
+              },
+              {
+                "line": 12,
+                "text": "Rejects the payload whenever any of the three validation booleans is `FALSE`."
+              },
+              {
+                "line": 13,
+                "endLine": 15,
+                "text": "Throws user exception `BIP2951` with `'Invalid Egyptian mobile number'` so an error handler can catch it."
+              },
+              {
+                "line": 16,
+                "text": "Closes the validation failure branch."
+              },
+              {
+                "line": 18,
+                "text": "Copies `Properties` and incoming headers into `OutputRoot` for valid requests."
+              },
+              {
+                "line": 19,
+                "text": "Attaches the `JSON` domain root on `OutputRoot`."
+              },
+              {
+                "line": 20,
+                "text": "Sets boolean `OutputRoot.JSON.Data.valid` to `TRUE`."
+              },
+              {
+                "line": 21,
+                "text": "Echoes the trimmed valid `mobile` number in the response JSON."
+              },
+              {
+                "line": 22,
+                "text": "Returns `TRUE` to emit the success JSON response downstream."
+              },
+              {
+                "line": 23,
+                "text": "Ends `Main()`."
+              },
+              {
+                "line": 24,
+                "text": "Ends the `Compute` module."
+              }
+            ]
           },
           {
             "type": "note",
@@ -218,10 +771,11 @@
     ]
   },
   {
-    "id": "ace-mq/10-group-transactions-by-currency",
+    "id": "nice-to-know/10-group-transactions-by-currency",
     "order": 10,
-    "topic": "ACE & MQ",
-    "topicSlug": "ace-mq",
+    "topic": "Nice to know",
+    "topicSlug": "nice-to-know",
+    "domain": "ACE & MQ",
     "title": "Group Transactions by Currency and Return Totals",
     "steps": [
       {
@@ -257,7 +811,89 @@
           {
             "type": "code",
             "language": "esql",
-            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE totalsRef REFERENCE TO OutputRoot;\n        CREATE FIELD OutputRoot.JSON.Data.totals AS totalsRef;\n\n        DECLARE curr CHARACTER;\n        DECLARE amt  DECIMAL;\n        DECLARE t    REFERENCE TO InputRoot.JSON.Data.transactions.Item[1];\n\n        WHILE LASTMOVE(t) DO\n            SET curr = UPPER(TRIM(COALESCE(t.currency, 'UNKNOWN')));\n            SET amt  = CAST(COALESCE(t.amount, 0) AS DECIMAL DEFAULT 0);\n\n            SET totalsRef.{curr} = ROUND(COALESCE(totalsRef.{curr}, 0) + amt, 2);\n            MOVE t NEXTSIBLING;\n        END WHILE;\n\n        RETURN TRUE;\n    END;\nEND MODULE;"
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE totalsRef REFERENCE TO OutputRoot;\n        CREATE FIELD OutputRoot.JSON.Data.totals AS totalsRef;\n\n        DECLARE curr CHARACTER;\n        DECLARE amt  DECIMAL;\n        DECLARE t    REFERENCE TO InputRoot.JSON.Data.transactions.Item[1];\n\n        WHILE LASTMOVE(t) DO\n            SET curr = UPPER(TRIM(COALESCE(t.currency, 'UNKNOWN')));\n            SET amt  = CAST(COALESCE(t.amount, 0) AS DECIMAL DEFAULT 0);\n\n            SET totalsRef.{curr} = ROUND(COALESCE(totalsRef.{curr}, 0) + amt, 2);\n            MOVE t NEXTSIBLING;\n        END WHILE;\n\n        RETURN TRUE;\n    END;\nEND MODULE;",
+            "explanations": [
+              {
+                "line": 1,
+                "text": "Declares the broker schema namespace containing this grouping module."
+              },
+              {
+                "line": 3,
+                "text": "Defines the ESQL `Compute` module aggregating amounts per currency."
+              },
+              {
+                "line": 4,
+                "text": "Declares the `Main()` entry point returning `BOOLEAN`."
+              },
+              {
+                "line": 5,
+                "text": "Opens the function body."
+              },
+              {
+                "line": 6,
+                "text": "Copies `Properties` and transport headers into `OutputRoot`."
+              },
+              {
+                "line": 7,
+                "text": "Creates the `JSON` domain root on `OutputRoot`."
+              },
+              {
+                "line": 9,
+                "text": "Declares placeholder `REFERENCE` `totalsRef` before binding it to the `totals` object."
+              },
+              {
+                "line": 10,
+                "text": "Creates empty JSON object `OutputRoot.JSON.Data.totals` and binds `totalsRef` to it via `AS`."
+              },
+              {
+                "line": 12,
+                "text": "Declares string key variable `curr` to hold the normalized currency code per iteration."
+              },
+              {
+                "line": 13,
+                "text": "Declares `DECIMAL` amount variable `amt` to avoid floating-point rounding drift."
+              },
+              {
+                "line": 14,
+                "text": "Initializes cursor `t` on the first transaction object in `transactions.Item[1]`."
+              },
+              {
+                "line": 16,
+                "text": "Iterates while `t` points to a valid sibling transaction element."
+              },
+              {
+                "line": 17,
+                "text": "Normalizes the currency code (`UPPER(TRIM(...))`), falling back to `'UNKNOWN'` when missing."
+              },
+              {
+                "line": 18,
+                "text": "Safely casts `t.amount` to `DECIMAL` (defaulting `NULL` or invalid text to `0`)."
+              },
+              {
+                "line": 20,
+                "text": "Dynamically addresses or creates field `totals.<curr>` using `{curr}`, defaulting an uninitialized bucket to `0` via `COALESCE` before adding `amt` and rounding to 2 decimals."
+              },
+              {
+                "line": 21,
+                "text": "Moves cursor `t` to the next transaction item in the array."
+              },
+              {
+                "line": 22,
+                "text": "Ends the `WHILE` loop."
+              },
+              {
+                "line": 24,
+                "text": "Returns `TRUE` to emit the grouped totals JSON object downstream."
+              },
+              {
+                "line": 25,
+                "text": "Ends `Main()`."
+              },
+              {
+                "line": 26,
+                "text": "Ends the `Compute` module."
+              }
+            ]
           },
           {
             "type": "note",
@@ -280,10 +916,11 @@
     ]
   },
   {
-    "id": "ace-mq/09-convert-json-customer-to-namespaced-xml",
+    "id": "nice-to-know/09-convert-json-customer-to-namespaced-xml",
     "order": 9,
-    "topic": "ACE & MQ",
-    "topicSlug": "ace-mq",
+    "topic": "Nice to know",
+    "topicSlug": "nice-to-know",
+    "domain": "ACE & MQ",
     "title": "Convert JSON Customer to Namespaced XML with Attribute",
     "steps": [
       {
@@ -306,7 +943,81 @@
           {
             "type": "code",
             "language": "esql",
-            "code": "BROKER SCHEMA <SchemaName>\n\nDECLARE ns NAMESPACE '<NamespaceUri>';\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        SET OutputRoot.Properties.ContentType = 'application/xml';\n\n        CREATE LASTCHILD OF OutputRoot DOMAIN('XMLNSC');\n\n        DECLARE inRef   REFERENCE TO InputRoot.JSON.Data;\n        DECLARE custRef REFERENCE TO OutputRoot;\n\n        CREATE LASTCHILD OF OutputRoot.XMLNSC AS custRef NAMESPACE ns NAME 'Customer';\n        SET custRef.(XMLNSC.NamespaceDecl)xmlns:ns = ns;\n        SET custRef.(XMLNSC.Attribute)id           = COALESCE(inRef.id, '');\n        SET custRef.ns:Name                        = COALESCE(inRef.name, '');\n        SET custRef.ns:Email                       = COALESCE(inRef.email, '');\n\n        RETURN TRUE;\n    END;\nEND MODULE;"
+            "code": "BROKER SCHEMA <SchemaName>\n\nDECLARE ns NAMESPACE '<NamespaceUri>';\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        SET OutputRoot.Properties.ContentType = 'application/xml';\n\n        CREATE LASTCHILD OF OutputRoot DOMAIN('XMLNSC');\n\n        DECLARE inRef   REFERENCE TO InputRoot.JSON.Data;\n        DECLARE custRef REFERENCE TO OutputRoot;\n\n        CREATE LASTCHILD OF OutputRoot.XMLNSC AS custRef NAMESPACE ns NAME 'Customer';\n        SET custRef.(XMLNSC.NamespaceDecl)xmlns:ns = ns;\n        SET custRef.(XMLNSC.Attribute)id           = COALESCE(inRef.id, '');\n        SET custRef.ns:Name                        = COALESCE(inRef.name, '');\n        SET custRef.ns:Email                       = COALESCE(inRef.email, '');\n\n        RETURN TRUE;\n    END;\nEND MODULE;",
+            "explanations": [
+              {
+                "line": 1,
+                "text": "Declares the broker schema namespace containing this transformation module."
+              },
+              {
+                "line": 3,
+                "text": "Binds module-level `NAMESPACE` constant `ns` to `<NamespaceUri>` for reuse across elements and declarations."
+              },
+              {
+                "line": 5,
+                "text": "Defines the ESQL `Compute` module building namespaced `XMLNSC` output."
+              },
+              {
+                "line": 6,
+                "text": "Declares the `Main()` entry point returning `BOOLEAN`."
+              },
+              {
+                "line": 7,
+                "text": "Begins the function body."
+              },
+              {
+                "line": 8,
+                "text": "Copies `Properties` and transport headers to `OutputRoot`."
+              },
+              {
+                "line": 9,
+                "text": "Sets `Properties.ContentType` to `'application/xml'` for XML output serialization."
+              },
+              {
+                "line": 11,
+                "text": "Attaches the `XMLNSC` parser domain root at the end of `OutputRoot`."
+              },
+              {
+                "line": 13,
+                "text": "Points cursor `inRef` at the incoming `InputRoot.JSON.Data` object."
+              },
+              {
+                "line": 14,
+                "text": "Initializes placeholder `REFERENCE` `custRef` before rebinding it via `CREATE LASTCHILD ... AS`."
+              },
+              {
+                "line": 16,
+                "text": "Creates the root `<ns:Customer>` element in namespace `ns` and binds `custRef` to it."
+              },
+              {
+                "line": 17,
+                "text": "Explicitly emits the `xmlns:ns=\"<NamespaceUri>\"` namespace declaration attribute on `<ns:Customer>` so ACE uses the clean `ns:` prefix instead of auto-generated `NS1:`."
+              },
+              {
+                "line": 18,
+                "text": "Adds unprefixed XML attribute `id=\"...\"` on `<ns:Customer>` via `(XMLNSC.Attribute)`."
+              },
+              {
+                "line": 19,
+                "text": "Creates child element `<ns:Name>` inside `<ns:Customer>` in namespace `ns`."
+              },
+              {
+                "line": 20,
+                "text": "Creates child element `<ns:Email>` inside `<ns:Customer>` in namespace `ns`."
+              },
+              {
+                "line": 22,
+                "text": "Returns `TRUE` to emit the namespaced XML document downstream."
+              },
+              {
+                "line": 23,
+                "text": "Ends `Main()`."
+              },
+              {
+                "line": 24,
+                "text": "Ends the `Compute` module."
+              }
+            ]
           },
           {
             "type": "note",
@@ -368,7 +1079,118 @@
           {
             "type": "code",
             "language": "esql",
-            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        SET OutputRoot.Properties.ContentType = 'application/xml';\n\n        DECLARE outOrder REFERENCE TO OutputRoot;\n        DECLARE linesRef REFERENCE TO OutputRoot;\n        DECLARE lineRef  REFERENCE TO OutputRoot;\n        DECLARE inOrder  REFERENCE TO InputRoot.JSON.Data;\n        DECLARE total    DECIMAL 0;\n\n        CREATE LASTCHILD OF OutputRoot DOMAIN('XMLNSC');\n        CREATE LASTCHILD OF OutputRoot.XMLNSC AS outOrder NAME 'Order';\n\n        SET outOrder.(XMLNSC.Attribute)id = COALESCE(inOrder.orderId, 'UNKNOWN');\n        SET outOrder.Customer             = COALESCE(inOrder.customer, 'Guest');\n\n        CREATE LASTCHILD OF outOrder AS linesRef NAME 'Lines';\n\n        FOR item AS inOrder.items.Item[] DO\n            CREATE LASTCHILD OF linesRef AS lineRef NAME 'Line';\n            SET lineRef.Sku   = item.sku;\n            SET lineRef.Qty   = item.qty;\n            SET lineRef.Price = item.price;\n\n            SET total = total + (\n                CAST(COALESCE(item.qty, 0)   AS DECIMAL DEFAULT 0) *\n                CAST(COALESCE(item.price, 0) AS DECIMAL DEFAULT 0)\n            );\n        END FOR;\n\n        SET outOrder.Total = ROUND(total, 2);\n        RETURN TRUE;\n    END;\nEND MODULE;"
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        SET OutputRoot.Properties.ContentType = 'application/xml';\n\n        DECLARE outOrder REFERENCE TO OutputRoot;\n        DECLARE linesRef REFERENCE TO OutputRoot;\n        DECLARE lineRef  REFERENCE TO OutputRoot;\n        DECLARE inOrder  REFERENCE TO InputRoot.JSON.Data;\n        DECLARE total    DECIMAL 0;\n\n        CREATE LASTCHILD OF OutputRoot DOMAIN('XMLNSC');\n        CREATE LASTCHILD OF OutputRoot.XMLNSC AS outOrder NAME 'Order';\n\n        SET outOrder.(XMLNSC.Attribute)id = COALESCE(inOrder.orderId, 'UNKNOWN');\n        SET outOrder.Customer             = COALESCE(inOrder.customer, 'Guest');\n\n        CREATE LASTCHILD OF outOrder AS linesRef NAME 'Lines';\n\n        FOR item AS inOrder.items.Item[] DO\n            CREATE LASTCHILD OF linesRef AS lineRef NAME 'Line';\n            SET lineRef.Sku   = item.sku;\n            SET lineRef.Qty   = item.qty;\n            SET lineRef.Price = item.price;\n\n            SET total = total + (\n                CAST(COALESCE(item.qty, 0)   AS DECIMAL DEFAULT 0) *\n                CAST(COALESCE(item.price, 0) AS DECIMAL DEFAULT 0)\n            );\n        END FOR;\n\n        SET outOrder.Total = ROUND(total, 2);\n        RETURN TRUE;\n    END;\nEND MODULE;",
+            "explanations": [
+              {
+                "line": 1,
+                "text": "Declares the broker schema namespace containing this transformation module."
+              },
+              {
+                "line": 3,
+                "text": "Defines the ESQL `Compute` module converting JSON input to XMLNSC output."
+              },
+              {
+                "line": 4,
+                "text": "Declares the `Main()` entry point returning `BOOLEAN`."
+              },
+              {
+                "line": 5,
+                "text": "Begins the function body."
+              },
+              {
+                "line": 6,
+                "text": "Copies `Properties` and transport headers (e.g., `MQMD` or `HTTPInputHeader`) to `OutputRoot`."
+              },
+              {
+                "line": 7,
+                "text": "Overrides `Properties.ContentType` to `'application/xml'` so HTTP/MQ consumers identify the XML payload."
+              },
+              {
+                "line": 9,
+                "text": "Declares placeholder `REFERENCE` `outOrder` (ESQL requires references to be initialized at declaration before `CREATE ... AS` rebinds them)."
+              },
+              {
+                "line": 10,
+                "text": "Declares placeholder `REFERENCE` `linesRef` for the `<Lines>` wrapper element."
+              },
+              {
+                "line": 11,
+                "text": "Declares placeholder `REFERENCE` `lineRef` for each `<Line>` element created inside the loop."
+              },
+              {
+                "line": 12,
+                "text": "Points cursor `inOrder` directly at the incoming `InputRoot.JSON.Data` root object."
+              },
+              {
+                "line": 13,
+                "text": "Initializes an exact `DECIMAL` accumulator `total` at `0` to avoid floating-point money drift."
+              },
+              {
+                "line": 15,
+                "text": "Creates the `XMLNSC` parser domain root at the end of `OutputRoot`."
+              },
+              {
+                "line": 16,
+                "text": "Creates the root `<Order>` XML element inside `OutputRoot.XMLNSC` and binds `outOrder` to it via `AS`."
+              },
+              {
+                "line": 18,
+                "text": "Writes XML attribute `id=\"...\"` on `<Order>`, falling back to `'UNKNOWN'` if `orderId` is missing."
+              },
+              {
+                "line": 19,
+                "text": "Creates child element `<Customer>` on `<Order>`, defaulting missing names to `'Guest'`."
+              },
+              {
+                "line": 21,
+                "text": "Appends `<Lines>` inside `<Order>` and binds `linesRef` to it for appending line-item children."
+              },
+              {
+                "line": 23,
+                "text": "Loops through every item object in the JSON array `items.Item[]` using cursor `item`."
+              },
+              {
+                "line": 24,
+                "text": "Creates a new `<Line>` child inside `<Lines>` and rebinds `lineRef` to that newly appended node."
+              },
+              {
+                "line": 25,
+                "text": "Writes child `<Sku>` from `item.sku` under the current `<Line>`."
+              },
+              {
+                "line": 26,
+                "text": "Writes child `<Qty>` from `item.qty` under the current `<Line>`."
+              },
+              {
+                "line": 27,
+                "text": "Writes child `<Price>` from `item.price` under the current `<Line>`."
+              },
+              {
+                "line": 29,
+                "endLine": 32,
+                "text": "Casts both `item.qty` and `item.price` cleanly to `DECIMAL` (defaulting `NULL`/invalid values to `0`), multiplies them, and adds the line subtotal to `total`."
+              },
+              {
+                "line": 33,
+                "text": "Closes the `FOR` loop over JSON order items."
+              },
+              {
+                "line": 35,
+                "text": "Rounds the final `DECIMAL` total to 2 decimal places and writes it into `<Total>`."
+              },
+              {
+                "line": 36,
+                "text": "Returns `TRUE` to emit the complete `XMLNSC` message downstream."
+              },
+              {
+                "line": 37,
+                "text": "Ends `Main()`."
+              },
+              {
+                "line": 38,
+                "text": "Ends the `Compute` module."
+              }
+            ]
           },
           {
             "type": "note",
@@ -448,7 +1270,54 @@
           {
             "type": "code",
             "language": "esql",
-            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        IF COALESCE(InputRoot.JSON.Data.email, '') = '' THEN\n            THROW USER EXCEPTION\n                MESSAGE 2951\n                VALUES('email is required');\n        END IF;\n\n        CALL CopyEntireMessage();\n        RETURN TRUE;\n    END;\nEND MODULE;"
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        IF COALESCE(InputRoot.JSON.Data.email, '') = '' THEN\n            THROW USER EXCEPTION\n                MESSAGE 2951\n                VALUES('email is required');\n        END IF;\n\n        CALL CopyEntireMessage();\n        RETURN TRUE;\n    END;\nEND MODULE;",
+            "explanations": [
+              {
+                "line": 1,
+                "text": "Declares the broker schema namespace containing the validation module."
+              },
+              {
+                "line": 3,
+                "text": "Defines the main `Compute` module performing input validation."
+              },
+              {
+                "line": 4,
+                "text": "Declares the `Main()` entry point returning `BOOLEAN`."
+              },
+              {
+                "line": 5,
+                "text": "Opens the `Main` function body."
+              },
+              {
+                "line": 6,
+                "text": "Safely checks whether `email` is missing (`NULL`) or empty string `''` by coercing `NULL` to `''` with `COALESCE`."
+              },
+              {
+                "line": 7,
+                "endLine": 9,
+                "text": "Raises a `USER EXCEPTION` with catalog number `2951` and text `'email is required'`, routing execution to the flow's `Catch` terminal."
+              },
+              {
+                "line": 10,
+                "text": "Ends the validation guard."
+              },
+              {
+                "line": 12,
+                "text": "Passes valid requests through untouched by copying headers and message body via `CopyEntireMessage()`."
+              },
+              {
+                "line": 13,
+                "text": "Returns `TRUE` to propagate the valid message downstream."
+              },
+              {
+                "line": 14,
+                "text": "Ends `Main()`."
+              },
+              {
+                "line": 15,
+                "text": "Ends the `Compute` module."
+              }
+            ]
           }
         ]
       },
@@ -467,7 +1336,85 @@
           {
             "type": "code",
             "language": "esql",
-            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <CatchComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        SET OutputRoot.Properties = InputRoot.Properties;\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE msg CHARACTER 'Unexpected error';\n        DECLARE e   REFERENCE TO InputExceptionList.*[1];\n\n        WHILE LASTMOVE(e) DO\n            IF e.Insert[1].Text IS NOT NULL THEN\n                SET msg = e.Insert[1].Text;\n            END IF;\n            MOVE e LASTCHILD;\n        END WHILE;\n\n        SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 400;\n        SET OutputRoot.JSON.Data.error = msg;\n\n        RETURN TRUE;\n    END;\nEND MODULE;"
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <CatchComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        SET OutputRoot.Properties = InputRoot.Properties;\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE msg CHARACTER 'Unexpected error';\n        DECLARE e   REFERENCE TO InputExceptionList.*[1];\n\n        WHILE LASTMOVE(e) DO\n            IF e.Insert[1].Text IS NOT NULL THEN\n                SET msg = e.Insert[1].Text;\n            END IF;\n            MOVE e LASTCHILD;\n        END WHILE;\n\n        SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 400;\n        SET OutputRoot.JSON.Data.error = msg;\n\n        RETURN TRUE;\n    END;\nEND MODULE;",
+            "explanations": [
+              {
+                "line": 1,
+                "text": "Declares the broker schema namespace containing the error-handling module."
+              },
+              {
+                "line": 3,
+                "text": "Defines the Catch `Compute` module wired from the `Catch` terminal to `HTTPReply`."
+              },
+              {
+                "line": 4,
+                "text": "Entry-point `Main()` function that formats the caught exception tree into JSON."
+              },
+              {
+                "line": 5,
+                "text": "Begins the `Main` function body."
+              },
+              {
+                "line": 6,
+                "text": "Copies `InputRoot.Properties` into `OutputRoot.Properties` so encoding and metadata remain intact."
+              },
+              {
+                "line": 7,
+                "text": "Attaches a `JSON` parser domain root to `OutputRoot`."
+              },
+              {
+                "line": 9,
+                "text": "Sets a safe fallback message `'Unexpected error'` in case the exception lacks detail text."
+              },
+              {
+                "line": 10,
+                "text": "Points `REFERENCE` `e` at the top-level exception child in `InputExceptionList.*[1]` (e.g., `RecoverableException` or `UserException`)."
+              },
+              {
+                "line": 12,
+                "text": "Traverses downward through nested exception nodes while each `LASTCHILD` move succeeds."
+              },
+              {
+                "line": 13,
+                "text": "Checks whether the current exception node carries an `Insert[1].Text` diagnostic parameter."
+              },
+              {
+                "line": 14,
+                "text": "Overwrites `msg` with this node's insert text so the deepest root cause wins at loop end."
+              },
+              {
+                "line": 15,
+                "text": "Closes the `IS NOT NULL` check."
+              },
+              {
+                "line": 16,
+                "text": "Descends one level deeper to the last child element of the current exception node."
+              },
+              {
+                "line": 17,
+                "text": "Ends the exception tree traversal loop."
+              },
+              {
+                "line": 19,
+                "text": "Instructs `HTTPReply` to respond with HTTP status `400 Bad Request` via `OutputLocalEnvironment`."
+              },
+              {
+                "line": 20,
+                "text": "Writes the extracted root error text into `OutputRoot.JSON.Data.error`."
+              },
+              {
+                "line": 22,
+                "text": "Returns `TRUE` to propagate the HTTP `400` status and JSON body to `HTTPReply`."
+              },
+              {
+                "line": 23,
+                "text": "Ends `Main()`."
+              },
+              {
+                "line": 24,
+                "text": "Ends the Catch `Compute` module."
+              }
+            ]
           },
           {
             "type": "note",
@@ -547,7 +1494,82 @@
           {
             "type": "code",
             "language": "esql",
-            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE id CHARACTER InputRoot.JSON.Data.customerId;\n\n        SET Environment.Variables.cust[] = PASSTHRU(\n            'SELECT NAME, STATUS FROM <TableName> WHERE CUST_ID = ?',\n            id\n        );\n\n        IF EXISTS(Environment.Variables.cust[]) THEN\n            SET OutputRoot.JSON.Data.name   = Environment.Variables.cust.NAME;\n            SET OutputRoot.JSON.Data.status = Environment.Variables.cust.STATUS;\n        ELSE\n            SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 404;\n            SET OutputRoot.JSON.Data.error = 'Customer not found';\n        END IF;\n\n        RETURN TRUE;\n    END;\nEND MODULE;"
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE id CHARACTER InputRoot.JSON.Data.customerId;\n\n        SET Environment.Variables.cust[] = PASSTHRU(\n            'SELECT NAME, STATUS FROM <TableName> WHERE CUST_ID = ?',\n            id\n        );\n\n        IF EXISTS(Environment.Variables.cust[]) THEN\n            SET OutputRoot.JSON.Data.name   = Environment.Variables.cust.NAME;\n            SET OutputRoot.JSON.Data.status = Environment.Variables.cust.STATUS;\n        ELSE\n            SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 404;\n            SET OutputRoot.JSON.Data.error = 'Customer not found';\n        END IF;\n\n        RETURN TRUE;\n    END;\nEND MODULE;",
+            "explanations": [
+              {
+                "line": 1,
+                "text": "Declares the broker schema namespace organizing this module."
+              },
+              {
+                "line": 3,
+                "text": "Defines the ESQL `Compute` module linked to the enrichment node."
+              },
+              {
+                "line": 4,
+                "text": "Declares `Main()`, which returns `BOOLEAN` to propagate `OutputRoot` and `OutputLocalEnvironment`."
+              },
+              {
+                "line": 5,
+                "text": "Begins the function body."
+              },
+              {
+                "line": 6,
+                "text": "Copies `Properties` and protocol headers (such as `HTTPInputHeader`) from `InputRoot` into `OutputRoot`."
+              },
+              {
+                "line": 7,
+                "text": "Creates the `JSON` domain root on `OutputRoot` for the response body."
+              },
+              {
+                "line": 9,
+                "text": "Reads `customerId` from the incoming JSON payload into a `CHARACTER` variable `id`."
+              },
+              {
+                "line": 11,
+                "endLine": 14,
+                "text": "Runs a parameterized `PASSTHRU` SQL query against `<DSN_Name>` (binding `id` to `?` to block SQL injection) and stores result rows in `Environment.Variables.cust[]`."
+              },
+              {
+                "line": 16,
+                "text": "Checks whether the database returned at least one matching customer row."
+              },
+              {
+                "line": 17,
+                "text": "Maps the matched database column `NAME` into `OutputRoot.JSON.Data.name`."
+              },
+              {
+                "line": 18,
+                "text": "Maps the matched database column `STATUS` into `OutputRoot.JSON.Data.status`."
+              },
+              {
+                "line": 19,
+                "text": "Handles the empty-result branch when no row matched `customerId`."
+              },
+              {
+                "line": 20,
+                "text": "Sets HTTP `404` on `OutputLocalEnvironment` so `HTTPReply` returns a `404 Not Found` status (requires `Compute mode` = `LocalEnvironment And Message`)."
+              },
+              {
+                "line": 21,
+                "text": "Populates the JSON error payload with `'Customer not found'`."
+              },
+              {
+                "line": 22,
+                "text": "Closes the `EXISTS(...)` branch."
+              },
+              {
+                "line": 24,
+                "text": "Returns `TRUE` to propagate both `OutputLocalEnvironment` and `OutputRoot` to `HTTPReply`."
+              },
+              {
+                "line": 25,
+                "text": "Closes the `Main` function."
+              },
+              {
+                "line": 26,
+                "text": "Ends the `Compute` module."
+              }
+            ]
           }
         ]
       },
@@ -617,7 +1639,77 @@
           {
             "type": "code",
             "language": "esql",
-            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        FOR rec AS InputRoot.JSON.Data.records.Item[] DO\n            SET OutputRoot.Properties = InputRoot.Properties;\n            CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n            SET OutputRoot.JSON.Data = rec;\n\n            IF rec.segment = 'VIP' THEN\n                PROPAGATE TO TERMINAL 'out1';\n            ELSE\n                PROPAGATE TO TERMINAL 'out';\n            END IF;\n        END FOR;\n\n        RETURN FALSE; -- already sent everything\n    END;\nEND MODULE;"
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        FOR rec AS InputRoot.JSON.Data.records.Item[] DO\n            SET OutputRoot.Properties = InputRoot.Properties;\n            CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n            SET OutputRoot.JSON.Data = rec;\n\n            IF rec.segment = 'VIP' THEN\n                PROPAGATE TO TERMINAL 'out1';\n            ELSE\n                PROPAGATE TO TERMINAL 'out';\n            END IF;\n        END FOR;\n\n        RETURN FALSE; -- already sent everything\n    END;\nEND MODULE;",
+            "explanations": [
+              {
+                "line": 1,
+                "text": "Declares the broker schema namespace containing this ESQL module."
+              },
+              {
+                "line": 3,
+                "text": "Defines the ESQL `Compute` module attached to the batch-splitting `Compute` node."
+              },
+              {
+                "line": 4,
+                "text": "Entry-point `Main()` function executed once for the incoming batch message."
+              },
+              {
+                "line": 5,
+                "text": "Opens the `Main` function block."
+              },
+              {
+                "line": 6,
+                "text": "Iterates over every element inside the `records` JSON array, binding `rec` as an implicit cursor to the current object."
+              },
+              {
+                "line": 7,
+                "text": "Copies `InputRoot.Properties` on every iteration because `PROPAGATE` deletes and resets `OutputRoot` afterward."
+              },
+              {
+                "line": 8,
+                "text": "Recreates the `JSON` domain root inside `OutputRoot` for each individual output message."
+              },
+              {
+                "line": 9,
+                "text": "Copies the current record's fields (`id`, `name`, `segment`) directly into `OutputRoot.JSON.Data`."
+              },
+              {
+                "line": 11,
+                "text": "Checks whether the current record belongs to the `'VIP'` segment."
+              },
+              {
+                "line": 12,
+                "text": "Immediately emits the constructed single-record message out of terminal `'out1'` and clears `OutputRoot`."
+              },
+              {
+                "line": 13,
+                "text": "Fallback branch for all non-`VIP` records."
+              },
+              {
+                "line": 14,
+                "text": "Immediately emits the message out of the standard `'out'` terminal and clears `OutputRoot`."
+              },
+              {
+                "line": 15,
+                "text": "Closes the routing `IF` statement."
+              },
+              {
+                "line": 16,
+                "text": "Advances `rec` to the next item in `records.Item[]` or exits when finished."
+              },
+              {
+                "line": 18,
+                "text": "Returns `FALSE` after the loop so ACE does not propagate an extra empty message after all records were sent."
+              },
+              {
+                "line": 19,
+                "text": "Ends the `Main` function body."
+              },
+              {
+                "line": 20,
+                "text": "Ends the `Compute` module block."
+              }
+            ]
           },
           {
             "type": "note",
@@ -647,10 +1739,11 @@
     ]
   },
   {
-    "id": "ace-mq/04-mask-card-number-and-reformat-dates",
+    "id": "nice-to-know/04-mask-card-number-and-reformat-dates",
     "order": 4,
-    "topic": "ACE & MQ",
-    "topicSlug": "ace-mq",
+    "topic": "Nice to know",
+    "topicSlug": "nice-to-know",
+    "domain": "ACE & MQ",
     "title": "Mask a Card Number and Reformat Dates",
     "steps": [
       {
@@ -680,7 +1773,88 @@
           {
             "type": "code",
             "language": "esql",
-            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        -- 1. Mask card number (keep first 6 and last 4 digits)\n        DECLARE card CHARACTER TRIM(COALESCE(InputRoot.JSON.Data.cardNumber, ''));\n        DECLARE n    INTEGER   LENGTH(card);\n\n        IF n > 10 THEN\n            SET OutputRoot.JSON.Data.maskedCard =\n                LEFT(card, 6) || REPLICATE('*', n - 10) || RIGHT(card, 4);\n        ELSE\n            SET OutputRoot.JSON.Data.maskedCard = REPLICATE('*', n);\n        END IF;\n\n        -- 2. Parse dd/MM/yyyy into DATE, then format as ISO yyyy-MM-dd\n        DECLARE d DATE CAST(InputRoot.JSON.Data.txnDate AS DATE FORMAT 'dd/MM/yyyy');\n        SET OutputRoot.JSON.Data.txnDate =\n            CAST(d AS CHARACTER FORMAT 'yyyy-MM-dd');\n\n        -- 3. Add ISO timestamp (''T'' escapes literal 'T' inside ESQL string)\n        SET OutputRoot.JSON.Data.processedAt =\n            CAST(CURRENT_TIMESTAMP AS CHARACTER FORMAT 'yyyy-MM-dd''T''HH:mm:ss');\n\n        RETURN TRUE;\n    END;\nEND MODULE;"
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        -- 1. Mask card number (keep first 6 and last 4 digits)\n        DECLARE card CHARACTER TRIM(COALESCE(InputRoot.JSON.Data.cardNumber, ''));\n        DECLARE n    INTEGER   LENGTH(card);\n\n        IF n > 10 THEN\n            SET OutputRoot.JSON.Data.maskedCard =\n                LEFT(card, 6) || REPLICATE('*', n - 10) || RIGHT(card, 4);\n        ELSE\n            SET OutputRoot.JSON.Data.maskedCard = REPLICATE('*', n);\n        END IF;\n\n        -- 2. Parse dd/MM/yyyy into DATE, then format as ISO yyyy-MM-dd\n        DECLARE d DATE CAST(InputRoot.JSON.Data.txnDate AS DATE FORMAT 'dd/MM/yyyy');\n        SET OutputRoot.JSON.Data.txnDate =\n            CAST(d AS CHARACTER FORMAT 'yyyy-MM-dd');\n\n        -- 3. Add ISO timestamp (''T'' escapes literal 'T' inside ESQL string)\n        SET OutputRoot.JSON.Data.processedAt =\n            CAST(CURRENT_TIMESTAMP AS CHARACTER FORMAT 'yyyy-MM-dd''T''HH:mm:ss');\n\n        RETURN TRUE;\n    END;\nEND MODULE;",
+            "explanations": [
+              {
+                "line": 1,
+                "text": "Declares the broker schema namespace containing this sanitization module."
+              },
+              {
+                "line": 3,
+                "text": "Defines the ESQL `Compute` module handling PCI card masking and date formatting."
+              },
+              {
+                "line": 4,
+                "text": "Declares the `Main()` entry point returning `BOOLEAN`."
+              },
+              {
+                "line": 5,
+                "text": "Begins the function body."
+              },
+              {
+                "line": 6,
+                "text": "Copies `Properties` and transport headers to `OutputRoot`."
+              },
+              {
+                "line": 7,
+                "text": "Attaches a `JSON` parser domain root to `OutputRoot`."
+              },
+              {
+                "line": 10,
+                "text": "Reads `cardNumber` safely via `COALESCE(..., '')` and trims leading/trailing whitespace."
+              },
+              {
+                "line": 11,
+                "text": "Stores the trimmed card length `n` so the masking math runs cleanly."
+              },
+              {
+                "line": 13,
+                "text": "Guards `n > 10` so subtracting `10` (6 prefix + 4 suffix digits) never passes a negative count to `REPLICATE`."
+              },
+              {
+                "line": 14,
+                "endLine": 15,
+                "text": "Keeps the first 6 BIN digits and last 4 digits while replacing the `n - 10` middle characters with `'*'`."
+              },
+              {
+                "line": 16,
+                "text": "Fallback branch for short or invalid strings of 10 characters or fewer."
+              },
+              {
+                "line": 17,
+                "text": "Masks all `n` characters with `'*'` rather than exposing partial digits or raising a negative repeat error."
+              },
+              {
+                "line": 18,
+                "text": "Closes the masking conditional block."
+              },
+              {
+                "line": 21,
+                "text": "Parses the incoming `dd/MM/yyyy` string into a native ESQL `DATE` value `d`."
+              },
+              {
+                "line": 22,
+                "endLine": 23,
+                "text": "Formats the parsed `DATE` `d` back into ISO-8601 `yyyy-MM-dd` text for `OutputRoot.JSON.Data.txnDate`."
+              },
+              {
+                "line": 26,
+                "endLine": 27,
+                "text": "Formats `CURRENT_TIMESTAMP` into an ISO-like timestamp string, doubling quotes (`''T''`) to emit a literal `'T'`."
+              },
+              {
+                "line": 29,
+                "text": "Returns `TRUE` to propagate the masked JSON payload downstream."
+              },
+              {
+                "line": 30,
+                "text": "Ends `Main()`."
+              },
+              {
+                "line": 31,
+                "text": "Ends the `Compute` module."
+              }
+            ]
           },
           {
             "type": "note",
@@ -703,10 +1877,11 @@
     ]
   },
   {
-    "id": "ace-mq/03-total-and-aggregate-paid-transactions",
+    "id": "nice-to-know/03-total-and-aggregate-paid-transactions",
     "order": 3,
-    "topic": "ACE & MQ",
-    "topicSlug": "ace-mq",
+    "topic": "Nice to know",
+    "topicSlug": "nice-to-know",
+    "domain": "ACE & MQ",
     "title": "Total and Aggregate Paid Transactions",
     "steps": [
       {
@@ -742,7 +1917,121 @@
           {
             "type": "code",
             "language": "esql",
-            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE total  DECIMAL 0;\n        DECLARE maxAmt DECIMAL 0;\n        DECLARE cnt    INTEGER 0;\n        DECLARE amt    DECIMAL 0;\n        DECLARE t      REFERENCE TO InputRoot.JSON.Data.items.Item[1];\n\n        WHILE LASTMOVE(t) DO\n            SET cnt = cnt + 1;\n            SET amt = CAST(COALESCE(t.amount, 0) AS DECIMAL DEFAULT 0);\n\n            IF t.status = 'PAID' THEN\n                SET total = total + amt;\n            END IF;\n\n            IF amt > maxAmt THEN\n                SET maxAmt = amt;\n            END IF;\n\n            MOVE t NEXTSIBLING;\n        END WHILE;\n\n        SET OutputRoot.JSON.Data.count     = cnt;\n        SET OutputRoot.JSON.Data.paidTotal = ROUND(total, 2);\n        SET OutputRoot.JSON.Data.maxAmount = ROUND(maxAmt, 2);\n\n        RETURN TRUE;\n    END;\nEND MODULE;"
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE total  DECIMAL 0;\n        DECLARE maxAmt DECIMAL 0;\n        DECLARE cnt    INTEGER 0;\n        DECLARE amt    DECIMAL 0;\n        DECLARE t      REFERENCE TO InputRoot.JSON.Data.items.Item[1];\n\n        WHILE LASTMOVE(t) DO\n            SET cnt = cnt + 1;\n            SET amt = CAST(COALESCE(t.amount, 0) AS DECIMAL DEFAULT 0);\n\n            IF t.status = 'PAID' THEN\n                SET total = total + amt;\n            END IF;\n\n            IF amt > maxAmt THEN\n                SET maxAmt = amt;\n            END IF;\n\n            MOVE t NEXTSIBLING;\n        END WHILE;\n\n        SET OutputRoot.JSON.Data.count     = cnt;\n        SET OutputRoot.JSON.Data.paidTotal = ROUND(total, 2);\n        SET OutputRoot.JSON.Data.maxAmount = ROUND(maxAmt, 2);\n\n        RETURN TRUE;\n    END;\nEND MODULE;",
+            "explanations": [
+              {
+                "line": 1,
+                "text": "Declares the broker schema namespace containing this aggregation module."
+              },
+              {
+                "line": 3,
+                "text": "Defines the ESQL `Compute` module attached to the aggregation node."
+              },
+              {
+                "line": 4,
+                "text": "Declares the `Main()` entry point returning `BOOLEAN`."
+              },
+              {
+                "line": 5,
+                "text": "Begins the function body."
+              },
+              {
+                "line": 6,
+                "text": "Copies `Properties` and incoming transport headers into `OutputRoot`."
+              },
+              {
+                "line": 7,
+                "text": "Creates a `JSON` parser domain root on `OutputRoot` for the summary payload."
+              },
+              {
+                "line": 9,
+                "text": "Declares `DECIMAL` accumulator `total` at `0` so currency summation never suffers binary float drift."
+              },
+              {
+                "line": 10,
+                "text": "Declares `DECIMAL` tracker `maxAmt` starting at `0`."
+              },
+              {
+                "line": 11,
+                "text": "Declares integer item counter `cnt` starting at `0`."
+              },
+              {
+                "line": 12,
+                "text": "Declares per-item `DECIMAL` scratch variable `amt` starting at `0`."
+              },
+              {
+                "line": 13,
+                "text": "Initializes cursor `REFERENCE` `t` on the first object inside `InputRoot.JSON.Data.items`."
+              },
+              {
+                "line": 15,
+                "text": "Loops while `t` points to a valid `Item` element in the JSON array (`LASTMOVE(t)` is `TRUE`)."
+              },
+              {
+                "line": 16,
+                "text": "Increments total transaction count `cnt` regardless of payment status."
+              },
+              {
+                "line": 17,
+                "text": "Safely casts `t.amount` to `DECIMAL` (defaulting `NULL` or invalid input to `0`)."
+              },
+              {
+                "line": 19,
+                "text": "Filters for transactions whose `status` equals `'PAID'`."
+              },
+              {
+                "line": 20,
+                "text": "Adds the transaction amount `amt` into the `PAID`-only `total` accumulator."
+              },
+              {
+                "line": 21,
+                "text": "Ends the `'PAID'` filter branch."
+              },
+              {
+                "line": 23,
+                "text": "Compares the current transaction `amt` against the running maximum `maxAmt`."
+              },
+              {
+                "line": 24,
+                "text": "Updates `maxAmt` whenever the current transaction exceeds it."
+              },
+              {
+                "line": 25,
+                "text": "Ends the maximum-value comparison."
+              },
+              {
+                "line": 27,
+                "text": "Moves cursor `t` to the next `Item` sibling in the JSON array."
+              },
+              {
+                "line": 28,
+                "text": "Ends the `WHILE` traversal loop."
+              },
+              {
+                "line": 30,
+                "text": "Writes total processed item count into `OutputRoot.JSON.Data.count`."
+              },
+              {
+                "line": 31,
+                "text": "Rounds accumulated `paidTotal` to 2 decimal places and writes it to JSON."
+              },
+              {
+                "line": 32,
+                "text": "Rounds `maxAmount` to 2 decimal places and writes it to JSON."
+              },
+              {
+                "line": 34,
+                "text": "Returns `TRUE` to propagate the JSON summary response downstream."
+              },
+              {
+                "line": 35,
+                "text": "Ends `Main()`."
+              },
+              {
+                "line": 36,
+                "text": "Ends the `Compute` module."
+              }
+            ]
           },
           {
             "type": "note",
@@ -804,7 +2093,94 @@
           {
             "type": "code",
             "language": "esql",
-            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        SET OutputRoot.Properties = InputRoot.Properties;\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE o REFERENCE TO InputRoot.XMLNSC.Order;\n        SET OutputRoot.JSON.Data.orderId  = o.(XMLNSC.Attribute)id;\n        SET OutputRoot.JSON.Data.customer = o.Customer;\n\n        CREATE FIELD OutputRoot.JSON.Data.items\n            IDENTITY (JSON.Array)items;\n\n        DECLARE i INTEGER 1;\n        DECLARE r REFERENCE TO o.Item[1];\n\n        WHILE LASTMOVE(r) DO\n            SET OutputRoot.JSON.Data.items.Item[i].sku = r.Sku;\n            SET OutputRoot.JSON.Data.items.Item[i].qty = CAST(r.Qty AS INTEGER);\n            SET i = i + 1;\n            MOVE r NEXTSIBLING REPEAT TYPE NAME;\n        END WHILE;\n\n        RETURN TRUE;\n    END;\nEND MODULE;"
+            "code": "BROKER SCHEMA <SchemaName>\n\nCREATE COMPUTE MODULE <ComputeModuleName>\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        SET OutputRoot.Properties = InputRoot.Properties;\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE o REFERENCE TO InputRoot.XMLNSC.Order;\n        SET OutputRoot.JSON.Data.orderId  = o.(XMLNSC.Attribute)id;\n        SET OutputRoot.JSON.Data.customer = o.Customer;\n\n        CREATE FIELD OutputRoot.JSON.Data.items\n            IDENTITY (JSON.Array)items;\n\n        DECLARE i INTEGER 1;\n        DECLARE r REFERENCE TO o.Item[1];\n\n        WHILE LASTMOVE(r) DO\n            SET OutputRoot.JSON.Data.items.Item[i].sku = r.Sku;\n            SET OutputRoot.JSON.Data.items.Item[i].qty = CAST(r.Qty AS INTEGER);\n            SET i = i + 1;\n            MOVE r NEXTSIBLING REPEAT TYPE NAME;\n        END WHILE;\n\n        RETURN TRUE;\n    END;\nEND MODULE;",
+            "explanations": [
+              {
+                "line": 1,
+                "text": "Declares the broker schema namespace that organizes this ESQL file inside the ACE application."
+              },
+              {
+                "line": 3,
+                "text": "Defines the ESQL `Compute` module bound to the flow's `Compute` node."
+              },
+              {
+                "line": 4,
+                "text": "Declares the `Main` entry-point function returning `BOOLEAN` to control whether `OutputRoot` propagates downstream."
+              },
+              {
+                "line": 5,
+                "text": "Begins the executable body of `Main()`."
+              },
+              {
+                "line": 6,
+                "text": "Copies message metadata (CCSID, Encoding, ContentType) from `InputRoot.Properties` into `OutputRoot.Properties`."
+              },
+              {
+                "line": 7,
+                "text": "Appends a `JSON` parser domain root at the end of `OutputRoot` so ACE serializes `OutputRoot.JSON.Data` as JSON."
+              },
+              {
+                "line": 9,
+                "text": "Binds a cursor `REFERENCE` `o` to `InputRoot.XMLNSC.Order` to avoid repeating long path lookups."
+              },
+              {
+                "line": 10,
+                "text": "Reads XML attribute `id` from `<Order id=\"...\">` using `(XMLNSC.Attribute)` and writes it to `orderId`."
+              },
+              {
+                "line": 11,
+                "text": "Copies the `<Customer>` child element text value into `OutputRoot.JSON.Data.customer`."
+              },
+              {
+                "line": 13,
+                "endLine": 14,
+                "text": "Uses `IDENTITY (JSON.Array)items` so `items` always serializes as a JSON `[...]` array even with zero or one element."
+              },
+              {
+                "line": 16,
+                "text": "Initializes a `1`-based counter `i` because ESQL arrays and lists start at index `1`."
+              },
+              {
+                "line": 17,
+                "text": "Moves a second `REFERENCE` cursor `r` onto the first `<Item>` child element inside `<Order>`."
+              },
+              {
+                "line": 19,
+                "text": "Loops while the previous cursor move succeeded (`LASTMOVE(r)` returns `TRUE`)."
+              },
+              {
+                "line": 20,
+                "text": "Copies the current item's `<Sku>` value to `items.Item[i].sku`."
+              },
+              {
+                "line": 21,
+                "text": "Casts `<Qty>` text to `INTEGER` so JSON outputs a numeric `2` instead of a quoted string `\"2\"`."
+              },
+              {
+                "line": 22,
+                "text": "Increments the output JSON array index `i` by `1`."
+              },
+              {
+                "line": 23,
+                "text": "Advances `r` strictly to the next sibling element sharing the same name and type (`Item`)."
+              },
+              {
+                "line": 24,
+                "text": "Ends the `WHILE` iteration loop."
+              },
+              {
+                "line": 26,
+                "text": "Returns `TRUE` so ACE propagates the constructed `OutputRoot` JSON tree to the `Out` terminal."
+              },
+              {
+                "line": 27,
+                "text": "Ends the `Main` function body."
+              },
+              {
+                "line": 28,
+                "text": "Ends the `Compute` module block."
+              }
+            ]
           },
           {
             "type": "note",

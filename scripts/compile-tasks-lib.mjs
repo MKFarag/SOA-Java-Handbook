@@ -533,7 +533,8 @@ export function buildTopicIndex(topics, aliasesByTopicId) {
 export function matchStepToTopics(stepText, taskPart, topicIndex) {
   const cleanText = String(stepText || '').trim();
   if (!cleanText) return [];
-  const allowedParts = new Set(Array.isArray(taskPart) ? taskPart : [taskPart]);
+  const allowedParts =
+    taskPart == null ? null : new Set(Array.isArray(taskPart) ? taskPart : [taskPart]);
 
   const codeSpans = [];
   const codeRegex = /`([^`\n]+)`/g;
@@ -573,8 +574,8 @@ export function matchStepToTopics(stepText, taskPart, topicIndex) {
 
   for (const entry of topicIndex) {
     let bestScore = 0;
-    const isSameDomain = allowedParts.has(entry.part);
-    const domainAdjust = isSameDomain ? 18 : -25;
+    const domainAdjust =
+      allowedParts === null ? 0 : allowedParts.has(entry.part) ? 18 : -25;
 
     let matchedCommandFlag = false;
     for (const pair of entry.commandFlagPairs) {
@@ -715,6 +716,15 @@ function normalizeCodeLanguage(rawInfo) {
   return cleaned.split(/\s+/)[0];
 }
 
+export const EXTRA_TASK_SECTIONS = [
+  {
+    part: null,
+    label: 'Nice to know',
+    shortLabel: 'Nice to know',
+    slug: 'nice-to-know'
+  }
+];
+
 /**
  * Parse numbered steps and optional ordered rich blocks (code, image, note)
  * from the markdown task body.
@@ -727,6 +737,59 @@ export function parseRichSteps(markdownBody, { taskDirPath, tasksRoot, taskLabel
   let inCodeFence = null;
   let currentNote = null;
   let hasStartedBlocks = false;
+
+  const finalizeCodeFence = (fence) => {
+    if (!currentStep) return;
+
+    if (fence.language === 'explain') {
+      const prevBlock = currentStep.blocks[currentStep.blocks.length - 1];
+      if (!prevBlock || prevBlock.type !== 'code') {
+        throw new Error(
+          `Orphan \`\`\`explain block in ${taskLabel || 'task'} step ${currentStep.number}: must immediately follow a code block`
+        );
+      }
+      const totalLines = prevBlock.code.trim().split('\n').length;
+      const explanations = [];
+      for (const rawExpLine of fence.lines) {
+        const trimmed = rawExpLine.trim();
+        if (!trimmed) continue;
+        const expMatch = trimmed.match(/^(\d+)(?:\s*-\s*(\d+))?\s*:\s*(.+)$/);
+        if (!expMatch) {
+          throw new Error(
+            `Malformed \`\`\`explain line in ${taskLabel || 'task'} step ${currentStep.number}: "${trimmed}". Expected "<line>: <text>" or "<start>-<end>: <text>".`
+          );
+        }
+        const line = parseInt(expMatch[1], 10);
+        const parsedEnd = expMatch[2] ? parseInt(expMatch[2], 10) : undefined;
+        const text = expMatch[3].trim();
+        if (line < 1 || line > totalLines) {
+          throw new Error(
+            `Out-of-range \`\`\`explain line ${line} (code has ${totalLines} lines) in ${taskLabel || 'task'} step ${currentStep.number}`
+          );
+        }
+        if (parsedEnd !== undefined && (parsedEnd < line || parsedEnd > totalLines)) {
+          throw new Error(
+            `Out-of-range \`\`\`explain range ${line}-${parsedEnd} (code has ${totalLines} lines) in ${taskLabel || 'task'} step ${currentStep.number}`
+          );
+        }
+        explanations.push({
+          line,
+          ...(parsedEnd !== undefined && parsedEnd !== line ? { endLine: parsedEnd } : {}),
+          text
+        });
+      }
+      if (explanations.length > 0) {
+        prevBlock.explanations = explanations;
+      }
+      return;
+    }
+
+    currentStep.blocks.push({
+      type: 'code',
+      language: fence.language,
+      code: fence.lines.join('\n')
+    });
+  };
 
   const flushNote = () => {
     if (currentNote && currentStep) {
@@ -761,13 +824,7 @@ export function parseRichSteps(markdownBody, { taskDirPath, tasksRoot, taskLabel
         new RegExp(`^\\s*${inCodeFence.fenceChar}{${inCodeFence.fenceLen},}\\s*$`)
       );
       if (closeMatch) {
-        if (currentStep) {
-          currentStep.blocks.push({
-            type: 'code',
-            language: inCodeFence.language,
-            code: inCodeFence.lines.join('\n')
-          });
-        }
+        finalizeCodeFence(inCodeFence);
         inCodeFence = null;
       } else {
         inCodeFence.lines.push(stripLeadingIndent(line, inCodeFence.indentLen));
@@ -880,12 +937,8 @@ export function parseRichSteps(markdownBody, { taskDirPath, tasksRoot, taskLabel
   }
 
   // Close unclosed fence gracefully if needed
-  if (inCodeFence && currentStep) {
-    currentStep.blocks.push({
-      type: 'code',
-      language: inCodeFence.language,
-      code: inCodeFence.lines.join('\n')
-    });
+  if (inCodeFence) {
+    finalizeCodeFence(inCodeFence);
   }
 
   flushStep();
@@ -904,7 +957,10 @@ export function parseNumberedSteps(markdownBody) {
  */
 export function compileAllTasks(repoRoot = process.cwd()) {
   const { mainSections, aliasesByTopicId } = loadTopNavAndAliases(repoRoot);
-  const taskSections = mainSections.filter(sec => sec.part !== 'Part 6: ESQL');
+  const taskSections = [
+    ...mainSections.filter(sec => sec.part !== 'Part 6: ESQL'),
+    ...EXTRA_TASK_SECTIONS
+  ];
 
   const labelToSection = new Map();
   const slugToSection = new Map();
@@ -999,10 +1055,32 @@ export function compileAllTasks(repoRoot = process.cwd()) {
           throw new Error(`No numbered steps found in ${topicSlug}/${file}`);
         }
 
+        const linkDomainLabel =
+          typeof data.linkDomain === 'string' && data.linkDomain.trim()
+            ? data.linkDomain.trim()
+            : typeof data.domain === 'string' && data.domain.trim()
+            ? data.domain.trim()
+            : '';
+        let domainSection = null;
+        let domainPart = matchedSection.part;
+        if (linkDomainLabel) {
+          domainSection = labelToSection.get(linkDomainLabel);
+          if (!domainSection || !domainSection.part) {
+            const allowedDomains = taskSections
+              .filter(s => s.part)
+              .map(s => s.label)
+              .join(', ');
+            throw new Error(
+              `Invalid linkDomain "${linkDomainLabel}" in ${topicSlug}/${file}. Allowed domains: ${allowedDomains}`
+            );
+          }
+          domainPart = domainSection.part;
+        }
+
         const matchParts =
-          matchedSection.part === 'Part 5: ACE & MQ'
+          domainPart === 'Part 5: ACE & MQ'
             ? ['Part 5: ACE & MQ', 'Part 6: ESQL']
-            : matchedSection.part;
+            : domainPart;
 
         const steps = parsedSteps.map(step => ({
           ...(typeof step.number === 'number' ? { number: step.number } : {}),
@@ -1017,6 +1095,7 @@ export function compileAllTasks(repoRoot = process.cwd()) {
           order,
           topic: matchedSection.label,
           topicSlug: matchedSection.slug,
+          ...(domainSection ? { domain: domainSection.label } : {}),
           title,
           ...(reference ? { reference } : {}),
           steps

@@ -217,8 +217,14 @@ export interface TaskStepLink {
   part: PartType;
 }
 
+export interface CodeLineExplanation {
+  line: number;
+  endLine?: number;
+  text: string;
+}
+
 export type TaskStepBlock =
-  | { type: 'code'; language: string; code: string }
+  | { type: 'code'; language: string; code: string; explanations?: CodeLineExplanation[] }
   | { type: 'image'; src: string; alt: string }
   | { type: 'note'; text: string };
 
@@ -235,6 +241,7 @@ export interface TaskLogEntry {
   order: number;
   topic: string;
   topicSlug: string;
+  domain?: string;
   title: string;
   reference?: string;
   steps: TaskStep[];

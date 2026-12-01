@@ -110,7 +110,7 @@ export const Header: React.FC<HeaderProps> = ({
     <header className="fixed top-0 inset-x-0 z-40 w-full border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/95 dark:bg-[#141416]/95 backdrop-blur-md transition-colors shadow-xs">
       
       {/* Top Primary Bar */}
-      <div className="w-full px-2.5 sm:px-5 lg:px-6 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-4">
+      <div className="w-full px-2.5 sm:px-4 xl:px-6 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-2.5 xl:gap-4">
         
         {/* Left Section: Controls + Brand */}
         <div className="flex items-center gap-1.5 sm:gap-3 min-w-0 shrink">
@@ -154,13 +154,13 @@ export const Header: React.FC<HeaderProps> = ({
           className="hidden lg:flex items-center p-1 rounded-xl bg-zinc-100/90 dark:bg-zinc-800/70 border border-zinc-200/70 dark:border-zinc-700/60 min-w-0 overflow-x-auto no-scrollbar"
         >
           {MAIN_SECTIONS.map((sec) => {
-            const isSelected = selectedPart === sec.part;
+            const isSelected = !isTasksActive && selectedPart === sec.part;
             return (
               <button
                 key={sec.part}
                 type="button"
                 onClick={() => onSelectPart(sec.part)}
-                className={`px-2 xl:px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`px-1.5 xl:px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   isSelected
                     ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 font-semibold shadow-xs'
                     : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200/50 dark:hover:bg-zinc-700/40'
@@ -171,9 +171,30 @@ export const Header: React.FC<HeaderProps> = ({
               </button>
             );
           })}
+
+          <span
+            aria-hidden="true"
+            className="h-4 w-px bg-zinc-300 dark:bg-zinc-600/80 mx-1 shrink-0"
+          />
+
+          <button
+            type="button"
+            onClick={onOpenTasks}
+            aria-current={isTasksActive ? 'page' : undefined}
+            title="Open Task Log"
+            data-nav-tasks="desktop"
+            className={`px-2 xl:px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 border ${
+              isTasksActive
+                ? 'bg-teal-600 dark:bg-teal-400 text-white dark:text-zinc-950 border-teal-600 dark:border-teal-400 font-bold shadow-xs'
+                : 'border-teal-500/30 bg-teal-500/10 dark:bg-teal-400/10 text-teal-700 dark:text-teal-300 hover:bg-teal-500/20 dark:hover:bg-teal-400/20 font-semibold'
+            }`}
+          >
+            <ClipboardList className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Tasks</span>
+          </button>
         </nav>
 
-        {/* Right Section: Global Search, Task Log, Cloud Sync, Appearance, Profile */}
+        {/* Right Section: Global Search, Cloud Sync, Appearance, Profile */}
         <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           
           {/* Global Search Button */}
@@ -190,23 +211,6 @@ export const Header: React.FC<HeaderProps> = ({
             <kbd className="hidden sm:inline-block px-1.5 py-0.5 rounded text-[10px] font-mono bg-zinc-200/80 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 shrink-0">
               Ctrl K
             </kbd>
-          </button>
-
-          {/* Task Log Icon Button */}
-          <button
-            type="button"
-            onClick={onOpenTasks}
-            className={`p-1.5 sm:p-2 rounded-xl transition-colors cursor-pointer border ${
-              isTasksActive
-                ? 'tasklog-chip-active shadow-2xs'
-                : 'border-transparent text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:border-zinc-200 dark:hover:border-zinc-700/80'
-            }`}
-            title="Task Log"
-            aria-label="Task Log"
-          >
-            <ClipboardList
-              className={`w-4 h-4 ${isTasksActive ? 'tasklog-accent-text' : 'tasklog-accent-text opacity-85'}`}
-            />
           </button>
 
           {/* Cloud Sync Status Indicator */}
@@ -292,8 +296,29 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Mobile & Tablet Horizontal Section Tabs Strip (Visible below lg breakpoint) */}
       <div className="lg:hidden flex items-center px-3 py-1.5 border-t border-zinc-200/60 dark:border-zinc-800/60 overflow-x-auto no-scrollbar gap-1.5 bg-zinc-50/50 dark:bg-[#18181b]/50">
+        <button
+          type="button"
+          onClick={onOpenTasks}
+          aria-current={isTasksActive ? 'page' : undefined}
+          title="Open Task Log"
+          data-nav-tasks="mobile-strip"
+          className={`px-3 py-1 rounded-lg text-xs whitespace-nowrap shrink-0 transition-all cursor-pointer inline-flex items-center gap-1.5 border ${
+            isTasksActive
+              ? 'bg-teal-600 dark:bg-teal-400 text-white dark:text-zinc-950 border-teal-600 dark:border-teal-400 font-bold shadow-xs'
+              : 'border-teal-500/30 bg-teal-500/10 dark:bg-teal-400/10 text-teal-700 dark:text-teal-300 hover:bg-teal-500/20 dark:hover:bg-teal-400/20 font-semibold'
+          }`}
+        >
+          <ClipboardList className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          <span>Tasks</span>
+        </button>
+
+        <span
+          aria-hidden="true"
+          className="h-4 w-px bg-zinc-300 dark:bg-zinc-700 shrink-0"
+        />
+
         {MAIN_SECTIONS.map((sec) => {
-          const isSelected = selectedPart === sec.part;
+          const isSelected = !isTasksActive && selectedPart === sec.part;
           return (
             <button
               key={sec.part}
