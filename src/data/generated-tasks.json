@@ -148,7 +148,7 @@
           },
           {
             "type": "note",
-            "text": "To read from and write to the database, see the related handbook sections."
+            "text": "To read from and write to the database, see the related handbook sections: Part 6: ESQL > Advanced > Database Access: PASSTHRU, Parameters & Setup (using parameterized `PASSTHRU` for `SELECT`, `INSERT`, `UPDATE`, and `DELETE`, plus `Transaction` mode) and Part 5: ACE & MQ > Database Connectivity (SQL Server, ODBC & JDBC) > Configure Database Credentials, Verify with mqsicvp, and Query SQL Server (binding credentials with `mqsisetdbparms`, verifying with `mqsicvp`, and querying SQL Server from a `Compute` node)."
           }
         ]
       }

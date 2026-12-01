@@ -46,4 +46,4 @@ title: Connect and Test the Database (SQL Server with ACE through an ODBC DSN)
 16. Click Finish, then Test Data Source, and confirm that you see TESTS COMPLETED SUCCESSFULLY!
 17. In ACE, enter the DSN name in the Compute node properties.
     ![DSN in the Compute node properties](./images/15-connect-and-test-the-database-sql-server-with-ace-through-an-odbc-dsn-step-17.png)
-    > Note: To read from and write to the database, see the related handbook sections.
+    > Note: To read from and write to the database, see the related handbook sections: Part 6: ESQL > Advanced > Database Access: PASSTHRU, Parameters & Setup (using parameterized `PASSTHRU` for `SELECT`, `INSERT`, `UPDATE`, and `DELETE`, plus `Transaction` mode) and Part 5: ACE & MQ > Database Connectivity (SQL Server, ODBC & JDBC) > Configure Database Credentials, Verify with mqsicvp, and Query SQL Server (binding credentials with `mqsisetdbparms`, verifying with `mqsicvp`, and querying SQL Server from a `Compute` node).
