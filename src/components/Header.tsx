@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import {
   Search,
   Cloud,
@@ -10,7 +10,10 @@ import {
   PanelLeft,
   Sun,
   Moon,
-  ClipboardList
+  ClipboardList,
+  ZoomIn,
+  ZoomOut,
+  RotateCcw
 } from 'lucide-react';
 import { Logo } from './Logo';
 import { PersonalUtilitiesMenu } from './PersonalUtilitiesMenu';
@@ -45,6 +48,7 @@ interface HeaderProps {
   onToggleTheme: () => void;
   fontScale: number;
   onChangeFontScale: (delta: number) => void;
+  onResetFontScale: () => void;
   currentStudent: StudentProfile | null;
   unreadBroadcastsCount: number;
   isCertificateUnlocked: boolean;
@@ -79,6 +83,7 @@ export const Header: React.FC<HeaderProps> = ({
   onToggleTheme,
   fontScale,
   onChangeFontScale,
+  onResetFontScale,
   currentStudent,
   unreadBroadcastsCount,
   isCertificateUnlocked,
@@ -88,6 +93,28 @@ export const Header: React.FC<HeaderProps> = ({
   // Hidden 5-tap counter on logo to open secret Admin Dashboard
   const logoTapsRef = useRef(0);
   const resetTapsTimerRef = useRef<number | null>(null);
+  const [isZoomPopoverOpen, setIsZoomPopoverOpen] = useState(false);
+  const zoomPopoverRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isZoomPopoverOpen) return;
+    const handlePointerDown = (e: MouseEvent) => {
+      if (zoomPopoverRef.current && !zoomPopoverRef.current.contains(e.target as Node)) {
+        setIsZoomPopoverOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsZoomPopoverOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isZoomPopoverOpen]);
 
   const handleLogoClick = () => {
     logoTapsRef.current += 1;
@@ -194,24 +221,94 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
         </nav>
 
-        {/* Right Section: Global Search, Cloud Sync, Appearance, Profile */}
+        {/* Right Section: Global Search, Font Zoom, Cloud Sync, Appearance, Profile */}
         <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           
-          {/* Global Search Button */}
+          {/* Global Search Button (Modern Command Palette Trigger) */}
           <button
             type="button"
             onClick={onOpenSearch}
-            className="flex items-center justify-between px-2 sm:px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#1e1e22] hover:border-sky-500/50 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 text-xs transition-all shadow-2xs cursor-pointer min-w-[32px] sm:min-w-[130px] lg:min-w-[130px] xl:min-w-[155px]"
-            title="Search documentation (Ctrl+K)"
+            className="group relative flex items-center justify-start gap-2 px-1.5 min-[420px]:px-3 py-1 rounded-xl border border-sky-500/35 dark:border-sky-400/30 bg-gradient-to-r from-sky-500/[0.08] via-blue-500/[0.06] to-indigo-500/[0.08] dark:from-sky-500/15 dark:via-blue-500/10 dark:to-indigo-500/15 hover:border-sky-500/70 dark:hover:border-sky-400/70 hover:shadow-[0_0_20px_-4px_rgba(56,189,248,0.45)] text-zinc-700 dark:text-zinc-100 text-xs transition-all cursor-pointer shrink-0 sm:min-w-[140px] lg:min-w-[145px] xl:min-w-[175px]"
+            title="Search documentation"
+            aria-label="Search documentation"
           >
-            <div className="flex items-center gap-2 truncate">
-              <Search className="w-3.5 h-3.5 text-sky-500 shrink-0" />
-              <span className="hidden sm:inline text-xs truncate">Search topics...</span>
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="w-6 h-6 sm:w-5 sm:h-5 rounded-lg bg-gradient-to-tr from-sky-500 to-blue-600 text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform shrink-0">
+                <Search className="w-3.5 h-3.5" />
+              </span>
+              <span className="hidden min-[420px]:inline text-xs font-medium text-zinc-700 dark:text-zinc-200 truncate">
+                Search docs...
+              </span>
             </div>
-            <kbd className="hidden sm:inline-block px-1.5 py-0.5 rounded text-[10px] font-mono bg-zinc-200/80 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 shrink-0">
-              Ctrl K
-            </kbd>
           </button>
+
+          {/* Reading Font Zoom Trigger & Popover */}
+          <div className="relative hidden min-[400px]:flex shrink-0" ref={zoomPopoverRef}>
+            <button
+              type="button"
+              onClick={() => setIsZoomPopoverOpen(prev => !prev)}
+              aria-expanded={isZoomPopoverOpen}
+              aria-label="Adjust reading font size"
+              title={`Reading font size: ${fontScale}%`}
+              className={`relative px-2 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer border flex items-center gap-1 ${
+                isZoomPopoverOpen || fontScale !== 100
+                  ? 'bg-sky-500/10 dark:bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/35'
+                  : 'bg-zinc-100 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700/80 hover:text-zinc-900 dark:hover:text-zinc-100'
+              }`}
+            >
+              <span className="font-sans tracking-tight">Aa</span>
+              {fontScale !== 100 && (
+                <span className="hidden md:inline font-mono text-[10px]">{fontScale}%</span>
+              )}
+            </button>
+
+            {isZoomPopoverOpen && (
+              <div
+                role="region"
+                aria-label="Font size controls"
+                className="absolute right-0 top-full mt-2 w-56 rounded-xl bg-white dark:bg-[#1e1e22] border border-zinc-200 dark:border-zinc-800 shadow-2xl p-2.5 z-50 space-y-2 text-left"
+              >
+                <div className="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 px-1">
+                  <span className="font-semibold">Reading Size</span>
+                  <span className="font-mono font-bold text-sky-600 dark:text-sky-400">{fontScale}%</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => onChangeFontScale(-10)}
+                    disabled={fontScale <= 80}
+                    className="flex-1 py-1.5 px-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 text-xs font-semibold flex items-center justify-center gap-1 disabled:opacity-40 cursor-pointer transition-colors"
+                    title="Decrease reading size"
+                    aria-label="Decrease font size"
+                  >
+                    <ZoomOut className="w-3.5 h-3.5" />
+                    <span>A-</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onResetFontScale()}
+                    disabled={fontScale === 100}
+                    className="py-1.5 px-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-300 text-xs font-mono disabled:opacity-40 cursor-pointer transition-colors"
+                    title="Reset to 100%"
+                    aria-label="Reset font size to 100%"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onChangeFontScale(10)}
+                    disabled={fontScale >= 150}
+                    className="flex-1 py-1.5 px-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 text-xs font-semibold flex items-center justify-center gap-1 disabled:opacity-40 cursor-pointer transition-colors"
+                    title="Increase reading size"
+                    aria-label="Increase font size"
+                  >
+                    <ZoomIn className="w-3.5 h-3.5" />
+                    <span>A+</span>
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
 
           {/* Cloud Sync Status Indicator */}
           <button
@@ -278,6 +375,7 @@ export const Header: React.FC<HeaderProps> = ({
             unreadBroadcastsCount={unreadBroadcastsCount}
             fontScale={fontScale}
             onChangeFontScale={onChangeFontScale}
+            onResetFontScale={onResetFontScale}
             isDark={isDark}
             onToggleTheme={onToggleTheme}
             onOpenSaved={onOpenSaved}

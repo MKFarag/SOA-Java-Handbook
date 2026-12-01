@@ -4,8 +4,8 @@ slug: esql-propagate-multiple-outputs
 topicNumber: 238
 title: "PROPAGATE: Splitting Batches & Routing Terminals"
 part: 'Part 6: ESQL'
-sectionNumber: 46
-sectionTitle: 'Advanced'
+sectionNumber: 8
+sectionTitle: 'Flow State, Routing & Transport Headers'
 versionBadge: 'ESQL'
 difficulty: Intermediate
 readingTime: 3 min read

@@ -9,7 +9,9 @@ Follow these rules strictly every time the user invokes **`Follow TASKLOG.md`**.
 ```text
 Follow TASKLOG.md
 Topic: <topic name>
+Section: <optional subsection name, e.g. Fundamentals | Nice to Know | From the PDF (Course Exercises Guide)>
 Title: <task title>
+Badge: <optional highlight badge, e.g. Previously Required>
 Reference: <optional>
 Steps:
 1. text
@@ -20,7 +22,8 @@ Method: <optional method label when steps branch into alternative methods>
 2. ...
 ```
 
-- `Topic`: Required. Must match one of the Task Log area labels (`Java Core`, `Jakarta EE`, `Spring Boot`, `Database Systems`, `ACE & MQ`) or the extra section `Nice to know` (`content/tasks/nice-to-know/`). **Note:** ESQL tasks belong in `ACE & MQ` (or `Nice to know` with optional `linkDomain: ACE & MQ` or `domain: ACE & MQ`, which both scopes handbook auto-linking to `Part 5: ACE & MQ` and `Part 6: ESQL` and displays the task's domain badge such as `ACE & MQ` on the card and inside the drawer).
+- `Topic`: Required. Must match one of the Task Log area labels (`Java Core`, `Jakarta EE`, `Spring Boot`, `Database Systems`, `ACE & MQ`) or `Nice to know` (`content/tasks/nice-to-know/` with `linkDomain: ACE & MQ`). **Note:** ESQL tasks belong in `ACE & MQ`. Only populated tracks appear in the Task Log header tabs automatically.
+- `Section`: Optional. For `ACE & MQ` tasks, choose `Fundamentals` (default if omitted), `Nice to Know`, or `From the PDF (Course Exercises Guide)`. Omit `section` from frontmatter for other tracks unless configured.
 - `Title`: Required. Short English title.
 - `Reference`: Optional. A PDF name + page number, or a URL. Omit `reference` from frontmatter if not provided.
 - `Steps`: Required. Numbered list (`1.`, `2.`, ...). Each step may optionally include `Code:`, `Image:`, and/or `Note:` blocks underneath in any order.
@@ -58,7 +61,9 @@ On every invocation of `Follow TASKLOG.md`, perform these exact steps in order:
    - Write `content/tasks/<topic-slug>/<task-slug>.md`.
    - Use minimal YAML frontmatter containing **only**:
      - `topic`: exact `Topic` label
+     - `section`: included **only** if `Section` was provided (e.g. `From the PDF (Course Exercises Guide)`)
      - `title`: `Title`
+     - `badge`: included **only** if `Badge` was provided (e.g. `Previously Required`)
      - `reference`: included **only** if `Reference` was provided
    - Under each step number (`1. ...`), place its `Code`, `Image`, and `Note` blocks in the exact order written using this Markdown format:
      ```markdown

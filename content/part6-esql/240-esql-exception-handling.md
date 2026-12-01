@@ -4,8 +4,8 @@ slug: esql-exception-handling
 topicNumber: 240
 title: "Error Handling: THROW, Handlers & ExceptionList"
 part: 'Part 6: ESQL'
-sectionNumber: 46
-sectionTitle: 'Advanced'
+sectionNumber: 9
+sectionTitle: 'Error Handling, Best Practices & Reference'
 versionBadge: 'ESQL'
 difficulty: Intermediate
 readingTime: 4 min read

@@ -4,8 +4,8 @@ slug: esql-xmlnsc-vs-json
 topicNumber: 226
 title: "XMLNSC vs JSON Trees, Attributes & Arrays"
 part: 'Part 6: ESQL'
-sectionNumber: 45
-sectionTitle: 'Fundamentals'
+sectionNumber: 4
+sectionTitle: 'Reading & Writing Message Trees (JSON & XMLNSC)'
 versionBadge: 'ESQL'
 difficulty: Beginner
 readingTime: 3 min read

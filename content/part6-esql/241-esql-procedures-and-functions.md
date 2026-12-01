@@ -4,8 +4,8 @@ slug: esql-procedures-and-functions
 topicNumber: 241
 title: "Procedures, Functions & Shared Library Reuse"
 part: 'Part 6: ESQL'
-sectionNumber: 46
-sectionTitle: 'Advanced'
+sectionNumber: 3
+sectionTitle: 'Variables, Declarations & Control Flow'
 versionBadge: 'ESQL'
 difficulty: Beginner
 readingTime: 3 min read

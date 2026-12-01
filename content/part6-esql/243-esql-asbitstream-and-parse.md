@@ -4,8 +4,8 @@ slug: esql-asbitstream-and-parse
 topicNumber: 243
 title: "ASBITSTREAM & PARSE: Tree ↔ BLOB & Text"
 part: 'Part 6: ESQL'
-sectionNumber: 46
-sectionTitle: 'Advanced'
+sectionNumber: 6
+sectionTitle: 'Advanced Tree Manipulation & Pointers'
 versionBadge: 'ESQL'
 difficulty: Intermediate
 readingTime: 3 min read

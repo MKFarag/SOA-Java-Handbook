@@ -13,7 +13,9 @@ import {
   Layers, 
   BookMarked,
   ChevronsUpDown,
-  Home
+  Home,
+  ZoomIn,
+  ZoomOut
 } from 'lucide-react';
 import { marked } from 'marked';
 import Prism from '../lib/prism';
@@ -31,6 +33,9 @@ interface TopicViewProps {
   onToggleSaved: (topicId: string) => void;
   isCompleted: boolean;
   onToggleCompleted: (topicId: string) => void;
+  fontScale?: number;
+  onChangeFontScale?: (delta: number) => void;
+  onResetFontScale?: () => void;
 }
 
 export const TopicView: React.FC<TopicViewProps> = ({
@@ -40,7 +45,10 @@ export const TopicView: React.FC<TopicViewProps> = ({
   isSaved,
   onToggleSaved,
   isCompleted,
-  onToggleCompleted
+  onToggleCompleted,
+  fontScale = 100,
+  onChangeFontScale,
+  onResetFontScale
 }) => {
   const currentIndex = ALL_TOPICS.findIndex(t => t.id === topic.id);
   const prevTopic = currentIndex > 0 ? ALL_TOPICS[currentIndex - 1] : null;
@@ -408,6 +416,191 @@ export const TopicView: React.FC<TopicViewProps> = ({
       codeContainer.appendChild(codePane);
     });
 
+    // 2b. Move "Line-by-Line Breakdown" sections inside their preceding Code Block behind an Explain toggle
+    const parseBreakdownItem = (li: HTMLLIElement): { exprHtml: string; descHtml: string } => {
+      const clone = li.cloneNode(true) as HTMLElement;
+      let exprHtml = '';
+      const firstElem = clone.firstElementChild;
+      let holder: Element = clone;
+      let targetElem: Element | null = null;
+
+      const isLeadingNode = (parent: Element, child: Element | null): boolean => {
+        if (!child) return false;
+        const firstNode = parent.firstChild;
+        return (
+          firstNode === child ||
+          (firstNode?.nodeType === Node.TEXT_NODE &&
+            !(firstNode.textContent || '').trim() &&
+            firstNode.nextSibling === child)
+        );
+      };
+
+      if (firstElem && firstElem.tagName === 'P') {
+        const pFirst = firstElem.firstElementChild;
+        if (
+          pFirst &&
+          (pFirst.tagName === 'STRONG' || pFirst.tagName === 'B' || pFirst.tagName === 'CODE') &&
+          isLeadingNode(firstElem, pFirst)
+        ) {
+          holder = firstElem;
+          targetElem = pFirst;
+        }
+      } else if (
+        firstElem &&
+        (firstElem.tagName === 'STRONG' || firstElem.tagName === 'B' || firstElem.tagName === 'CODE') &&
+        isLeadingNode(clone, firstElem)
+      ) {
+        targetElem = firstElem;
+      }
+
+      if (targetElem) {
+        const temp = targetElem.cloneNode(true) as HTMLElement;
+        temp.querySelectorAll('code').forEach((c) => {
+          const span = document.createElement('span');
+          span.innerHTML = c.innerHTML;
+          c.replaceWith(span);
+        });
+        exprHtml = temp.innerHTML;
+
+        const nextSibling = targetElem.nextSibling;
+        targetElem.remove();
+        if (nextSibling && nextSibling.nodeType === Node.TEXT_NODE) {
+          nextSibling.textContent = (nextSibling.textContent || '').replace(/^\s*[:\-–—]\s*/, '');
+          if (!nextSibling.textContent) {
+            nextSibling.remove();
+          }
+        }
+        if (holder !== clone && holder.tagName === 'P' && !(holder.textContent || '').trim() && holder.children.length === 0) {
+          holder.remove();
+        }
+      }
+
+      return { exprHtml: exprHtml.trim(), descHtml: clone.innerHTML.trim() };
+    };
+
+    Array.from(container.querySelectorAll('h2, h3, h4')).forEach((heading) => {
+      const headingText = (heading.textContent || '').trim();
+      if (!/^line-by-line\s+breakdown/i.test(headingText)) return;
+
+      const prevBlock = heading.previousElementSibling;
+      const listEl = heading.nextElementSibling;
+      if (
+        !prevBlock ||
+        (!prevBlock.classList.contains('code-tab-container') &&
+          !prevBlock.classList.contains('standalone-code-container')) ||
+        !listEl ||
+        (listEl.tagName !== 'UL' && listEl.tagName !== 'OL')
+      ) {
+        return;
+      }
+      if (prevBlock.querySelector('[data-breakdown-toggle="true"]')) return;
+
+      const rawItems = Array.from(listEl.children).filter(
+        (el): el is HTMLLIElement => el.tagName === 'LI'
+      );
+      if (rawItems.length === 0) return;
+
+      const items = rawItems.map(parseBreakdownItem);
+      const wrapBtn = prevBlock.querySelector('.wrap-btn');
+      const actionsGroup = wrapBtn?.parentElement;
+      if (!wrapBtn || !actionsGroup) return;
+
+      const isStandalone = prevBlock.classList.contains('standalone-code-container');
+      const closedBtnClass = isStandalone
+        ? 'explain-btn flex items-center gap-1 px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-md border text-zinc-300 hover:text-white bg-[#2d2d30] hover:bg-[#3e3e42] border-[#3f3f46] transition-all cursor-pointer'
+        : 'explain-btn flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-lg border text-zinc-300 hover:text-white bg-[#2d2d30] hover:bg-[#3e3e42] border-[#3f3f46] transition-all cursor-pointer';
+      const openBtnClass = isStandalone
+        ? 'explain-btn flex items-center gap-1 px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-md border bg-sky-500/15 text-sky-300 border-sky-500/40 shadow-xs transition-all cursor-pointer'
+        : 'explain-btn flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-lg border bg-sky-500/15 text-sky-300 border-sky-500/40 shadow-xs transition-all cursor-pointer';
+
+      const explainBtn = document.createElement('button');
+      explainBtn.type = 'button';
+      explainBtn.className = closedBtnClass;
+      explainBtn.setAttribute('data-breakdown-toggle', 'true');
+      explainBtn.setAttribute('aria-expanded', 'false');
+      explainBtn.title = 'Explain code line by line';
+      explainBtn.setAttribute('aria-label', 'Explain code line by line');
+      explainBtn.innerHTML = `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg> <span class="hidden sm:inline">Explain</span> <span class="px-1 py-0.2 rounded bg-white/10 text-[10px] font-mono">${items.length}</span>`;
+
+      actionsGroup.insertBefore(explainBtn, wrapBtn);
+
+      const panel = document.createElement('div');
+      panel.className = 'code-breakdown-panel hidden';
+
+      const panelHeader = document.createElement('div');
+      panelHeader.className = 'code-breakdown-header';
+      const headerInfo = document.createElement('div');
+      headerInfo.className = 'flex items-center gap-2 min-w-0';
+      headerInfo.innerHTML = `<svg class="w-3.5 h-3.5 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>`;
+      const titleSpan = document.createElement('span');
+      titleSpan.className = 'text-xs font-semibold text-zinc-200 truncate';
+      titleSpan.textContent = headingText;
+      const countSpan = document.createElement('span');
+      countSpan.className = 'text-[10px] font-mono text-zinc-400 shrink-0';
+      countSpan.textContent = `${items.length} ${items.length === 1 ? 'item' : 'items'}`;
+      headerInfo.appendChild(titleSpan);
+      headerInfo.appendChild(countSpan);
+      panelHeader.appendChild(headerInfo);
+
+      const closePanelBtn = document.createElement('button');
+      closePanelBtn.type = 'button';
+      closePanelBtn.className = 'text-[11px] font-medium text-zinc-400 hover:text-zinc-100 px-2 py-0.5 rounded bg-zinc-800/80 hover:bg-zinc-700/80 border border-zinc-700/80 transition-colors cursor-pointer shrink-0';
+      closePanelBtn.textContent = 'Hide';
+      panelHeader.appendChild(closePanelBtn);
+
+      const listWrapper = document.createElement('div');
+      listWrapper.className = 'code-breakdown-list';
+
+      items.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'code-breakdown-row';
+
+        if (item.exprHtml) {
+          const exprWrap = document.createElement('div');
+          exprWrap.className = 'code-breakdown-expr-wrap';
+
+          const idxSpan = document.createElement('span');
+          idxSpan.className = 'code-breakdown-idx';
+          idxSpan.textContent = String(idx + 1).padStart(2, '0');
+
+          const exprCode = document.createElement('code');
+          exprCode.className = 'code-breakdown-expr';
+          exprCode.innerHTML = item.exprHtml;
+
+          exprWrap.appendChild(idxSpan);
+          exprWrap.appendChild(exprCode);
+          row.appendChild(exprWrap);
+        }
+
+        if (item.descHtml) {
+          const descDiv = document.createElement('div');
+          descDiv.className = 'code-breakdown-desc';
+          descDiv.innerHTML = item.descHtml;
+          row.appendChild(descDiv);
+        }
+
+        listWrapper.appendChild(row);
+      });
+
+      panel.appendChild(panelHeader);
+      panel.appendChild(listWrapper);
+      prevBlock.appendChild(panel);
+
+      let isOpen = false;
+      const setPanelOpen = (next: boolean) => {
+        isOpen = next;
+        panel.classList.toggle('hidden', !next);
+        explainBtn.setAttribute('aria-expanded', next ? 'true' : 'false');
+        explainBtn.className = next ? openBtnClass : closedBtnClass;
+      };
+
+      explainBtn.onclick = () => setPanelOpen(!isOpen);
+      closePanelBtn.onclick = () => setPanelOpen(false);
+
+      heading.remove();
+      listEl.remove();
+    });
+
     // 3. Enhance Solution cards with interactive Reveal / Hide toggle
     const solutionDetails = container.querySelectorAll('details[data-type="solution"]');
     solutionDetails.forEach((detailsEl) => {
@@ -478,7 +671,7 @@ export const TopicView: React.FC<TopicViewProps> = ({
   };
 
   return (
-    <div className="max-w-4xl xl:max-w-5xl 2xl:max-w-6xl mx-auto pt-4 sm:pt-6 pb-12 px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8 text-left">
+    <div className="max-w-4xl xl:max-w-5xl 2xl:max-w-6xl mx-auto pt-4 sm:pt-6 pb-12 px-3.5 sm:px-6 lg:px-8 space-y-6 sm:space-y-8 text-left">
       
       {/* 1. Header & Breadcrumbs & Annotation Trigger */}
       <div className="space-y-3 sm:space-y-4">
@@ -534,7 +727,47 @@ export const TopicView: React.FC<TopicViewProps> = ({
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            {onChangeFontScale && (
+              <div
+                className="flex items-center rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#1e1e22] p-0.5 shadow-2xs"
+                role="group"
+                aria-label="Reading font size"
+              >
+                <button
+                  type="button"
+                  onClick={() => onChangeFontScale(-10)}
+                  disabled={fontScale <= 80}
+                  className="px-1.5 py-1 rounded-md text-xs font-semibold text-zinc-600 dark:text-zinc-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40 cursor-pointer flex items-center gap-0.5 transition-colors"
+                  title="Decrease reading size"
+                  aria-label="Decrease font size"
+                >
+                  <ZoomOut className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline text-[11px]">A-</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onResetFontScale?.()}
+                  className="px-1.5 py-0.5 text-[11px] font-mono font-semibold text-zinc-700 dark:text-zinc-200 hover:text-sky-600 dark:hover:text-sky-400 cursor-pointer min-w-[2.6rem] text-center"
+                  title="Reset font size to 100%"
+                  aria-label={`Current font size ${fontScale}%, click to reset`}
+                >
+                  {fontScale}%
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onChangeFontScale(10)}
+                  disabled={fontScale >= 150}
+                  className="px-1.5 py-1 rounded-md text-xs font-semibold text-zinc-600 dark:text-zinc-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40 cursor-pointer flex items-center gap-0.5 transition-colors"
+                  title="Increase reading size"
+                  aria-label="Increase font size"
+                >
+                  <ZoomIn className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline text-[11px]">A+</span>
+                </button>
+              </div>
+            )}
+
             <button
               type="button"
               onClick={toggleExpandAll}
@@ -574,10 +807,10 @@ export const TopicView: React.FC<TopicViewProps> = ({
         </div>
 
         {/* H1 Title & Summary */}
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 font-sans [overflow-wrap:anywhere] pt-1">
+        <h1 className="reading-title font-extrabold tracking-tight text-zinc-950 dark:text-white font-sans [overflow-wrap:anywhere] pt-1">
           {topic.title}
         </h1>
-        <p className="text-sm sm:text-base lg:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed font-sans">
+        <p className="reading-lead text-zinc-700 dark:text-zinc-200 leading-relaxed font-sans">
           {topic.shortDescription}
         </p>
       </div>
@@ -619,11 +852,11 @@ export const TopicView: React.FC<TopicViewProps> = ({
         <div 
           ref={contentRef}
           onClick={handleContentClick}
-          className="markdown-body space-y-6 text-zinc-800 dark:text-zinc-200"
+          className="markdown-body space-y-6 text-zinc-800 dark:text-zinc-100"
           dangerouslySetInnerHTML={{ __html: renderedHtml }}
         />
       ) : (
-        <div className="space-y-8">
+        <div className="reading-surface space-y-8">
           {/* Structured Fallback: What and Why */}
           {topic.whatAndWhy && (
             <section className="space-y-3 sm:space-y-4">

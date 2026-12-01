@@ -2,10 +2,11 @@
 id: topic-233
 slug: esql-common-mistakes
 topicNumber: 233
-title: "Common Mistakes & Quick Fixes"
+title: "ESQL Common Mistakes & Quick Fixes"
 part: 'Part 6: ESQL'
-sectionNumber: 45
-sectionTitle: 'Fundamentals'
+sectionNumber: 9
+sectionTitle: 'Error Handling, Best Practices & Reference'
+sectionDescription: "Handle errors with THROW and ExceptionList walkers, avoid classic ESQL pitfalls, apply performance best practices, and use the quick-reference cheat sheet."
 versionBadge: 'ESQL'
 difficulty: Beginner
 readingTime: 3 min read

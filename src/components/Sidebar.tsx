@@ -57,9 +57,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
       const saved = localStorage.getItem('java_handbook_expanded_sections');
       if (saved) return JSON.parse(saved);
       // Default: expand first two sections
-      return { 'Part 1: Java Core::1': true, 'Part 1: Java Core::2': true };
+      return {
+        'Part 1: Java Core::1': true,
+        'Part 1: Java Core::2': true,
+        'Part 6: ESQL::1': true,
+        'Part 6: ESQL::2': true
+      };
     } catch {
-      return { 'Part 1: Java Core::1': true, 'Part 1: Java Core::2': true };
+      return {
+        'Part 1: Java Core::1': true,
+        'Part 1: Java Core::2': true,
+        'Part 6: ESQL::1': true,
+        'Part 6: ESQL::2': true
+      };
     }
   });
 
@@ -226,7 +236,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
               const secKey = getSectionKey(section.part, section.sectionNumber);
               const isSectionOpen =
                 expandedSections[secKey] ??
-                (section.part !== 'Part 5: ACE & MQ' ? expandedSections[String(section.sectionNumber)] : undefined) ??
+                (section.part !== 'Part 5: ACE & MQ' && section.part !== 'Part 6: ESQL'
+                  ? expandedSections[String(section.sectionNumber)]
+                  : undefined) ??
                 false;
 
               // Filter topics within this section

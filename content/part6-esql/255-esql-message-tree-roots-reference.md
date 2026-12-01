@@ -4,7 +4,7 @@ slug: esql-message-tree-roots-reference
 topicNumber: 255
 title: "ESQL Root Trees & Path Reference (Input, Output, Environment, LocalEnvironment)"
 part: 'Part 6: ESQL'
-sectionNumber: 44
+sectionNumber: 1
 sectionTitle: 'Message Tree Roots'
 sectionDescription: "Master path lookup tables for every ESQL message tree root — InputRoot, OutputRoot, InputBody, Root, Environment, LocalEnvironment, and ExceptionList — showing what each path reads/writes and where it comes from."
 versionBadge: 'ESQL'

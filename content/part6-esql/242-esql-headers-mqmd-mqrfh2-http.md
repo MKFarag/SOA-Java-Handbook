@@ -4,8 +4,8 @@ slug: esql-headers-mqmd-mqrfh2-http
 topicNumber: 242
 title: "Transport Headers: MQMD, MQRFH2 & HTTP"
 part: 'Part 6: ESQL'
-sectionNumber: 46
-sectionTitle: 'Advanced'
+sectionNumber: 8
+sectionTitle: 'Flow State, Routing & Transport Headers'
 versionBadge: 'ESQL'
 difficulty: Beginner
 readingTime: 3 min read

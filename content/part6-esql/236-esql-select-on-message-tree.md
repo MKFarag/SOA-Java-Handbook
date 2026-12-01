@@ -4,8 +4,8 @@ slug: esql-select-on-message-tree
 topicNumber: 236
 title: "SELECT on Message Trees (SELECT ITEM, THE & COUNT)"
 part: 'Part 6: ESQL'
-sectionNumber: 46
-sectionTitle: 'Advanced'
+sectionNumber: 6
+sectionTitle: 'Advanced Tree Manipulation & Pointers'
 versionBadge: 'ESQL'
 difficulty: Beginner
 readingTime: 3 min read

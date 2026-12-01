@@ -241,9 +241,11 @@ export interface TaskLogEntry {
   order: number;
   topic: string;
   topicSlug: string;
+  section?: string;
   domain?: string;
   title: string;
   reference?: string;
+  badge?: string;
   steps: TaskStep[];
 }
 

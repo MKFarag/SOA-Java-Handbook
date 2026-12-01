@@ -2,10 +2,10 @@
 id: topic-245
 slug: esql-cheat-sheet
 topicNumber: 245
-title: "Quick Reference Cheat Sheet"
+title: "ESQL Quick Reference Cheat Sheet"
 part: 'Part 6: ESQL'
-sectionNumber: 46
-sectionTitle: 'Advanced'
+sectionNumber: 9
+sectionTitle: 'Error Handling, Best Practices & Reference'
 versionBadge: 'ESQL'
 difficulty: Beginner
 readingTime: 3 min read

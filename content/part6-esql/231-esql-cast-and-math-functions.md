@@ -4,8 +4,8 @@ slug: esql-cast-and-math-functions
 topicNumber: 231
 title: "CAST Type Conversions & Math Functions"
 part: 'Part 6: ESQL'
-sectionNumber: 45
-sectionTitle: 'Fundamentals'
+sectionNumber: 5
+sectionTitle: 'Built-In Functions (Strings, Casting, Math & Dates)'
 versionBadge: 'ESQL'
 difficulty: Beginner
 readingTime: 3 min read

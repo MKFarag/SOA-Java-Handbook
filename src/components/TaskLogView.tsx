@@ -7,14 +7,28 @@ import {
   FileText,
   ExternalLink,
   ArrowUpRight,
-  Sparkles
+  Sparkles,
+  BookOpen,
+  Layers,
+  FolderOpen,
+  ZoomIn,
+  ZoomOut,
+  BookmarkCheck
 } from 'lucide-react';
-import { TASK_LOG_ITEMS, TASK_TOPICS, EXTRA_TASK_TOPICS } from '../data/tasks';
+import {
+  TASK_LOG_ITEMS,
+  ACTIVE_TASK_TOPICS,
+  TASK_SUBSECTIONS
+} from '../data/tasks';
+import { resolveTopic } from '../data/topics';
 import { CodeBlock } from './CodeBlock';
 import type { TaskLogEntry, TaskStep } from '../types';
 
 interface TaskLogViewProps {
   onSelectTopic: (topicId: string) => void;
+  fontScale?: number;
+  onChangeFontScale?: (delta: number) => void;
+  onResetFontScale?: () => void;
 }
 
 const COMMAND_LANGUAGES = new Set(['bash', 'sh', 'shell', 'command', 'cmd', 'cli', 'powershell']);
@@ -39,13 +53,13 @@ function findTaskBySlugParam(param: string | null): TaskLogEntry | null {
 }
 
 function getDefaultTopic(initialTask: TaskLogEntry | null): string {
-  if (initialTask && TASK_TOPICS.includes(initialTask.topic)) {
+  if (initialTask && ACTIVE_TASK_TOPICS.includes(initialTask.topic)) {
     return initialTask.topic;
   }
-  const firstPopulated = TASK_TOPICS.find(label =>
+  const firstPopulated = ACTIVE_TASK_TOPICS.find(label =>
     TASK_LOG_ITEMS.some(task => task.topic === label)
   );
-  return firstPopulated ?? TASK_TOPICS[0] ?? '';
+  return firstPopulated ?? ACTIVE_TASK_TOPICS[0] ?? '';
 }
 
 function getVisibleFocusableElements(container: HTMLElement | null): HTMLElement[] {
@@ -70,6 +84,111 @@ function renderInlineCode(text: string): React.ReactNode {
     }
     return <React.Fragment key={idx}>{part}</React.Fragment>;
   });
+}
+
+function stripInlineSyntax(text: string): string {
+  return text
+    .replace(/\[([^\]\n]+)\]\((?:#|https?:\/\/)[^)\s]+\)/g, '$1')
+    .replace(/`/g, '')
+    .toLowerCase();
+}
+
+/**
+ * Render plain text with inline `code` spans and clickable Markdown topic/external links.
+ */
+function renderInlineText(
+  text: string,
+  onSelectTopic: (topicId: string) => void
+): React.ReactNode {
+  const tokenRegex = /\[([^\]\n]+)\]\(((?:#|https?:\/\/)[^)\s]+)\)|(`[^`\n]+`)/g;
+  const nodes: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let keyCounter = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = tokenRegex.exec(text)) !== null) {
+    const matchIndex = match.index;
+    if (matchIndex > lastIndex) {
+      nodes.push(
+        <React.Fragment key={`t-${keyCounter++}`}>
+          {text.slice(lastIndex, matchIndex)}
+        </React.Fragment>
+      );
+    }
+
+    const label = match[1];
+    const href = match[2];
+    const codeSpan = match[3];
+
+    if (codeSpan !== undefined) {
+      nodes.push(
+        <code key={`c-${keyCounter++}`} className="font-mono text-[0.875em]">
+          {codeSpan.slice(1, -1)}
+        </code>
+      );
+    } else if (label !== undefined && href !== undefined) {
+      if (href.startsWith('#')) {
+        const resolved = resolveTopic(href.slice(1));
+        if (resolved) {
+          const targetHash = resolved.slug || resolved.id;
+          nodes.push(
+            <a
+              key={`l-${keyCounter++}`}
+              href={`/#${targetHash}`}
+              onClick={e => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                onSelectTopic(resolved.id);
+              }}
+              title={`${resolved.part} — ${resolved.title}`}
+              data-topic-id={resolved.id}
+              className="font-semibold tasklog-accent-text underline decoration-current/45 underline-offset-2 hover:decoration-current transition-colors rounded-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--tasklog-accent)]"
+            >
+              <Link2
+                className="inline-block w-3.5 h-3.5 mr-1 -mt-0.5 align-middle shrink-0"
+                aria-hidden="true"
+              />
+              {renderInlineCode(label)}
+            </a>
+          );
+        } else {
+          nodes.push(
+            <React.Fragment key={`u-${keyCounter++}`}>
+              {renderInlineCode(match[0])}
+            </React.Fragment>
+          );
+        }
+      } else {
+        nodes.push(
+          <a
+            key={`e-${keyCounter++}`}
+            href={href}
+            target="_blank"
+            rel="noreferrer"
+            className="font-semibold tasklog-accent-text underline decoration-current/45 underline-offset-2 hover:decoration-current transition-colors rounded-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--tasklog-accent)]"
+          >
+            {renderInlineCode(label)}
+            <ExternalLink
+              className="inline-block w-3 h-3 ml-1 -mt-0.5 align-middle shrink-0"
+              aria-hidden="true"
+            />
+          </a>
+        );
+      }
+    }
+
+    lastIndex = matchIndex + match[0].length;
+  }
+
+  if (lastIndex < text.length) {
+    nodes.push(
+      <React.Fragment key={`t-${keyCounter++}`}>
+        {text.slice(lastIndex)}
+      </React.Fragment>
+    );
+  }
+
+  return nodes.length > 0 ? nodes : text;
 }
 
 /**
@@ -121,7 +240,7 @@ function renderReference(reference: string): React.ReactNode {
 function stepMatchesQuery(step: TaskStep, q: string): boolean {
   if (step.method && step.method.toLowerCase().includes(q)) return true;
   const lower = step.text.toLowerCase();
-  if (lower.includes(q) || lower.replace(/`/g, '').includes(q)) return true;
+  if (lower.includes(q) || stripInlineSyntax(step.text).includes(q)) return true;
   if (!step.blocks) return false;
   return step.blocks.some(block => {
     if (block.type === 'code') {
@@ -135,7 +254,7 @@ function stepMatchesQuery(step: TaskStep, q: string): boolean {
     }
     if (block.type === 'note') {
       const noteLower = block.text.toLowerCase();
-      return noteLower.includes(q) || noteLower.replace(/`/g, '').includes(q);
+      return noteLower.includes(q) || stripInlineSyntax(block.text).includes(q);
     }
     if (block.type === 'image') return block.alt.toLowerCase().includes(q);
     return false;
@@ -164,13 +283,19 @@ function groupStepsByMethod(steps: TaskStep[]): StepGroup[] {
   return groups;
 }
 
-export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
+export const TaskLogView: React.FC<TaskLogViewProps> = ({
+  onSelectTopic,
+  fontScale = 100,
+  onChangeFontScale,
+  onResetFontScale
+}) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTopic, setSelectedTopic] = useState<string>(() => {
     if (typeof window === 'undefined') return getDefaultTopic(null);
     const params = new URLSearchParams(window.location.search);
     return getDefaultTopic(findTaskBySlugParam(params.get('task')));
   });
+  const [selectedSection, setSelectedSection] = useState<string>('All');
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(() => {
     if (typeof window === 'undefined') return null;
     const params = new URLSearchParams(window.location.search);
@@ -233,7 +358,7 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
       setLightboxImage(null);
       setActiveLinkKey(null);
       setSelectedTaskId(matched ? matched.id : null);
-      if (matched && TASK_TOPICS.includes(matched.topic)) {
+      if (matched && ACTIVE_TASK_TOPICS.includes(matched.topic)) {
         setSelectedTopic(matched.topic);
       }
     };
@@ -366,42 +491,104 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [activeLinkKey]);
 
-  const topicFilters = TASK_TOPICS;
+  const topicFilters = ACTIVE_TASK_TOPICS;
+  const activeSubsections = useMemo(
+    () => TASK_SUBSECTIONS[selectedTopic] || [],
+    [selectedTopic]
+  );
 
-  // Compute counts per topic matching current search query
+  const taskMatchesQuery = useCallback((task: TaskLogEntry, q: string): boolean => {
+    if (!q) return true;
+    if (task.title.toLowerCase().includes(q)) return true;
+    if (task.domain && task.domain.toLowerCase().includes(q)) return true;
+    if (task.section && task.section.toLowerCase().includes(q)) return true;
+    if (task.badge && task.badge.toLowerCase().includes(q)) return true;
+    return task.steps.some(step => stepMatchesQuery(step, q));
+  }, []);
+
+  // Compute counts per active topic matching current search query
   const topicCounts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const counts: Record<string, number> = {};
-    for (const label of TASK_TOPICS) {
+    for (const label of ACTIVE_TASK_TOPICS) {
       counts[label] = 0;
     }
 
     for (const task of TASK_LOG_ITEMS) {
-      const matches =
-        !q ||
-        task.title.toLowerCase().includes(q) ||
-        Boolean(task.domain && task.domain.toLowerCase().includes(q)) ||
-        task.steps.some(step => stepMatchesQuery(step, q));
-      if (matches) {
+      if (taskMatchesQuery(task, q)) {
         counts[task.topic] = (counts[task.topic] || 0) + 1;
       }
     }
     return counts;
-  }, [searchQuery]);
+  }, [searchQuery, taskMatchesQuery]);
 
-  // Apply both local search and topic filter
-  const filteredTasks = useMemo(() => {
+  // All tasks inside the selected track matching the current search query
+  const tasksInTopic = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return TASK_LOG_ITEMS.filter(task => {
-      if (task.topic !== selectedTopic) {
-        return false;
+    return TASK_LOG_ITEMS.filter(
+      task => task.topic === selectedTopic && taskMatchesQuery(task, q)
+    );
+  }, [searchQuery, selectedTopic, taskMatchesQuery]);
+
+  // Counts per subsection inside the selected track
+  const subsectionCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const sub of activeSubsections) {
+      counts[sub.label] = 0;
+    }
+    for (const task of tasksInTopic) {
+      const sec = task.section || activeSubsections[0]?.label || '';
+      if (sec) {
+        counts[sec] = (counts[sec] || 0) + 1;
       }
-      if (!q) return true;
-      if (task.title.toLowerCase().includes(q)) return true;
-      if (task.domain && task.domain.toLowerCase().includes(q)) return true;
-      return task.steps.some(step => stepMatchesQuery(step, q));
+    }
+    return counts;
+  }, [tasksInTopic, activeSubsections]);
+
+  const sortTasksForSection = useCallback((sectionLabel: string, tasks: TaskLogEntry[]) => {
+    if (sectionLabel === 'From the PDF (Course Exercises Guide)') {
+      return [...tasks].sort((a, b) => a.order - b.order);
+    }
+    return tasks;
+  }, []);
+
+  // Apply subsection filter when active
+  const filteredTasks = useMemo(() => {
+    if (activeSubsections.length === 0 || selectedSection === 'All') {
+      return tasksInTopic;
+    }
+    const matching = tasksInTopic.filter(
+      task => (task.section || activeSubsections[0]?.label || '') === selectedSection
+    );
+    return sortTasksForSection(selectedSection, matching);
+  }, [tasksInTopic, activeSubsections, selectedSection, sortTasksForSection]);
+
+  // Grouped view when viewing All inside a track with configured subsections
+  const groupedSections = useMemo(() => {
+    if (activeSubsections.length === 0 || selectedSection !== 'All') {
+      return [];
+    }
+    const groups = activeSubsections.map(sub => {
+      const matching = tasksInTopic.filter(
+        task => (task.section || activeSubsections[0]?.label || '') === sub.label
+      );
+      return {
+        config: sub,
+        tasks: sortTasksForSection(sub.label, matching)
+      };
     });
-  }, [searchQuery, selectedTopic]);
+    const knownLabels = new Set(activeSubsections.map(s => s.label));
+    const otherTasks = tasksInTopic.filter(
+      task => !knownLabels.has(task.section || activeSubsections[0]?.label || '')
+    );
+    if (otherTasks.length > 0) {
+      groups.push({
+        config: { label: 'Other Tasks', description: 'Additional tasks in this track.' },
+        tasks: otherTasks
+      });
+    }
+    return groups;
+  }, [activeSubsections, selectedSection, tasksInTopic, sortTasksForSection]);
 
   const handleLinkIconClick = (linkKey: string, topicId: string) => {
     const isTouchOrMobile =
@@ -432,16 +619,16 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
     return (
       <li
         key={stepIndex}
-        className="flex items-start gap-2.5 sm:gap-3 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed min-w-0"
+        className="tasklog-reading-text flex items-start gap-2.5 sm:gap-3 text-zinc-800 dark:text-zinc-100 leading-relaxed min-w-0"
       >
-        <span className="mt-0.5 w-5 h-5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 font-mono text-[11px] font-bold flex items-center justify-center shrink-0">
+        <span className="mt-1 w-5 h-5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 font-mono text-[11px] font-bold flex items-center justify-center shrink-0">
           {displayNumber}
         </span>
 
         <div className="flex-1 min-w-0 space-y-2">
           <div className="flex items-start justify-between gap-2 min-w-0">
             <span className="min-w-0 break-words flex-1">
-              {renderInlineCode(step.text)}
+              {renderInlineText(step.text, onSelectTopic)}
             </span>
 
             {step.links.length > 0 && (
@@ -573,13 +760,13 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
                 return (
                   <div
                     key={blockIndex}
-                    className="tasklog-note rounded-r-lg px-3 py-2 text-xs sm:text-[13px] text-zinc-700 dark:text-zinc-300 flex items-start gap-1.5 leading-relaxed"
+                    className="tasklog-note rounded-r-lg px-3 py-2 text-[0.9em] text-zinc-700 dark:text-zinc-200 flex items-start gap-1.5 leading-relaxed"
                   >
                     <span className="font-semibold tasklog-accent-text shrink-0">
                       Note:
                     </span>
                     <span className="min-w-0 break-words">
-                      {renderInlineCode(block.text)}
+                      {renderInlineText(block.text, onSelectTopic)}
                     </span>
                   </div>
                 );
@@ -590,6 +777,133 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
       </li>
     );
   };
+
+  const renderFontZoomControl = () => {
+    if (!onChangeFontScale) return null;
+    return (
+      <div
+        className="flex items-center rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#1e1e22] p-0.5 shadow-2xs shrink-0"
+        role="group"
+        aria-label="Task reading font size"
+      >
+        <button
+          type="button"
+          onClick={() => onChangeFontScale(-10)}
+          disabled={fontScale <= 80}
+          className="px-1.5 py-1 rounded-md text-xs font-semibold text-zinc-600 dark:text-zinc-300 hover:text-[var(--tasklog-accent-text)] hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40 cursor-pointer flex items-center gap-0.5 transition-colors"
+          title="Decrease font size"
+          aria-label="Decrease font size"
+        >
+          <ZoomOut className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline text-[11px]">A-</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => onResetFontScale?.()}
+          className="px-1.5 py-0.5 text-[11px] font-mono font-semibold text-zinc-700 dark:text-zinc-200 hover:text-[var(--tasklog-accent-text)] cursor-pointer min-w-[2.6rem] text-center"
+          title="Reset font size to 100%"
+          aria-label={`Current font size ${fontScale}%, click to reset`}
+        >
+          {fontScale}%
+        </button>
+        <button
+          type="button"
+          onClick={() => onChangeFontScale(10)}
+          disabled={fontScale >= 150}
+          className="px-1.5 py-1 rounded-md text-xs font-semibold text-zinc-600 dark:text-zinc-300 hover:text-[var(--tasklog-accent-text)] hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40 cursor-pointer flex items-center gap-0.5 transition-colors"
+          title="Increase font size"
+          aria-label="Increase font size"
+        >
+          <ZoomIn className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline text-[11px]">A+</span>
+        </button>
+      </div>
+    );
+  };
+
+  const renderSubsectionIcon = (label: string) => {
+    const lower = label.toLowerCase();
+    if (lower.includes('pdf')) {
+      return <BookOpen className="w-3.5 h-3.5 shrink-0 tasklog-accent-text" aria-hidden="true" />;
+    }
+    if (lower.includes('nice')) {
+      return <Sparkles className="w-3.5 h-3.5 shrink-0 tasklog-accent-text" aria-hidden="true" />;
+    }
+    if (lower.includes('fundamental')) {
+      return <Layers className="w-3.5 h-3.5 shrink-0 tasklog-accent-text" aria-hidden="true" />;
+    }
+    return <FolderOpen className="w-3.5 h-3.5 shrink-0 tasklog-accent-text" aria-hidden="true" />;
+  };
+
+  const renderTaskBadgePill = (badge?: string) => {
+    if (!badge) return null;
+    return (
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold whitespace-nowrap bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 border border-emerald-300/80 dark:border-emerald-700/70">
+        <BookmarkCheck className="w-3 h-3 shrink-0" aria-hidden="true" />
+        <span>{badge}</span>
+      </span>
+    );
+  };
+
+  const renderTaskCard = (task: TaskLogEntry) => {
+    const isOpen = selectedTask?.id === task.id;
+    const slug = getTaskSlug(task);
+    const badgeLabel = task.section || task.domain || task.topic;
+    return (
+      <article
+        key={task.id}
+        className={`tasklog-card rounded-xl border shadow-xs transition-colors ${
+          task.badge
+            ? 'border-emerald-300/90 dark:border-emerald-700/80 bg-emerald-50/40 dark:bg-emerald-950/15'
+            : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#1e1e1e]'
+        }`}
+      >
+        <button
+          ref={el => {
+            cardButtonRefs.current[task.id] = el;
+          }}
+          type="button"
+          onClick={e => openTaskDrawer(task, e.currentTarget)}
+          aria-haspopup="dialog"
+          aria-expanded={isOpen}
+          data-task-slug={slug}
+          className="w-full min-h-[48px] px-3.5 sm:px-4 py-3 rounded-xl flex items-center justify-between gap-2.5 sm:gap-3 text-left hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--tasklog-accent)]"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5 min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+              <span className="tasklog-badge px-2 py-0.5 rounded-md text-[11px] font-semibold whitespace-nowrap">
+                {badgeLabel}
+              </span>
+              {renderTaskBadgePill(task.badge)}
+            </div>
+            <h3 className="text-sm sm:text-base font-bold text-zinc-900 dark:text-zinc-100 leading-snug break-words">
+              {task.title}
+            </h3>
+          </div>
+
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {task.reference && (
+              <span
+                title="Includes reference"
+                aria-label="Includes reference"
+                className="inline-flex items-center justify-center p-1 rounded-md tasklog-accent-text opacity-85"
+              >
+                <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+              </span>
+            )}
+            <span className="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 font-mono text-[11px] font-medium whitespace-nowrap">
+              {task.steps.length} {task.steps.length === 1 ? 'step' : 'steps'}
+            </span>
+          </div>
+        </button>
+      </article>
+    );
+  };
+
+  const activeSubsectionMeta = useMemo(
+    () => activeSubsections.find(s => s.label === selectedSection),
+    [activeSubsections, selectedSection]
+  );
 
   return (
     <div className="max-w-4xl mx-auto py-5 sm:py-10 px-3 sm:px-6 lg:px-8 space-y-5 sm:space-y-6 text-left">
@@ -606,9 +920,11 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
             Personal step-by-step solutions for tricky course tasks, linked back to handbook topics.
           </p>
         </div>
+
+        {renderFontZoomControl()}
       </div>
 
-      {/* Local Search + Topic Filter Chips */}
+      {/* Local Search + Track Filter Chips + Subsection Filter Chips */}
       <div className="space-y-3">
         <div className="relative">
           <Search className="w-4 h-4 tasklog-accent-text absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -616,9 +932,9 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
             type="text"
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
-            placeholder="Search tasks by title or step..."
+            placeholder="Search tasks by title, section, or step..."
             aria-label="Search Task Log"
-            className="tasklog-search w-full pl-10 pr-9 py-2.5 rounded-xl text-sm bg-white dark:bg-[#1e1e22] border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none transition-all shadow-2xs"
+            className="tasklog-search w-full pl-10 pr-9 py-2.5 rounded-xl text-base sm:text-sm bg-white dark:bg-[#1e1e22] border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none transition-all shadow-2xs"
           />
           {searchQuery && (
             <button
@@ -632,57 +948,98 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
           )}
         </div>
 
-        {/* Horizontally scrollable Topic filter chips */}
-        <div
-          role="tablist"
-          aria-label="Filter tasks by topic"
-          className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
-        >
-          {topicFilters.map((topic, idx) => {
-            const isActive = selectedTopic === topic;
-            const count = topicCounts[topic] ?? 0;
-            const isExtra = EXTRA_TASK_TOPICS.includes(topic);
-            const showExtraDivider =
-              isExtra && idx > 0 && !EXTRA_TASK_TOPICS.includes(topicFilters[idx - 1]);
-            return (
-              <React.Fragment key={topic}>
-                {showExtraDivider && (
-                  <span
-                    aria-hidden="true"
-                    className="h-4 w-px bg-zinc-300 dark:bg-zinc-700 shrink-0 mx-0.5"
-                  />
-                )}
+        {/* Active Track Tabs (only populated tracks are shown) */}
+        {topicFilters.length > 0 && (
+          <div
+            role="tablist"
+            aria-label="Filter tasks by track"
+            className="flex flex-wrap items-center gap-2"
+          >
+            {topicFilters.map(topic => {
+              const isActive = selectedTopic === topic;
+              const count = topicCounts[topic] ?? 0;
+              return (
                 <button
+                  key={topic}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => setSelectedTopic(topic)}
+                  onClick={() => {
+                    setSelectedTopic(topic);
+                    setSelectedSection('All');
+                  }}
                   className={`px-3 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0 flex items-center gap-1.5 transition-all cursor-pointer ${
                     isActive
                       ? 'tasklog-chip-active font-semibold shadow-2xs'
                       : 'bg-white dark:bg-[#1e1e22] border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:border-zinc-300 dark:hover:border-zinc-700'
                   }`}
                 >
-                  {isExtra && <Sparkles className="w-3 h-3 shrink-0 opacity-85" aria-hidden="true" />}
                   <span>{topic}</span>
-                  <span className="text-[10px] font-mono opacity-75">{count}</span>
+                  <span className="text-[10px] font-mono opacity-80">{count}</span>
                 </button>
-              </React.Fragment>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
 
-        {selectedTopic === 'Nice to know' && (
-          <div className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-zinc-600 dark:text-zinc-400 bg-zinc-100/80 dark:bg-[#1e1e22]/80 border border-zinc-200/80 dark:border-zinc-800">
-            <Sparkles className="w-3.5 h-3.5 tasklog-accent-text shrink-0" aria-hidden="true" />
-            <span>
-              Extra practice &amp; reference tasks — kept separate from your main Task Log sections.
-            </span>
+        {/* Subsections inside the active track */}
+        {activeSubsections.length > 0 && (
+          <div className="space-y-2 pt-1">
+            <div
+              role="tablist"
+              aria-label={`Filter ${selectedTopic} tasks by section`}
+              className="flex flex-wrap items-center gap-1.5 sm:gap-2"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={selectedSection === 'All'}
+                onClick={() => setSelectedSection('All')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer flex items-center gap-1.5 ${
+                  selectedSection === 'All'
+                    ? 'tasklog-chip-active font-semibold shadow-2xs'
+                    : 'bg-white dark:bg-[#1e1e22] border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:border-zinc-300 dark:hover:border-zinc-700'
+                }`}
+              >
+                <span>All Sections</span>
+                <span className="text-[10px] font-mono opacity-80">{tasksInTopic.length}</span>
+              </button>
+
+              {activeSubsections.map(sub => {
+                const isActive = selectedSection === sub.label;
+                const count = subsectionCounts[sub.label] ?? 0;
+                return (
+                  <button
+                    key={sub.label}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setSelectedSection(sub.label)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer flex items-center gap-1.5 ${
+                      isActive
+                        ? 'tasklog-chip-active font-semibold shadow-2xs'
+                        : 'bg-white dark:bg-[#1e1e22] border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:border-zinc-300 dark:hover:border-zinc-700'
+                    }`}
+                  >
+                    {renderSubsectionIcon(sub.label)}
+                    <span>{sub.label}</span>
+                    <span className="text-[10px] font-mono opacity-80">{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {activeSubsectionMeta && (
+              <div className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-zinc-600 dark:text-zinc-300 bg-zinc-100/80 dark:bg-[#1e1e22]/80 border border-zinc-200/80 dark:border-zinc-800">
+                {renderSubsectionIcon(activeSubsectionMeta.label)}
+                <span>{activeSubsectionMeta.description}</span>
+              </div>
+            )}
           </div>
         )}
       </div>
 
-      {/* Compact Task Cards List */}
+      {/* Task Cards List (Grouped by Subsection or Filtered) */}
       {TASK_LOG_ITEMS.length === 0 ? (
         <div className="py-14 px-4 text-center rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800 space-y-2.5 bg-white/50 dark:bg-[#1a1a1e]/40">
           <ClipboardList className="w-9 h-9 mx-auto tasklog-accent-text opacity-80" />
@@ -693,12 +1050,67 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
             Add a Markdown task file under <code>content/tasks/&lt;topic-slug&gt;/</code> using <code>TASKLOG.md</code> to see its steps here.
           </p>
         </div>
+      ) : groupedSections.length > 0 ? (
+        searchQuery.trim() && tasksInTopic.length === 0 ? (
+          <div className="py-12 px-4 text-center rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800 space-y-3 bg-white/50 dark:bg-[#1a1a1e]/40">
+            <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+              No tasks in {selectedTopic} match your search.
+            </p>
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              className="text-xs font-semibold px-3 py-1.5 rounded-lg tasklog-chip-active border cursor-pointer transition-opacity hover:opacity-90"
+            >
+              Clear search
+            </button>
+          </div>
+        ) : (
+          <div className="space-y-7">
+            {groupedSections.map(group => {
+              if (searchQuery.trim() && group.tasks.length === 0) {
+                return null;
+              }
+              return (
+                <section key={group.config.label} className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-zinc-200/80 dark:border-zinc-800/80">
+                    <div className="space-y-0.5 min-w-0">
+                      <div className="flex items-center gap-2">
+                        {renderSubsectionIcon(group.config.label)}
+                        <h2 className="text-sm sm:text-base font-bold text-zinc-900 dark:text-zinc-100">
+                          {group.config.label}
+                        </h2>
+                        <span className="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
+                          {group.tasks.length}
+                        </span>
+                      </div>
+                      <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                        {group.config.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  {group.tasks.length === 0 ? (
+                    <div className="py-6 px-4 text-center rounded-xl border border-dashed border-zinc-300 dark:border-zinc-800 bg-white/40 dark:bg-[#1a1a1e]/40">
+                      <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+                        {group.config.emptyMessage || `No tasks logged in ${group.config.label} yet.`}
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="space-y-2.5">
+                      {group.tasks.map(renderTaskCard)}
+                    </div>
+                  )}
+                </section>
+              );
+            })}
+          </div>
+        )
       ) : filteredTasks.length === 0 ? (
         <div className="py-12 px-4 text-center rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800 space-y-3 bg-white/50 dark:bg-[#1a1a1e]/40">
           {searchQuery.trim() ? (
             <>
               <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                No tasks in {selectedTopic} match your search.
+                No tasks in {selectedSection !== 'All' ? selectedSection : selectedTopic} match your search.
               </p>
               <button
                 type="button"
@@ -710,58 +1122,14 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
             </>
           ) : (
             <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-              No tasks logged for {selectedTopic} yet.
+              {activeSubsectionMeta?.emptyMessage ||
+                `No tasks logged for ${selectedSection !== 'All' ? selectedSection : selectedTopic} yet.`}
             </p>
           )}
         </div>
       ) : (
         <div className="space-y-2.5">
-          {filteredTasks.map(task => {
-            const isOpen = selectedTask?.id === task.id;
-            const slug = getTaskSlug(task);
-            return (
-              <article
-                key={task.id}
-                className="tasklog-card rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#1e1e1e] shadow-xs transition-colors"
-              >
-                <button
-                  ref={el => {
-                    cardButtonRefs.current[task.id] = el;
-                  }}
-                  type="button"
-                  onClick={e => openTaskDrawer(task, e.currentTarget)}
-                  aria-haspopup="dialog"
-                  aria-expanded={isOpen}
-                  data-task-slug={slug}
-                  className="w-full min-h-[48px] px-4 py-3 rounded-xl flex items-center justify-between gap-3 text-left hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--tasklog-accent)]"
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5 min-w-0 flex-1">
-                    <span className="tasklog-badge self-start sm:self-auto px-2 py-0.5 rounded-md text-[11px] font-semibold whitespace-nowrap shrink-0">
-                      {task.domain || task.topic}
-                    </span>
-                    <h2 className="text-sm sm:text-base font-bold text-zinc-900 dark:text-zinc-100 leading-snug break-words">
-                      {task.title}
-                    </h2>
-                  </div>
-
-                  <div className="flex items-center gap-2 shrink-0">
-                    {task.reference && (
-                      <span
-                        title="Includes reference"
-                        aria-label="Includes reference"
-                        className="inline-flex items-center justify-center p-1 rounded-md tasklog-accent-text opacity-85"
-                      >
-                        <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                      </span>
-                    )}
-                    <span className="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 font-mono text-[11px] font-medium whitespace-nowrap">
-                      {task.steps.length} {task.steps.length === 1 ? 'step' : 'steps'}
-                    </span>
-                  </div>
-                </button>
-              </article>
-            );
-          })}
+          {filteredTasks.map(renderTaskCard)}
         </div>
       )}
 
@@ -785,36 +1153,36 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({ onSelectTopic }) => {
             {/* Drawer Header */}
             <div className="shrink-0 px-4 sm:px-6 lg:px-8 py-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-[#18181b]/90 flex items-start justify-between gap-3">
               <div className="space-y-1.5 min-w-0 flex-1">
-                {selectedTask.domain && selectedTask.domain !== selectedTask.topic ? (
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="tasklog-badge inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold whitespace-nowrap">
-                      {selectedTask.domain}
-                    </span>
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium whitespace-nowrap bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-zinc-700/80">
-                      <Sparkles className="w-3 h-3 shrink-0 tasklog-accent-text" aria-hidden="true" />
-                      <span>{selectedTask.topic}</span>
-                    </span>
-                  </div>
-                ) : (
+                <div className="flex flex-wrap items-center gap-1.5">
                   <span className="tasklog-badge inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold whitespace-nowrap">
-                    {selectedTask.topic}
+                    {selectedTask.domain || selectedTask.topic}
                   </span>
-                )}
+                  {selectedTask.section && (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium whitespace-nowrap bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-zinc-700/80">
+                      {renderSubsectionIcon(selectedTask.section)}
+                      <span>{selectedTask.section}</span>
+                    </span>
+                  )}
+                  {renderTaskBadgePill(selectedTask.badge)}
+                </div>
                 <h2 className="text-base sm:text-xl font-bold text-zinc-900 dark:text-zinc-100 leading-snug break-words">
                   {selectedTask.title}
                 </h2>
               </div>
 
-              <button
-                ref={drawerCloseBtnRef}
-                type="button"
-                onClick={closeTaskDrawer}
-                aria-label="Close task drawer"
-                title="Close (Esc)"
-                className="p-2 rounded-lg text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--tasklog-accent)]"
-              >
-                <X className="w-5 h-5" />
-              </button>
+              <div className="flex items-center gap-1.5 shrink-0">
+                {renderFontZoomControl()}
+                <button
+                  ref={drawerCloseBtnRef}
+                  type="button"
+                  onClick={closeTaskDrawer}
+                  aria-label="Close task drawer"
+                  title="Close (Esc)"
+                  className="p-2 rounded-lg text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--tasklog-accent)]"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
             </div>
 
             {/* Scrollable Drawer Content */}

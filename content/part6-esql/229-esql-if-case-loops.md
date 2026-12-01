@@ -4,8 +4,8 @@ slug: esql-if-case-loops
 topicNumber: 229
 title: "Control Flow: IF, CASE & Loops (WHILE, FOR, LOOP, REPEAT)"
 part: 'Part 6: ESQL'
-sectionNumber: 45
-sectionTitle: 'Fundamentals'
+sectionNumber: 3
+sectionTitle: 'Variables, Declarations & Control Flow'
 versionBadge: 'ESQL'
 difficulty: Beginner
 readingTime: 4 min read

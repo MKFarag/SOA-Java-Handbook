@@ -1,9 +1,2410 @@
 [
   {
+    "id": "ace-mq/26-exercise-11-creating-a-runtime-aware-message-flow",
+    "order": 26,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "section": "From the PDF (Course Exercises Guide)",
+    "title": "Exercise 11: Creating a Runtime-Aware Message Flow",
+    "reference": "ACE Exercises.pdf (Course Exercises Guide WM668) — Exercise 11, pp. 263-275",
+    "steps": [
+      {
+        "number": 1,
+        "text": "Open ACE Toolkit in `C:\\Workspace\\Lab11` (with `ACENODE1 > server1` running) and import `C:\\labfiles\\Lab11-UDP\\RouteComplaintWithSubflow_PI.zip`, then open `RouteComplaint > Subflows > ErrorHandler_Subflow.subflow`:",
+        "links": [
+          {
+            "topicId": "topic-131",
+            "slug": "ace-first-time-launch",
+            "title": "ACE Toolkit Setup, Workspace, and Workbench Panels",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/26-exercise-11-creating-a-runtime-aware-message-flow-step-1.png",
+            "alt": "ErrorHandler_Subflow opened from imported RouteComplaintWithSubflow_PI.zip"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "Switch to the User Defined Properties tab on `ErrorHandler_Subflow.subflow`, right-click `Basic` -> Add Property, create `Subflow_Version` with Default Value `1.0`, and save:",
+        "links": [
+          {
+            "topicId": "topic-262",
+            "slug": "udp-bar-overrides-env-promotion",
+            "title": "User-Defined Properties (UDPs), BAR Overrides & Environment Promotion (DEV -> UAT -> PROD)",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/26-exercise-11-creating-a-runtime-aware-message-flow-step-2.png",
+            "alt": "User Defined Properties tab with Subflow_Version set to 1.0"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "text": "Return to Graph, right-click canvas -> Promote Property..., expand `ERROR_OUT > Basic`, select `Queue name`, and promote it under `ErrorHandler_Subflow > Basic` (`OK`). Verify `ERROR_OUT` now shows `Promoted to flow` at the node level:",
+        "links": [
+          {
+            "topicId": "topic-154",
+            "slug": "mq-nodes-overview",
+            "title": "IBM MQ Nodes: MQInput, MQOutput, MQGet, and MQReply",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/26-exercise-11-creating-a-runtime-aware-message-flow-step-3.png",
+            "alt": "Promote Property dialog promoting ERROR_OUT Queue name to ErrorHandler_Subflow"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/26-exercise-11-creating-a-runtime-aware-message-flow-step-3-2.png",
+            "alt": "ERROR_OUT node properties showing Promoted to flow indicator"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "text": "Open the Description properties of `ErrorHandler_Subflow` and enter two `$MQSI ... MQSI$` keyword tags in Long description, then save (`Ctrl+S`):",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "text",
+            "code": "$MQSI Subflow_Author = WM668 Student MQSI$\n$MQSI Subflow_Created = October 2019 MQSI$",
+            "explanations": [
+              {
+                "line": 1,
+                "endLine": 2,
+                "text": "ACE parses $MQSI Key = Value MQSI$ tokens during BAR packaging and surfaces them under deployed runtime Keywords."
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/26-exercise-11-creating-a-runtime-aware-message-flow-step-4.png",
+            "alt": "ErrorHandler_Subflow Long description defining MQSI keyword metadata"
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "text": "Create a new BAR file `UserProperties.bar`, select `RouteComplaint` on the Prepare tab, and click Build and Save:",
+        "links": [
+          {
+            "topicId": "topic-188",
+            "slug": "bar-packaging-and-ibmint",
+            "title": "BAR Packaging, Inspection, and Environment Overrides (ibmint package, mqsireadbar, mqsiapplybaroverride)",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/26-exercise-11-creating-a-runtime-aware-message-flow-step-5.png",
+            "alt": "UserProperties.bar Prepare tab building RouteComplaint"
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "text": "Switch to the Manage tab, expand `RouteComplaint > MyFlow.msgflow > MyFlow > ErrorHandler_Subflow`, confirm `Subflow_Version` (`1.0`) and promoted `Queue name` (`ERROR_OUT`) are exposed (while `ERROR_OUT` inside the subflow no longer exposes `Queue name`), override `Subflow_Version` to `1.2`, and save:",
+        "links": [],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/26-exercise-11-creating-a-runtime-aware-message-flow-step-6.png",
+            "alt": "UserProperties.bar Manage tab exposing Subflow_Version and Queue name"
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "text": "Switch back to Prepare, uncheck `Override configurable property values` so edits like `Subflow_Version = 1.2` survive future BAR rebuilds, click Build and Save, and deploy `UserProperties.bar` onto `ACENODE1 > server1`:",
+        "links": [],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/26-exercise-11-creating-a-runtime-aware-message-flow-step-7.png",
+            "alt": "Prepare tab unchecking Override configurable property values before rebuild"
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "text": "In Integration Explorer, select `ACENODE1 > server1 > RouteComplaint > ErrorHandler_Subflow` and check the Properties view to confirm the runtime Keywords `Subflow_Author` (`WM668 Student`) and `Subflow_Created` (`October 2019`) appear on the deployed server:",
+        "links": [
+          {
+            "topicId": "topic-131",
+            "slug": "ace-first-time-launch",
+            "title": "ACE Toolkit Setup, Workspace, and Workbench Panels",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/26-exercise-11-creating-a-runtime-aware-message-flow-step-8.png",
+            "alt": "Deployed ErrorHandler_Subflow Properties showing custom Keywords"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ace-mq/25-exercise-10-transforming-data-by-using-the-compute-and-javacompute-nodes",
+    "order": 25,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "section": "From the PDF (Course Exercises Guide)",
+    "title": "Exercise 10: Transforming Data by Using the Compute and JavaCompute Nodes",
+    "reference": "ACE Exercises.pdf (Course Exercises Guide WM668) — Exercise 10, pp. 242-262",
+    "steps": [
+      {
+        "number": 1,
+        "text": "Open ACE Toolkit in `C:\\Workspace\\Lab10` (ensure `ACENODE1 > server1` is running and `COMPLAINT_IN` / `COMPLAINT_OUT` queues exist on `ACEQM`), select New > Start from WSDL and/or XSD files, create application `RouteComplaint` importing `C:\\labfiles\\Lab10-Compute\\Complaint.xsd`:",
+        "links": [
+          {
+            "topicId": "topic-131",
+            "slug": "ace-first-time-launch",
+            "title": "ACE Toolkit Setup, Workspace, and Workbench Panels",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-135",
+            "slug": "create-first-application",
+            "title": "Create an ACE Application Project",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/25-exercise-10-transforming-data-by-using-the-compute-and-javacompute-nodes-step-1.png",
+            "alt": "Start from WSDL and/or XSD files wizard creating RouteComplaint"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "Rename `MyFlow.msgflow` to `RouteComplaintFlow.msgflow` and configure the MQ nodes: `COMPLAINT_IN` (`MQInput`, `Queue name`: `COMPLAINT_IN`, `XMLNSC`, QMGR `ACEQM`) and `COMPLAINT_OUT` (`MQOutput`, `Queue name`: `COMPLAINT_OUT`, QMGR `ACEQM`).",
+        "links": [
+          {
+            "topicId": "topic-154",
+            "slug": "mq-nodes-overview",
+            "title": "IBM MQ Nodes: MQInput, MQOutput, MQGet, and MQReply",
+            "part": "Part 5: ACE & MQ"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "text": "Part 1 — Compute Node (ESQL): Add a `Compute` node named `Complaint ID and Department` between `COMPLAINT_IN` and `COMPLAINT_OUT`, wire `Out -> In -> In`, and inspect the connections in Outline:",
+        "links": [
+          {
+            "topicId": "topic-151",
+            "slug": "compute-node-esql-transform",
+            "title": "Compute Node: Transform Messages with ESQL",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/25-exercise-10-transforming-data-by-using-the-compute-and-javacompute-nodes-step-3.png",
+            "alt": "RouteComplaintFlow with Compute node wired between COMPLAINT_IN and COMPLAINT_OUT"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "text": "Double-click `Complaint ID and Department` (module `{RouteComplaint}:Complaint_ID_and_Department`) and write the ESQL transformation that calls `CopyEntireMessage()`, builds `'COM' || UUIDASCHAR` into `<ADMIN><REFERENCE>`, and maps `<C_TYPE>` using a `CASE` expression (`'Order'` -> `'B01'`, `'Delivery'` -> `'C01'`, otherwise `'E01'`):",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "esql",
+            "code": "-- Reference ID and department mapping logic in ESQL\nSET OutputRoot.XMLNSC.CUSTOMERCOMPLAINT.ADMIN.REFERENCE = 'COM' || UUIDASCHAR;\nSET OutputRoot.XMLNSC.CUSTOMERCOMPLAINT.ADMIN.DEPT =\n  CASE InputRoot.XMLNSC.CUSTOMERCOMPLAINT.COMPLAINT.C_TYPE\n    WHEN 'Order' THEN 'B01'\n    WHEN 'Delivery' THEN 'C01'\n    ELSE 'E01'\n  END;",
+            "explanations": [
+              {
+                "line": 2,
+                "text": "Generates a unique reference prefixed with COM using UUIDASCHAR (after CopyEntireMessage())."
+              },
+              {
+                "line": 3,
+                "endLine": 8,
+                "text": "Maps C_TYPE to department code B01 (Order), C01 (Delivery), or E01 (fallback)."
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/25-exercise-10-transforming-data-by-using-the-compute-and-javacompute-nodes-step-4.png",
+            "alt": "Compute node Basic ESQL module property"
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "text": "Start Flow Exerciser (`server1`), send `Complaint_Order.xml`, `Complaint_Delivery.xml`, and `Complaint_Misc.xml` from `C:\\labfiles\\Lab10-Compute\\data`, and verify each `<ADMIN>` output (`B01`, `C01`, and `E01`), then stop recording:",
+        "links": [
+          {
+            "topicId": "topic-145",
+            "slug": "test-with-flow-exerciser",
+            "title": "Test and Inspect Flows with Flow Exerciser",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/25-exercise-10-transforming-data-by-using-the-compute-and-javacompute-nodes-step-5.png",
+            "alt": "Flow Exerciser Recorded Message showing ADMIN REFERENCE and DEPT B01"
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "text": "Part 2 — JavaCompute Node (Java): Delete (or disconnect) the `Compute` node, drag a `JavaCompute` node named `Complaint ID and Department` in its place (`RouteComplaint.ComplaintIDandDepartment`), and rewire `COMPLAINT_IN -> JavaCompute -> COMPLAINT_OUT`:",
+        "links": [
+          {
+            "topicId": "topic-149",
+            "slug": "transformation-nodes-decision",
+            "title": "Choose a Transformation Node (Mapping vs Compute vs JavaCompute)",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-152",
+            "slug": "javacompute-node-java-transform",
+            "title": "JavaCompute Node: Use Java Libraries & Custom Logic",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/25-exercise-10-transforming-data-by-using-the-compute-and-javacompute-nodes-step-6.png",
+            "alt": "JavaCompute node Basic Java class property"
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "text": "Double-click the `JavaCompute` node to launch New Java Compute Node Class (`Source folder`: `RouteComplaintJava`, `Package`: `RouteComplaint`, `Name`: `ComplaintIDandDepartment`, `Superclass`: `com.ibm.broker.javacompute.MbJavaComputeNode`):",
+        "links": [
+          {
+            "topicId": "topic-149",
+            "slug": "transformation-nodes-decision",
+            "title": "Choose a Transformation Node (Mapping vs Compute vs JavaCompute)",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-152",
+            "slug": "javacompute-node-java-transform",
+            "title": "JavaCompute Node: Use Java Libraries & Custom Logic",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/25-exercise-10-transforming-data-by-using-the-compute-and-javacompute-nodes-step-7.png",
+            "alt": "New Java Compute Node Class wizard for ComplaintIDandDepartment"
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "text": "Select the Modifying message class template (`new MbMessage(inMessage)` + `MbMessageAssembly`) and prepare the user code section inside `evaluate`:",
+        "links": [],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/25-exercise-10-transforming-data-by-using-the-compute-and-javacompute-nodes-step-8.png",
+            "alt": "Generated Modifying message class template inside ComplaintIDandDepartment.java"
+          }
+        ]
+      },
+      {
+        "number": 9,
+        "text": "Add the Java logic using `UUID.randomUUID().toString()` and `outMessage.evaluateXPath(...)` to insert `ADMIN/REFERENCE` (`\"COM\" + ref`) and assign `ADMIN/DEPT` (`B01` for `Order`, `C01` for `Delivery`, else `E01`), apply the Quick Fix > Import 'UUID' (java.util) prompt, and save:",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "java",
+            "code": "String ref = \"COM\" + UUID.randomUUID().toString();\noutMessage.evaluateXPath(\"?CUSTOMERCOMPLAINT/?ADMIN/?REFERENCE[set-value('\" + ref + \"')]\");\nString ctype = (String) outMessage.evaluateXPath(\"string(/CUSTOMERCOMPLAINT/COMPLAINT/C_TYPE)\");",
+            "explanations": [
+              {
+                "line": 1,
+                "text": "Creates the unique COM-prefixed complaint reference using java.util.UUID."
+              },
+              {
+                "line": 2,
+                "text": "Uses ? syntax in evaluateXPath to create missing <ADMIN>/<REFERENCE> elements and set the reference string."
+              },
+              {
+                "line": 3,
+                "text": "Extracts <C_TYPE> so the Java logic can assign B01 (Order), C01 (Delivery), or E01."
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/25-exercise-10-transforming-data-by-using-the-compute-and-javacompute-nodes-step-9.png",
+            "alt": "Eclipse Quick Fix importing java.util.UUID in ComplaintIDandDepartment.java"
+          }
+        ]
+      },
+      {
+        "number": 10,
+        "text": "Re-test `Complaint_Order.xml`, `Complaint_Delivery.xml`, and `Complaint_Misc.xml` in Flow Exerciser (or keep both nodes side-by-side writing to `COMPLAINT_OUT` and `COMPLAINT_OUT2`) to confirm identical `<ADMIN>` output from both ESQL and Java:",
+        "links": [
+          {
+            "topicId": "topic-145",
+            "slug": "test-with-flow-exerciser",
+            "title": "Test and Inspect Flows with Flow Exerciser",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/25-exercise-10-transforming-data-by-using-the-compute-and-javacompute-nodes-step-10.png",
+            "alt": "JavaCompute output test verifying ADMIN fields"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/25-exercise-10-transforming-data-by-using-the-compute-and-javacompute-nodes-step-10-2.png",
+            "alt": "Optional side-by-side flow comparing Compute and JavaCompute nodes"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ace-mq/24-exercise-9-referencing-a-database-in-a-map",
+    "order": 24,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "section": "From the PDF (Course Exercises Guide)",
+    "title": "Exercise 9: Referencing a Database in a Map",
+    "reference": "ACE Exercises.pdf (Course Exercises Guide WM668) — Exercise 9, pp. 199-241",
+    "steps": [
+      {
+        "number": 1,
+        "text": "Run `C:\\labfiles\\Lab09-DBMap\\CreateQueues.mqsc` on `ACEQM` (`COMPLAINT_IN`, `COMPLAINT_FAILURE`, `COMPLAINT_OUT`, `DLQ`), open ACE Toolkit in `C:\\Workspace\\Lab09` (with `ACENODE1 > server1` running), and import `C:\\labfiles\\Lab09-DBMap\\DB_StartingApp_PI.zip` (`RouteComplaint` application with `DB.msgflow`).",
+        "links": [
+          {
+            "topicId": "topic-131",
+            "slug": "ace-first-time-launch",
+            "title": "ACE Toolkit Setup, Workspace, and Workbench Panels",
+            "part": "Part 5: ACE & MQ"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "Create Shared Library `ComplaintDataModels`, import COBOL copybook `C:\\labfiles\\Lab09-DBMap\\data\\COMPLAINT_IN.cpy` (`CUSTOMER-COMPLAINT` -> `COMPLAINT_IN.xsd`) and XML schema `C:\\labfiles\\Lab09-DBMap\\data\\COMPLAINT_OUT.xsd`, then right-click `RouteComplaint -> Manage Library references` and check `ComplaintDataModels`:",
+        "links": [
+          {
+            "topicId": "topic-136",
+            "slug": "static-vs-shared-library",
+            "title": "Static vs Shared Libraries: Compare, Create, and Reference",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/24-exercise-9-referencing-a-database-in-a-map-step-2.png",
+            "alt": "Import COBOL Copybook wizard for COMPLAINT_IN.cpy"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/24-exercise-9-referencing-a-database-in-a-map-step-2-2.png",
+            "alt": "Linking Shared Library ComplaintDataModels to RouteComplaint"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "text": "Switch to Data view or create Data Design Project `DB_DATA_PROJECT`, connect to both local DB2 databases (`SAMPLE` and `MSGSTORE`, JDBC port `50000`, User `Administrator` / Password `passw0rd`, Schema `ADMINISTRATOR`), discover their table definitions, then right-click `RouteComplaint -> Manage included projects` and include `DB_DATA_PROJECT`:",
+        "links": [],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/24-exercise-9-referencing-a-database-in-a-map-step-3.png",
+            "alt": "DB2 connection parameters for JDBC discovery on port 50000"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/24-exercise-9-referencing-a-database-in-a-map-step-3-2.png",
+            "alt": "Manage included projects linking DB_DATA_PROJECT to RouteComplaint"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "text": "Open `DB.msgflow`: set `COMPLAINT_IN` Input Message Parsing to `DFDL` (`{}:CUSTOMERCOMPLAINT`) and all MQ nodes to QMGR `ACEQM`. Wire `COMPLAINT_IN.Out -> Database Store Msg -> Map to Complaint_Out -> COMPLAINT_OUT.In`, and configure `Database Store Msg` (`Data source` = `MSGSTORE`) with its ESQL insert statement:",
+        "links": [
+          {
+            "topicId": "topic-154",
+            "slug": "mq-nodes-overview",
+            "title": "IBM MQ Nodes: MQInput, MQOutput, MQGet, and MQReply",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "esql",
+            "code": "INSERT INTO Database.ADMINISTRATOR.COMPLAIN(MSGID, RECEIVED, MESSAGE)\nVALUES (Root.MQMD.MsgId, CURRENT_TIMESTAMP, ASBITSTREAM(Root));",
+            "explanations": [
+              {
+                "line": 1,
+                "endLine": 2,
+                "text": "Logs each inbound message into MSGSTORE using its MQ MsgId, current timestamp, and serialized binary bitstream."
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/24-exercise-9-referencing-a-database-in-a-map-step-4.jpg",
+            "alt": "DB.msgflow wired through Database Store Msg and Map to Complaint_Out"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/24-exercise-9-referencing-a-database-in-a-map-step-4-2.png",
+            "alt": "COMPLAINT_IN Input Message Parsing set to DFDL CUSTOMERCOMPLAINT"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/24-exercise-9-referencing-a-database-in-a-map-step-4-3.png",
+            "alt": "Database Store Msg Data source MSGSTORE configuration"
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "text": "Double-click `Map to Complaint_Out` to create the `.map` (`Input`: `CUSTOMERCOMPLAINT {}` from `ComplaintDataModels`, `Output`: `Complaint_Out {}`), click Auto Map (`Similarity` threshold `60%`, deselect `Accounts/Account/Type` and `Admin/Text`), and manually wire `COMPLAINT/C_REF -> Complaint/Reference`:",
+        "links": [],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/24-exercise-9-referencing-a-database-in-a-map-step-5.png",
+            "alt": "Map creation inputs and outputs selecting CUSTOMERCOMPLAINT and Complaint_Out"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/24-exercise-9-referencing-a-database-in-a-map-step-5-2.png",
+            "alt": "Auto Map wizard matching similar elements between schemas"
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "text": "Click Select rows from a database on the map toolbar, choose `SAMPLE > ADMINISTRATOR.EMPLOYEE` columns `FIRSTNME`, `LASTNAME`, and `PHONENO` with `SQL where clause` = `EMPLOYEE.WORKDEPT = 'C01' AND EMPLOYEE.JOB = 'MANAGER'`, wire `Select -> Complaint_Out.Admin`, map `FIRSTNME`/`LASTNAME`/`PHONENO` inside the nested map (`FirstName`, `LastName`, `Phone`), and apply Quick Fix > Set cardinality to first index, then save:",
+        "links": [
+          {
+            "topicId": "topic-228",
+            "slug": "esql-arrays-and-cardinality",
+            "title": "Arrays, CARDINALITY & JSON.Array",
+            "part": "Part 6: ESQL"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/24-exercise-9-referencing-a-database-in-a-map-step-6.png",
+            "alt": "Nested Map mapping DB2 Select columns into Manager element"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/24-exercise-9-referencing-a-database-in-a-map-step-6-2.png",
+            "alt": "Modify Database Select query selecting C01 MANAGER details"
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "text": "Verify the ODBC DSN for `MSGSTORE` in the ACE Console (`mqsicvp`), confirming `Connection established`:",
+        "links": [
+          {
+            "topicId": "topic-218",
+            "slug": "sql-server-credentials-mqsicvp-test",
+            "title": "Configure Database Credentials, Verify with mqsicvp, and Query SQL Server",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "bash",
+            "code": "mqsicvp -n MSGSTORE -u Administrator -p passw0rd"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/24-exercise-9-referencing-a-database-in-a-map-step-7.png",
+            "alt": "mqsicvp output verifying ODBC connectivity to MSGSTORE"
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "text": "Create Policy Project `DefaultPolicies` -> JDBC Providers policy named `SAMPLE` (`Database name`: `SAMPLE`, `DB2 Universal Database`, `localhost`, port `50000`, JARs `C:\\Program Files\\IBM\\SQLLIB\\java`, `useProvidedSchemaNames`, Security identity `mydbuser`), deploy `DefaultPolicies` to `ACENODE1 > server1`, set credentials via `mqsisetdbparms`, and restart `ACENODE1`:",
+        "links": [
+          {
+            "topicId": "topic-139",
+            "slug": "policy-projects-and-packaging-rules",
+            "title": "Policy Projects and Resource Packaging Rules",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "bash",
+            "code": "mqsisetdbparms ACENODE1 -n jdbc::mydbuser -u Administrator -p passw0rd"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/24-exercise-9-referencing-a-database-in-a-map-step-8.png",
+            "alt": "JDBC Providers policy SAMPLE properties in DefaultPolicies"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/24-exercise-9-referencing-a-database-in-a-map-step-8-2.png",
+            "alt": "DefaultPolicies deployed onto ACENODE1 server1"
+          }
+        ]
+      },
+      {
+        "number": 9,
+        "text": "Deploy Shared Library `ComplaintDataModels` to `server1` first, then start Flow Exerciser, send `C:\\labfiles\\Lab09-DBMap\\data\\Complaint_2d_cwf.txt`, and verify the output tree contains `<Manager>` (`Betty`, `Bacon`, `4891`):",
+        "links": [
+          {
+            "topicId": "topic-136",
+            "slug": "static-vs-shared-library",
+            "title": "Static vs Shared Libraries: Compare, Create, and Reference",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-145",
+            "slug": "test-with-flow-exerciser",
+            "title": "Test and Inspect Flows with Flow Exerciser",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/24-exercise-9-referencing-a-database-in-a-map-step-9.png",
+            "alt": "Flow Exerciser Recorded Message showing enriched Manager fields"
+          }
+        ]
+      },
+      {
+        "number": 10,
+        "text": "Return Flow Exerciser to edit mode, feed `Complaint_2d_cwf.txt` via `amqsput COMPLAINT_IN ACEQM < C:\\labfiles\\Lab09-DBMap\\data\\Complaint_2d_cwf.txt` (or verify existing insert), and query DB2 CLP (`db2`) to confirm the audit row in `ADMINISTRATOR.COMPLAIN`:",
+        "links": [
+          {
+            "topicId": "topic-210",
+            "slug": "amqsput-send-test-message",
+            "title": "Test, Consume, and Browse MQ Queues from CLI (amqsput, amqsget, amqsbcg)",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-145",
+            "slug": "test-with-flow-exerciser",
+            "title": "Test and Inspect Flows with Flow Exerciser",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "sql",
+            "code": "select * from ADMINISTRATOR.COMPLAIN"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/24-exercise-9-referencing-a-database-in-a-map-step-10.png",
+            "alt": "DB2 CLP query confirming inserted complaint row in ADMINISTRATOR.COMPLAIN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ace-mq/23-exercise-8-implementing-explicit-error-handling",
+    "order": 23,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "section": "From the PDF (Course Exercises Guide)",
+    "title": "Exercise 8: Implementing Explicit Error Handling",
+    "reference": "ACE Exercises.pdf (Course Exercises Guide WM668) — Exercise 8, pp. 173-198",
+    "steps": [
+      {
+        "number": 1,
+        "text": "Create the required queues (`COMPLAINT_IN`, `COMPLAINT_FAILURE`, `COMPLAINT_FALSE`, `COMPLAINT_OUT`, `ERROR_OUT`, `DLQ`) on `ACEQM`, then open ACE Toolkit in `C:\\Workspace\\Lab08` (with `ACENODE1 > server1` running) and import `C:\\labfiles\\Lab08-ErrorHandler\\RouteComplaint_PI.zip`:",
+        "links": [
+          {
+            "topicId": "topic-131",
+            "slug": "ace-first-time-launch",
+            "title": "ACE Toolkit Setup, Workspace, and Workbench Panels",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "bash",
+            "code": "runmqsc ACEQM < C:\\labfiles\\Lab08-ErrorHandler\\CreateQueues.mqsc"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/23-exercise-8-implementing-explicit-error-handling-step-1.png",
+            "alt": "Imported MyFlow message flow from RouteComplaint_PI.zip"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "Under `RouteComplaint`, create a new Subflow named `ErrorHandler_Subflow`, rename its `Input` node to `Catch`, and delete its `Output` node:",
+        "links": [],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/23-exercise-8-implementing-explicit-error-handling-step-2.png",
+            "alt": "ErrorHandler_Subflow with Input renamed to Catch"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "text": "Add a `ResetContentDescriptor` node renamed `Parse as BLOB`, and set `Basic > Message domain` to `BLOB` and check `Reset message domain`:",
+        "links": [
+          {
+            "topicId": "topic-153",
+            "slug": "resetcontentdescriptor-switch-parser",
+            "title": "ResetContentDescriptor Node: Switch Message Domain Mid-Flow",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-144",
+            "slug": "message-domains-parsers",
+            "title": "Message Domains and Parsers (JSON, XMLNSC, DFDL, BLOB, MIME, SOAP)",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/23-exercise-8-implementing-explicit-error-handling-step-3.png",
+            "alt": "ResetContentDescriptor node Parse as BLOB configured for BLOB domain"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "text": "Add a `Compute` node renamed `Capture Error` with `Basic > ESQL module` = `{default}:Capture_ExceptionList`. Inside its ESQL module, maintain `SHARED INT s_Counter` to count errors, copy headers with `CopyMessageHeaders()`, serialize the full `InputExceptionList` using `getLastExceptionDetail`, and write summary fields into `OutputRoot.MQRFH2.usr`:",
+        "links": [
+          {
+            "topicId": "topic-227",
+            "slug": "esql-write-output-fields",
+            "title": "Building Output Messages & Parser Domains",
+            "part": "Part 6: ESQL"
+          },
+          {
+            "topicId": "topic-151",
+            "slug": "compute-node-esql-transform",
+            "title": "Compute Node: Transform Messages with ESQL",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/23-exercise-8-implementing-explicit-error-handling-step-4.png",
+            "alt": "Compute node Capture Error mapped to {default}:Capture_ExceptionList"
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "text": "Add `TryCatch` (`Try Catch`), `MQOutput` (`ERROR_OUT`, Queue `ERROR_OUT`, QMGR `ACEQM`), and `FileOutput` (`Write error to file`: Directory `C:\\labfiles`, File `errorout.txt`, `Write directly to the output file`, Request Data location `$Root`), then wire `Catch -> Parse as BLOB -> Capture Error -> Try Catch` (`Try -> ERROR_OUT.In`, `Catch -> Write error to file.In`) and save:",
+        "links": [
+          {
+            "topicId": "topic-154",
+            "slug": "mq-nodes-overview",
+            "title": "IBM MQ Nodes: MQInput, MQOutput, MQGet, and MQReply",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-161",
+            "slug": "fileinput-node",
+            "title": "File Nodes: FileInput, FileOutput, and FileRead",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/23-exercise-8-implementing-explicit-error-handling-step-5.png",
+            "alt": "Nodes arranged inside ErrorHandler_Subflow before wiring"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/23-exercise-8-implementing-explicit-error-handling-step-5-2.jpg",
+            "alt": "FileOutput Write error to file Basic properties for C:\\labfiles\\errorout.txt"
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "text": "Open `MyFlow.msgflow`, update all MQ nodes (`COMPLAINT_IN`, `COMPLAINT_FAILURE`, `COMPLAINT_FALSE`, `COMPLAINT_OUT`) to QMGR `ACEQM`, right-click canvas -> `Add Subflow...` -> select `ErrorHandler_Subflow`, wire `COMPLAINT_IN.Catch -> ErrorHandler_Subflow.Catch`, and save:",
+        "links": [
+          {
+            "topicId": "topic-154",
+            "slug": "mq-nodes-overview",
+            "title": "IBM MQ Nodes: MQInput, MQOutput, MQGet, and MQReply",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/23-exercise-8-implementing-explicit-error-handling-step-6.png",
+            "alt": "Adding ErrorHandler_Subflow to MyFlow.msgflow"
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "text": "Test 1 (Normal Path): Start Flow Exerciser (`server1`), send `C:\\labfiles\\Lab08-ErrorHandler\\data\\Complaint.xml` (`VERSION=2`), verify the message flows to `COMPLAINT_OUT`, then return to edit mode (leaving `RouteComplaint` deployed):",
+        "links": [
+          {
+            "topicId": "topic-145",
+            "slug": "test-with-flow-exerciser",
+            "title": "Test and Inspect Flows with Flow Exerciser",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/23-exercise-8-implementing-explicit-error-handling-step-7.png",
+            "alt": "Flow Exerciser Send Message configured with Complaint.xml"
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "text": "Test 2 (`ERROR_OUT` Error Handling): In MQ Explorer, set `COMPLAINT_OUT > Properties > General > Put messages` to `Inhibited`, put `Complaint.xml` to `COMPLAINT_IN` via RfhUtil or Flow Exerciser (`View path`), and verify rollback triggers `COMPLAINT_IN.Catch` and routes the enriched message to `ERROR_OUT`:",
+        "links": [
+          {
+            "topicId": "topic-133",
+            "slug": "ace-machine-hierarchy",
+            "title": "ACE & IBM MQ Architecture and Role Boundaries",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-145",
+            "slug": "test-with-flow-exerciser",
+            "title": "Test and Inspect Flows with Flow Exerciser",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/23-exercise-8-implementing-explicit-error-handling-step-8.png",
+            "alt": "Setting COMPLAINT_OUT Put messages to Inhibited in MQ Explorer"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/23-exercise-8-implementing-explicit-error-handling-step-8-2.png",
+            "alt": "Flow Exerciser highlighting rollback path into ErrorHandler_Subflow"
+          }
+        ]
+      },
+      {
+        "number": 9,
+        "text": "Inspect `Environment` in Flow Exerciser or read `ERROR_OUT` in RfhUtil (`usr` tab) to verify the `ErrorHandler` counter (`<Counter>1</Counter>`), `<ErrorNumber>2667</ErrorNumber>`, and serialized `<ExceptionDump>`:",
+        "links": [
+          {
+            "topicId": "topic-145",
+            "slug": "test-with-flow-exerciser",
+            "title": "Test and Inspect Flows with Flow Exerciser",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/23-exercise-8-implementing-explicit-error-handling-step-9.png",
+            "alt": "Flow Exerciser Recorded Message showing ErrorHandler Environment values"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/23-exercise-8-implementing-explicit-error-handling-step-9-2.png",
+            "alt": "RfhUtil usr tab displaying MQRFH2 ErrorHandler properties from ERROR_OUT"
+          }
+        ]
+      },
+      {
+        "number": 10,
+        "text": "Test 3 (Fallback File Logging): In MQ Explorer, set `ERROR_OUT` `Put messages` to `Inhibited` as well, send `Complaint.xml` again (forcing `TryCatch.Catch`), and inspect `C:\\labfiles\\errorout.txt` showing the `<ExceptionDump>`, incremented `<Counter>2</Counter>`, and original `<CUSTOMERCOMPLAINT>` payload (remember to reset both queues to `Allowed`):",
+        "links": [
+          {
+            "topicId": "topic-133",
+            "slug": "ace-machine-hierarchy",
+            "title": "ACE & IBM MQ Architecture and Role Boundaries",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/23-exercise-8-implementing-explicit-error-handling-step-10.png",
+            "alt": "C:\\labfiles\\errorout.txt showing Counter 2, ErrorNumber 2667, and XML body"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ace-mq/22-exercise-7-using-problem-determination-tools",
+    "order": 22,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "section": "From the PDF (Course Exercises Guide)",
+    "title": "Exercise 7: Using Problem Determination Tools",
+    "reference": "ACE Exercises.pdf (Course Exercises Guide WM668) — Exercise 7, pp. 132-172",
+    "steps": [
+      {
+        "number": 1,
+        "text": "In the ACE Console, create `COBOL_IN`, `XML_OUT`, and `DLQ` on `ACEQM`, then open ACE Toolkit in `C:\\Workspace\\Lab07` (with `ACENODE1 > server1` running) and import `C:\\labfiles\\Lab07-PDTools\\ProblemDeterminationApp_PI.zip`:",
+        "links": [
+          {
+            "topicId": "topic-131",
+            "slug": "ace-first-time-launch",
+            "title": "ACE Toolkit Setup, Workspace, and Workbench Panels",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "bash",
+            "code": "runmqsc ACEQM < C:\\labfiles\\Lab07-PDTools\\CreateQueues.mqsc"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/22-exercise-7-using-problem-determination-tools-step-1.png",
+            "alt": "PD.msgflow imported with COBOL_IN, Transform_to_XML, and XML_OUT"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "Drag a `Trace` node from the Construction drawer between `COBOL_IN` and `Transform_to_XML`, configure its `Basic` properties (`Destination` = `File`, `File Path` = `C:\\labfiles\\Lab07-PDTools\\Trace.txt`, and `Pattern`), update both MQ nodes to use `ACEQM`, and save:",
+        "links": [
+          {
+            "topicId": "topic-154",
+            "slug": "mq-nodes-overview",
+            "title": "IBM MQ Nodes: MQInput, MQOutput, MQGet, and MQReply",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-165",
+            "slug": "trycatch-throw-and-trace-nodes",
+            "title": "TryCatch, Throw, and Trace Nodes: Error Control and Debug Logging",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "text",
+            "code": "Trace at ${CURRENT_TIMESTAMP}\nRoot=${Root}"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/22-exercise-7-using-problem-determination-tools-step-2.png",
+            "alt": "Trace node properties writing to Trace.txt"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/22-exercise-7-using-problem-determination-tools-step-2-2.png",
+            "alt": "Completed flow wiring COBOL_IN -> Trace -> Transform_to_XML -> XML_OUT"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "text": "Create BAR file `PDLAB.bar`, build and save `ProblemDetermination`, deploy it onto `ACENODE1 > server1`, and confirm deployment Event `9326` in Windows Event Viewer > Application:",
+        "links": [
+          {
+            "topicId": "topic-188",
+            "slug": "bar-packaging-and-ibmint",
+            "title": "BAR Packaging, Inspection, and Environment Overrides (ibmint package, mqsireadbar, mqsiapplybaroverride)",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/22-exercise-7-using-problem-determination-tools-step-3.png",
+            "alt": "Building PDLAB.bar with ProblemDetermination application"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/22-exercise-7-using-problem-determination-tools-step-3-2.png",
+            "alt": "Windows Event Viewer Application log showing Event 9326 for PDLAB.bar"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "text": "Open RfhUtil, connect to `ACEQM` queue `COBOL_IN`, open `C:\\labfiles\\Lab07-PDTools\\data\\Complaint_cwf.txt`, click Write Q, then select `XML_OUT`, click Read Q, switch `Data Format` to `XML` on the `Data` tab to view the transformed `<CUSTOMERCOMPLAINT>` output, and inspect `C:\\labfiles\\Lab07-PDTools\\Trace.txt`:",
+        "links": [],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/22-exercise-7-using-problem-determination-tools-step-4.png",
+            "alt": "RfhUtil configured to write Complaint_cwf.txt to COBOL_IN"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/22-exercise-7-using-problem-determination-tools-step-4-2.png",
+            "alt": "Transformed XML message read from XML_OUT in RfhUtil"
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "text": "Disable `Trace` node execution globally for `server1` by editing `C:\\ProgramData\\IBM\\MQSI\\components\\ACENODE1\\servers\\server1\\server.conf.yaml` (`traceNodeLevel: false`), then restart `server1` in ACE Toolkit so trace output pauses cleanly.",
+        "links": [
+          {
+            "topicId": "topic-174",
+            "slug": "mqsiprofile-and-command-console",
+            "title": "Initialize ACE CLI Environment and Fix 'mqsi' Not Recognized (mqsiprofile)",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-186",
+            "slug": "independent-integration-server",
+            "title": "Independent Integration Servers and server.conf.yaml Configuration",
+            "part": "Part 5: ACE & MQ"
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "text": "Inject a queue error for user trace testing: open `PDLAB.bar > Manage`, set `XML_OUT` `Queue name` to `INVALIDQ`, save and deploy to `server1`, enable user trace via `mqsichangetrace`, and verify `userTraceOn: true` in the ACE Web UI:",
+        "links": [
+          {
+            "topicId": "topic-193",
+            "slug": "mqsichangetrace-troubleshooting",
+            "title": "Capture, Extract, and Format ACE Trace Logs (mqsichangetrace, mqsireadlog, mqsiformatlog)",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-195",
+            "slug": "ace-web-ui-and-rest-admin",
+            "title": "Monitor and Administer Flows with ACE Web UI and REST Admin Port",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "bash",
+            "code": "mqsichangetrace ACENODE1 -u -e server1 -l debug"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/22-exercise-7-using-problem-determination-tools-step-6.png",
+            "alt": "BAR Manage tab overriding XML_OUT queue to INVALIDQ"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/22-exercise-7-using-problem-determination-tools-step-6-2.png",
+            "alt": "ACE Web UI showing userTraceOn active on server1"
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "text": "Put another test message to `COBOL_IN` using RfhUtil (the message rolls back and moves to `DLQ`). Open `ACENODE1.server1.userTrace.0` to inspect `BIP2666E` (`reason code 2085`), decode `2085` with `mqrc`, check Event Viewer Event `2666`, and stop user trace in the Web UI:",
+        "links": [
+          {
+            "topicId": "topic-173",
+            "slug": "common-mq-connection-errors",
+            "title": "Troubleshoot IBM MQ Errors (MQRC Codes, AMQERR01.LOG, and mqrc)",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-210",
+            "slug": "amqsput-send-test-message",
+            "title": "Test, Consume, and Browse MQ Queues from CLI (amqsput, amqsget, amqsbcg)",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "bash",
+            "code": "mqrc 2085\n# Returns: 2085  0x00000825  MQRC_UNKNOWN_OBJECT_NAME"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/22-exercise-7-using-problem-determination-tools-step-7.png",
+            "alt": "ACENODE1.server1.userTrace.0 showing BIP2666E and rollback entries"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/22-exercise-7-using-problem-determination-tools-step-7-2.png",
+            "alt": "Windows Event Viewer displaying Error Event 2666 for INVALIDQ"
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "text": "Enable the Message Flow Debugger: set `jvmDebugPort: 2311` in `C:\\ProgramData\\IBM\\MQSI\\components\\ACENODE1\\servers\\server1\\server.conf.yaml`, restart `server1`, add breakpoints on the `COBOL_IN.Out -> Trace.In` wire and inside `Transform_to_XML.esql`, and create an IBM App Connect Enterprise Debug launch configuration (`localhost`, Port `2311`, add Message Flow Container `ProblemDetermination`):",
+        "links": [
+          {
+            "topicId": "topic-174",
+            "slug": "mqsiprofile-and-command-console",
+            "title": "Initialize ACE CLI Environment and Fix 'mqsi' Not Recognized (mqsiprofile)",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-186",
+            "slug": "independent-integration-server",
+            "title": "Independent Integration Servers and server.conf.yaml Configuration",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/22-exercise-7-using-problem-determination-tools-step-8.png",
+            "alt": "Debug configuration set to port 2311 with ProblemDetermination"
+          }
+        ]
+      },
+      {
+        "number": 9,
+        "text": "Write `Complaint_cwf.txt` to `COBOL_IN` via RfhUtil: ACE Toolkit switches to the Debug perspective and pauses at the breakpoint. Use Step Into / Step Over and inspect/edit fields such as `VERSION` in the Variables view:",
+        "links": [
+          {
+            "topicId": "topic-131",
+            "slug": "ace-first-time-launch",
+            "title": "ACE Toolkit Setup, Workspace, and Workbench Panels",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/22-exercise-7-using-problem-determination-tools-step-9.png",
+            "alt": "Debug perspective paused at COBOL_IN wire breakpoint"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/22-exercise-7-using-problem-determination-tools-step-9-2.png",
+            "alt": "Variables view inspecting and modifying message tree fields during debug"
+          }
+        ]
+      },
+      {
+        "number": 10,
+        "text": "Click Resume so execution reaches the broken `XML_OUT` node and inspect the red `!` breakpoint showing `ExceptionList` (`2666 Failed to open queue`), then click Disconnect and remove breakpoints:",
+        "links": [],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/22-exercise-7-using-problem-determination-tools-step-10.png",
+            "alt": "Debugger ExceptionList showing error 2666 on XML_OUT"
+          }
+        ]
+      },
+      {
+        "number": 11,
+        "text": "Right-click `PD.msgflow -> Test Message Flow` (`ProblemDetermination.mbtest`), import `Complaint_cwf.txt`, switch Configuration to manual `PDLAB.bar` (`Change location...` -> check `Trace and debug`), click Send Message to observe `Timeout` / `MQJE001 Completion Code '2', Reason '2085'`, and click Terminate Debugger:",
+        "links": [],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/22-exercise-7-using-problem-determination-tools-step-11.png",
+            "alt": "Test Client Trace and debug deployment location setup"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/22-exercise-7-using-problem-determination-tools-step-11-2.png",
+            "alt": "Test Client failure details displaying MQJE001 Reason 2085"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ace-mq/21-exercise-6-processing-file-data",
+    "order": 21,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "section": "From the PDF (Course Exercises Guide)",
+    "title": "Exercise 6: Processing File Data",
+    "reference": "ACE Exercises.pdf (Course Exercises Guide WM668) — Exercise 6, pp. 119-131",
+    "steps": [
+      {
+        "number": 1,
+        "text": "In the ACE Console, run `CreateQueues.mqsc` on `ACEQM` to create `RECORDS` and `DLQ`:",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "bash",
+            "code": "runmqsc ACEQM < C:\\labfiles\\Lab06-Files\\CreateQueues.mqsc"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/21-exercise-6-processing-file-data-step-1.png",
+            "alt": "runmqsc output creating RECORDS and DLQ queues"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "Open ACE Toolkit in `C:\\Workspace\\Lab06` (ensure `ACENODE1 > server1` is running), create Application `FileToQueue` and Message Flow `GetEmployeeRecords`, add a `FileInput` node (`EmployeeFile`) wired to an `MQOutput` node (`EmployeeRecords`), and save:",
+        "links": [
+          {
+            "topicId": "topic-154",
+            "slug": "mq-nodes-overview",
+            "title": "IBM MQ Nodes: MQInput, MQOutput, MQGet, and MQReply",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-161",
+            "slug": "fileinput-node",
+            "title": "File Nodes: FileInput, FileOutput, and FileRead",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/21-exercise-6-processing-file-data-step-2.png",
+            "alt": "FileToQueue GetEmployeeRecords flow with FileInput and MQOutput"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "text": "Import `C:\\labfiles\\Lab06-Files\\EmployeeDFDLModel.zip` via `File -> Import -> IBM Integration -> Project Interchange` (adding shared library `EmployeeFile`), then right-click `FileToQueue -> Manage Library references` and select `EmployeeFile`:",
+        "links": [
+          {
+            "topicId": "topic-136",
+            "slug": "static-vs-shared-library",
+            "title": "Static vs Shared Libraries: Compare, Create, and Reference",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/21-exercise-6-processing-file-data-step-3.png",
+            "alt": "Importing EmployeeDFDLModel.zip shared library"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/21-exercise-6-processing-file-data-step-3-2.png",
+            "alt": "Linking EmployeeFile library reference to FileToQueue"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "text": "Configure the `EmployeeFile` (`FileInput`) node properties and save (`Ctrl+S`):",
+        "links": [
+          {
+            "topicId": "topic-161",
+            "slug": "fileinput-node",
+            "title": "File Nodes: FileInput, FileOutput, and FileRead",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/21-exercise-6-processing-file-data-step-4.png",
+            "alt": "FileInput Basic properties for directory and archive action"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/21-exercise-6-processing-file-data-step-4-2.png",
+            "alt": "FileInput Input Message Parsing set to DFDL Employee"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/21-exercise-6-processing-file-data-step-4-3.png",
+            "alt": "FileInput Records and Elements set to Fixed Length 60 bytes"
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "text": "Configure the `EmployeeRecords` (`MQOutput`) node: set `Basic > Queue name` = `RECORDS` and `MQ Connection` = `Local queue manager` -> `ACEQM`, then save:",
+        "links": [
+          {
+            "topicId": "topic-154",
+            "slug": "mq-nodes-overview",
+            "title": "IBM MQ Nodes: MQInput, MQOutput, MQGet, and MQReply",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-168",
+            "slug": "link-node-to-queue-manager",
+            "title": "MQ Transport Modes and Direct Queue Manager Connectivity (LOCAL vs CLIENT, -q)",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/21-exercise-6-processing-file-data-step-5.png",
+            "alt": "EmployeeRecords MQOutput properties for RECORDS on ACEQM"
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "text": "Click Start Recording (Flow Exerciser -> `server1`), then copy `EMPLOYEE.TXT` from `C:\\labfiles\\Lab06-Files\\data` into `C:\\labfiles\\Lab06-Files` (the file is processed and moved to `mqsiarchive`). Click View path to verify 4 parsed employee messages passed through the flow:",
+        "links": [
+          {
+            "topicId": "topic-145",
+            "slug": "test-with-flow-exerciser",
+            "title": "Test and Inspect Flows with Flow Exerciser",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/21-exercise-6-processing-file-data-step-6.png",
+            "alt": "Flow Exerciser View path displaying 4 parsed Employee records"
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "text": "Refresh `Queues` in IBM MQ Explorer and browse `RECORDS` to verify 4 separate messages (60 bytes each, e.g., `Braden Jasmine 19791224President & CEO 01`):",
+        "links": [
+          {
+            "topicId": "topic-133",
+            "slug": "ace-machine-hierarchy",
+            "title": "ACE & IBM MQ Architecture and Role Boundaries",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/21-exercise-6-processing-file-data-step-7.png",
+            "alt": "MQ Explorer RECORDS queue containing 4 individual 60-byte messages"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ace-mq/20-exercise-5-creating-a-dfdl-model",
+    "order": 20,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "section": "From the PDF (Course Exercises Guide)",
+    "title": "Exercise 5: Creating a DFDL Model",
+    "reference": "ACE Exercises.pdf (Course Exercises Guide WM668) — Exercise 5, pp. 102-118",
+    "badge": "Previously Required",
+    "steps": [
+      {
+        "number": 1,
+        "text": "Inspect the sample delimited file `C:\\labfiles\\Lab05-DFDL\\SampleComplaintReply.txt` (`|` separates body and trailer records; `+++` separates fields inside each record), then open ACE Toolkit in `C:\\Workspace\\Lab05` and create Shared Library `DFDL Models`:",
+        "links": [
+          {
+            "topicId": "topic-136",
+            "slug": "static-vs-shared-library",
+            "title": "Static vs Shared Libraries: Compare, Create, and Reference",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-131",
+            "slug": "ace-first-time-launch",
+            "title": "ACE Toolkit Setup, Workspace, and Workbench Panels",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "text",
+            "code": "Delivery+++XYZ123ABC+++My order was delivered in time, but the package was torn|C01-COM684a2da-384+++Your complaint has been received"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/20-exercise-5-creating-a-dfdl-model-step-1.png",
+            "alt": "New Shared Library wizard creating DFDL Models"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "Right-click `DFDL Models -> New -> Message Model`, select Record-oriented text, and click Next:",
+        "links": [
+          {
+            "topicId": "topic-265",
+            "slug": "dfdl-schemas-csv-fixed-width",
+            "title": "DFDL Schemas: Parsing & Serializing CSV, Fixed-Width & Flat Files",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/20-exercise-5-creating-a-dfdl-model-step-2.png",
+            "alt": "New Message Model dialog with Record-oriented text selected"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "text": "Select Create a DFDL schema file using this wizard to guide you, name the schema `Complaint_Reply` (`Complaint_Reply.xsd`), and configure the wizard options: uncheck `The first record is a header`, keep `The last record is a trailer` checked, set Body fields = `3` (clear initiator), Trailer fields = `2` (clear initiator), record separator = `|` (`%#124;`), and uncheck `All fields have an initiator`, then click Finish:",
+        "links": [
+          {
+            "topicId": "topic-265",
+            "slug": "dfdl-schemas-csv-fixed-width",
+            "title": "DFDL Schemas: Parsing & Serializing CSV, Fixed-Width & Flat Files",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/20-exercise-5-creating-a-dfdl-model-step-3.png",
+            "alt": "DFDL Schema wizard create guided schema options"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/20-exercise-5-creating-a-dfdl-model-step-3-2.png",
+            "alt": "DFDL record, trailer, and separator configuration"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "text": "In `Complaint_Reply.xsd`, rename the elements to match the business structure: rename `body` -> `YourComplaint` (`body_elem1` -> `Type`, `body_elem2` -> `Reference`, `body_elem3` -> `Text`) and rename `trailer` -> `Reply` (`trailer_elem1` -> `OurReference`, `trailer_elem2` -> `Text`), and set `YourComplaint` `Max Occurs` to `1`:",
+        "links": [],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/20-exercise-5-creating-a-dfdl-model-step-4.png",
+            "alt": "Renamed DFDL schema elements under Complaint_Reply"
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "text": "Configure DFDL delimiters in the Properties view and save (`Ctrl+S`): set `Separator` on the root `sequence` (`Complaint_Reply`) to `|`, and set `Separator` on both child `sequence` elements (`YourComplaint` and `Reply`) to `+++`:",
+        "links": [
+          {
+            "topicId": "topic-131",
+            "slug": "ace-first-time-launch",
+            "title": "ACE Toolkit Setup, Workspace, and Workbench Panels",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/20-exercise-5-creating-a-dfdl-model-step-5.png",
+            "alt": "Root sequence Delimiters Separator set to pipe"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/20-exercise-5-creating-a-dfdl-model-step-5-2.png",
+            "alt": "Child sequences Delimiters Separator set to +++"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/20-exercise-5-creating-a-dfdl-model-step-5-3.png",
+            "alt": "Element properties confirming Max Occurs 1 on YourComplaint"
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "text": "Click Test Parse Model in the DFDL editor toolbar, choose `C:\\labfiles\\Lab05-DFDL\\SampleComplaintReply.txt` with Encoding `UTF-8`, switch to the DFDL Test perspective, and verify the delimiters (`+++` and `|`) highlight cleanly and the Logical Instance tree populates every element:",
+        "links": [
+          {
+            "topicId": "topic-142",
+            "slug": "life-of-one-message",
+            "title": "Message Execution Lifecycle, Logical Trees, and Transactions",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/20-exercise-5-creating-a-dfdl-model-step-6.png",
+            "alt": "Test Parse Model dialog with SampleComplaintReply.txt and UTF-8"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/20-exercise-5-creating-a-dfdl-model-step-6-2.png",
+            "alt": "DFDL Test perspective showing highlighted delimiters and Logical Instance"
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "text": "Click Test Serialize Model, select `<From 'DFDL Test - Logical Instance View'>`, and confirm the serialized text matches the original delimited string in `SampleComplaintReply.txt`:",
+        "links": [],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/20-exercise-5-creating-a-dfdl-model-step-7.png",
+            "alt": "Test Serialize Model dialog reading from Logical Instance View"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/20-exercise-5-creating-a-dfdl-model-step-7-2.png",
+            "alt": "Serialized output matching the original delimited payload"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ace-mq/19-exercise-4-adding-flow-control-to-a-message-flow-application",
+    "order": 19,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "section": "From the PDF (Course Exercises Guide)",
+    "title": "Exercise 4: Adding Flow Control to a Message Flow Application",
+    "reference": "ACE Exercises.pdf (Course Exercises Guide WM668) — Exercise 4, pp. 76-101",
+    "steps": [
+      {
+        "number": 1,
+        "text": "In the ACE Console, run `CreateQueues.mqsc` on `ACEQM` to define `DLQ`, `STORES.IN`, `FAILURE`, `STOREA`, `STOREB`, and `STOREC`:",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "bash",
+            "code": "runmqsc ACEQM < C:\\labfiles\\Lab04-Routing\\CreateQueues.mqsc"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/19-exercise-4-adding-flow-control-to-a-message-flow-application-step-1.png",
+            "alt": "MQSC queue creation output for Exercise 4 queues"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "Prepare `ACEQM` for Flow Exerciser client connections: in MQ Explorer, open `ACEQM > Properties > Extended` and clear `Connection authentication`, then run `runmqsc ACEQM` to add the `JAVA.CHANNEL` user map rule and refresh security:",
+        "links": [
+          {
+            "topicId": "topic-197",
+            "slug": "runmqsc-and-mqsc-basics",
+            "title": "IBM MQ Core Objects and the runmqsc Admin Shell",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-133",
+            "slug": "ace-machine-hierarchy",
+            "title": "ACE & IBM MQ Architecture and Role Boundaries",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "bash",
+            "code": "runmqsc ACEQM\nSET CHLAUTH('JAVA.CHANNEL') TYPE(USERMAP) CLNTUSER('mquser') USERSRC(MAP) MCAUSER('mquser') ACTION(ADD)\nrefresh security type(connauth)\nend"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/19-exercise-4-adding-flow-control-to-a-message-flow-application-step-2.png",
+            "alt": "Clearing Connection authentication under ACEQM Extended Properties"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/19-exercise-4-adding-flow-control-to-a-message-flow-application-step-2-2.png",
+            "alt": "CHLAUTH USERMAP rule added and security refreshed in runmqsc"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "text": "Open ACE Toolkit in `C:\\Workspace\\Lab04` (ensure `ACENODE1 > server1` is started), import `C:\\labfiles\\Lab04-Routing\\RoutingApp_PI.zip`, and open `RouteFlow.msgflow`.",
+        "links": [
+          {
+            "topicId": "topic-131",
+            "slug": "ace-first-time-launch",
+            "title": "ACE Toolkit Setup, Workspace, and Workbench Panels",
+            "part": "Part 5: ACE & MQ"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "text": "Update `MQ Connection > Destination queue manager name` from `IIBQM` to `ACEQM` on every MQ node in the flow (`STORES`, `FAILURE`, `STOREA`, `STOREB`, `STOREC`):",
+        "links": [
+          {
+            "topicId": "topic-168",
+            "slug": "link-node-to-queue-manager",
+            "title": "MQ Transport Modes and Direct Queue Manager Connectivity (LOCAL vs CLIENT, -q)",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-154",
+            "slug": "mq-nodes-overview",
+            "title": "IBM MQ Nodes: MQInput, MQOutput, MQGet, and MQReply",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/19-exercise-4-adding-flow-control-to-a-message-flow-application-step-4.png",
+            "alt": "Updating Destination queue manager name to ACEQM"
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "text": "From the Routing palette drawer, add a `Route` node between `STORES` and the store output nodes. Right-click `Route -> Add Output Terminal` three times to create `StoresA`, `StoresB`, and `StoresC`:",
+        "links": [
+          {
+            "topicId": "topic-140",
+            "slug": "what-is-a-message-flow",
+            "title": "Message Flows (.msgflow): Architecture, Creation, and Wiring",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-163",
+            "slug": "route-vs-filter-node",
+            "title": "Routing Nodes: Route, Filter, RouteToLabel, and Label",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/19-exercise-4-adding-flow-control-to-a-message-flow-application-step-5.png",
+            "alt": "Adding Route node and custom output terminals StoresA, StoresB, StoresC"
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "text": "On the `Route` node `Basic > Filter table`, click Add -> Edit to open the XPath Expression Builder, click Add Data Type, and select `inputrec` from `StoreProducts.xsd` (`XMLNSC` domain):",
+        "links": [
+          {
+            "topicId": "topic-163",
+            "slug": "route-vs-filter-node",
+            "title": "Routing Nodes: Route, Filter, RouteToLabel, and Label",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/19-exercise-4-adding-flow-control-to-a-message-flow-application-step-6.png",
+            "alt": "XPath Expression Builder Add Data Type selection"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/19-exercise-4-adding-flow-control-to-a-message-flow-application-step-6-2.png",
+            "alt": "StoreProducts.xsd inputrec added to XPath Data Types"
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "text": "Define all three filter expressions in the `Route` `Filter table` mapping `<store-number>` ranges to each terminal:",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "text",
+            "code": "$Root/XMLNSC/inputrec/store-number<=1000                                             -> StoresA\n$Root/XMLNSC/inputrec/store-number>1000 and $Root/XMLNSC/inputrec/store-number<=5000 -> StoresB\n$Root/XMLNSC/inputrec/store-number>5000                                              -> StoresC"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/19-exercise-4-adding-flow-control-to-a-message-flow-application-step-7.png",
+            "alt": "Route Filter table showing all three XPath routing conditions"
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "text": "Wire `STORES.Out -> Route.In`, `Route.StoresA -> STOREA.In`, `Route.StoresB -> STOREB.In`, and `Route.StoresC -> STOREC.In`, verify the connections in Outline, and save (`Ctrl+S`):",
+        "links": [],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/19-exercise-4-adding-flow-control-to-a-message-flow-application-step-8.png",
+            "alt": "Completed RouteFlow wiring and Outline check"
+          }
+        ]
+      },
+      {
+        "number": 9,
+        "text": "Click Start Recording (Flow Exerciser -> `server1`), send each test XML payload from `C:\\labfiles\\Lab04-Routing\\data` (`Stores201.xml`, `Stores4444.xml`, `Stores7777.xml`), and verify each message highlights its matching `STOREA`, `STOREB`, or `STOREC` path:",
+        "links": [
+          {
+            "topicId": "topic-145",
+            "slug": "test-with-flow-exerciser",
+            "title": "Test and Inspect Flows with Flow Exerciser",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/19-exercise-4-adding-flow-control-to-a-message-flow-application-step-9.png",
+            "alt": "Flow Exerciser Send Message importing Stores201.xml"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/19-exercise-4-adding-flow-control-to-a-message-flow-application-step-9-2.png",
+            "alt": "Green execution trace highlighting the matching Route output path"
+          }
+        ]
+      },
+      {
+        "number": 10,
+        "text": "Return to edit mode and test real MQ queue delivery (since Flow Exerciser stubs output nodes) by sending the XML payloads with `amqsput` and verifying queue depths in MQ Explorer:",
+        "links": [
+          {
+            "topicId": "topic-210",
+            "slug": "amqsput-send-test-message",
+            "title": "Test, Consume, and Browse MQ Queues from CLI (amqsput, amqsget, amqsbcg)",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-133",
+            "slug": "ace-machine-hierarchy",
+            "title": "ACE & IBM MQ Architecture and Role Boundaries",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "bash",
+            "code": "amqsput STORES.IN ACEQM < C:\\labfiles\\Lab04-Routing\\data\\Stores201.xml\namqsput STORES.IN ACEQM < C:\\labfiles\\Lab04-Routing\\data\\Stores4444.xml\namqsput STORES.IN ACEQM < C:\\labfiles\\Lab04-Routing\\data\\Stores7777.xml"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/19-exercise-4-adding-flow-control-to-a-message-flow-application-step-10.png",
+            "alt": "MQ Explorer confirming routed messages in STOREA, STOREB, and STOREC"
+          },
+          {
+            "type": "note",
+            "text": "Inside Flow Exerciser, output nodes (`STOREA`/`STOREB`/`STOREC`) are simulated in trace mode rather than written to physical MQ queues; run `amqsput` after exiting recording mode to verify actual MQ queue depths."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ace-mq/18-exercise-3-connecting-to-ibm-mq",
+    "order": 18,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "section": "From the PDF (Course Exercises Guide)",
+    "title": "Exercise 3: Connecting to IBM MQ",
+    "reference": "ACE Exercises.pdf (Course Exercises Guide WM668) — Exercise 3, pp. 49-75",
+    "steps": [
+      {
+        "number": 1,
+        "text": "Open IBM MQ Explorer and create queue manager `ACEQM` (`QM_ACEQM` wizard): specify `DLQ` as the Dead-letter queue, configure the TCP listener on port `1414`, and start `ACEQM`:",
+        "links": [
+          {
+            "topicId": "topic-202",
+            "slug": "define-qlocal-create-queue",
+            "title": "Local Queue Management (DEFINE, DISPLAY, ALTER, CLEAR, DELETE QLOCAL)",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-199",
+            "slug": "crtmqm-create-queue-manager",
+            "title": "Queue Manager Lifecycle and Status (crtmqm, strmqm, endmqm, dltmqm, dspmq, dspmqver)",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/18-exercise-3-connecting-to-ibm-mq-step-1.png",
+            "alt": "Create Queue Manager wizard for ACEQM with Dead-letter queue DLQ"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/18-exercise-3-connecting-to-ibm-mq-step-1-2.png",
+            "alt": "Create Queue Manager listener port 1414"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "Under `ACEQM > Queues`, create 4 Local queues: `DLQ`, `MQTOP.IN`, `MQTOP.OUT1`, and `MQTOP.OUT2`:",
+        "links": [],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/18-exercise-3-connecting-to-ibm-mq-step-2.png",
+            "alt": "Local queues DLQ, MQTOP.IN, MQTOP.OUT1, MQTOP.OUT2 created in MQ Explorer"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "text": "In the ACE Console, create `ACENODE1` and `ACENODE2` associated with `ACEQM` (Web UI ports `4414` and `4415`), then open ACE Toolkit in `C:\\Workspace\\Lab03` and start both integration nodes:",
+        "links": [
+          {
+            "topicId": "topic-178",
+            "slug": "mqsicreatebroker-and-mqsideletebroker",
+            "title": "Integration Node Lifecycle (mqsicreatebroker, mqsistart, mqsistop, mqsideletebroker)",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-131",
+            "slug": "ace-first-time-launch",
+            "title": "ACE Toolkit Setup, Workspace, and Workbench Panels",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "bash",
+            "code": "mqsicreatebroker ACENODE1 -i aceadmin -a passw0rd -q ACEQM\nmqsicreatebroker ACENODE2 -i aceadmin -a passw0rd -q ACEQM"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/18-exercise-3-connecting-to-ibm-mq-step-3.png",
+            "alt": "ACENODE1 and ACENODE2 created and started in Integration Explorer"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "text": "Under Integration Explorer, verify `server1` exists on `ACENODE1` and create `server2` on `ACENODE2`:",
+        "links": [
+          {
+            "topicId": "topic-131",
+            "slug": "ace-first-time-launch",
+            "title": "ACE Toolkit Setup, Workspace, and Workbench Panels",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/18-exercise-3-connecting-to-ibm-mq-step-4.png",
+            "alt": "Integration servers server1 on ACENODE1 and server2 on ACENODE2"
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "text": "Create a new Application `MQTOP` and Message Flow `MQTOPFlow`. Drag an `MQInput` node (`ACEQM_MQTOP.IN`) and an `MQOutput` node (`ACEQM_MQTOP.OUT`) onto the canvas and wire `Out -> In`.",
+        "links": [
+          {
+            "topicId": "topic-154",
+            "slug": "mq-nodes-overview",
+            "title": "IBM MQ Nodes: MQInput, MQOutput, MQGet, and MQReply",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-135",
+            "slug": "create-first-application",
+            "title": "Create an ACE Application Project",
+            "part": "Part 5: ACE & MQ"
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "text": "Configure `ACEQM_MQTOP.IN` (`Basic > Queue name`: `MQTOP.IN`, `MQ Connection > Connection`: `Local queue manager`, `Destination queue manager name`: `ACEQM`) and `ACEQM_MQTOP.OUT` (`Queue name`: `MQTOP.OUT1`, `Local queue manager`, `ACEQM`), then save (`Ctrl+S`):",
+        "links": [
+          {
+            "topicId": "topic-168",
+            "slug": "link-node-to-queue-manager",
+            "title": "MQ Transport Modes and Direct Queue Manager Connectivity (LOCAL vs CLIENT, -q)",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/18-exercise-3-connecting-to-ibm-mq-step-6.png",
+            "alt": "MQInput Basic Queue name MQTOP.IN"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/18-exercise-3-connecting-to-ibm-mq-step-6-2.png",
+            "alt": "MQ Connection set to Local queue manager ACEQM"
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "text": "Click Start Recording (select `ACENODE1 > server1`). In MQ Explorer, right-click `MQTOP.IN -> Put Test Message...`, send one test message, verify `MQTOP.OUT1` depth increases to `1`, and click View path in ACE Toolkit:",
+        "links": [
+          {
+            "topicId": "topic-210",
+            "slug": "amqsput-send-test-message",
+            "title": "Test, Consume, and Browse MQ Queues from CLI (amqsput, amqsget, amqsbcg)",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-133",
+            "slug": "ace-machine-hierarchy",
+            "title": "ACE & IBM MQ Architecture and Role Boundaries",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/18-exercise-3-connecting-to-ibm-mq-step-7.png",
+            "alt": "Put Test Message into MQTOP.IN in MQ Explorer"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/18-exercise-3-connecting-to-ibm-mq-step-7-2.png",
+            "alt": "Flow Exerciser View path confirmation"
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "text": "Click Return flow to edit mode (keeping `MQTOP` deployed on `server1`), feed 15 messages into `MQTOP.IN` with `amqsput`, verify `MQTOP.OUT1` reaches depth `16`, then right-click `MQTOP.OUT1 -> Clear Messages...` (`MQGET API calls`) to reset both output queues to `0`:",
+        "links": [
+          {
+            "topicId": "topic-154",
+            "slug": "mq-nodes-overview",
+            "title": "IBM MQ Nodes: MQInput, MQOutput, MQGet, and MQReply",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-210",
+            "slug": "amqsput-send-test-message",
+            "title": "Test, Consume, and Browse MQ Queues from CLI (amqsput, amqsget, amqsbcg)",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "bash",
+            "code": "amqsput MQTOP.IN ACEQM < C:\\labfiles\\Lab03-MQ\\data.txt"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/18-exercise-3-connecting-to-ibm-mq-step-8.png",
+            "alt": "amqsput feeding 15 messages from data.txt to MQTOP.IN"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/18-exercise-3-connecting-to-ibm-mq-step-8-2.png",
+            "alt": "MQTOP.OUT1 queue depth showing 16 processed messages"
+          }
+        ]
+      },
+      {
+        "number": 9,
+        "text": "Expand `Independent Resources > TestModeBarFiles > MQTOPproject.TestMode.bar`, open its Manage tab, change `ACEQM_MQTOP.OUT` `Queue name` override from `MQTOP.OUT1` to `MQTOP.OUT2`, save the BAR file, and drag-deploy it onto `ACENODE2 > server2`:",
+        "links": [
+          {
+            "topicId": "topic-135",
+            "slug": "create-first-application",
+            "title": "Create an ACE Application Project",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-190",
+            "slug": "mqsideploy-command",
+            "title": "Deploy and Remove BAR Applications (mqsideploy)",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/18-exercise-3-connecting-to-ibm-mq-step-9.png",
+            "alt": "BAR Manage tab overriding ACEQM_MQTOP.OUT Queue name to MQTOP.OUT2"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/18-exercise-3-connecting-to-ibm-mq-step-9-2.png",
+            "alt": "Modified BAR file deployed onto ACENODE2 server2"
+          }
+        ]
+      },
+      {
+        "number": 10,
+        "text": "Run `amqsput MQTOP.IN ACEQM < C:\\labfiles\\Lab03-MQ\\data.txt` again while both `server1` and `server2` listen on `MQTOP.IN`. Refresh Queues in MQ Explorer and browse `MQTOP.OUT1` and `MQTOP.OUT2` to verify workload sharing (`7` + `8` = `15` unique messages with zero duplicates):",
+        "links": [
+          {
+            "topicId": "topic-210",
+            "slug": "amqsput-send-test-message",
+            "title": "Test, Consume, and Browse MQ Queues from CLI (amqsput, amqsget, amqsbcg)",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-133",
+            "slug": "ace-machine-hierarchy",
+            "title": "ACE & IBM MQ Architecture and Role Boundaries",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/18-exercise-3-connecting-to-ibm-mq-step-10.png",
+            "alt": "MQTOP.OUT1 and MQTOP.OUT2 splitting the 15 messages across both nodes"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/18-exercise-3-connecting-to-ibm-mq-step-10-2.png",
+            "alt": "Browsing unique messages inside MQTOP.OUT1 and MQTOP.OUT2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ace-mq/17-exercise-2-creating-a-message-flow-application",
+    "order": 17,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "section": "From the PDF (Course Exercises Guide)",
+    "title": "Exercise 2: Creating a Message Flow Application",
+    "reference": "ACE Exercises.pdf (Course Exercises Guide WM668) — Exercise 2, pp. 32-48",
+    "steps": [
+      {
+        "number": 1,
+        "text": "Open ACE Toolkit with workspace `C:\\Workspace\\Lab02` (connect to `server1` on `localhost:7600`), click `File -> New -> Application`, name it `HTTPReplyApp`, and click Finish:",
+        "links": [
+          {
+            "topicId": "topic-131",
+            "slug": "ace-first-time-launch",
+            "title": "ACE Toolkit Setup, Workspace, and Workbench Panels",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/17-exercise-2-creating-a-message-flow-application-step-1.png",
+            "alt": "New Application wizard for HTTPReplyApp"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "Under `HTTPReplyApp`, create a new Message Flow named `HTTPReplyFlow`:",
+        "links": [
+          {
+            "topicId": "topic-140",
+            "slug": "what-is-a-message-flow",
+            "title": "Message Flows (.msgflow): Architecture, Creation, and Wiring",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/17-exercise-2-creating-a-message-flow-application-step-2.png",
+            "alt": "New Message Flow wizard for HTTPReplyFlow"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "text": "From the Palette, drag `HTTPInput` (HTTP drawer), `FileOutput` (File drawer), and `HTTPReply` (HTTP drawer) onto the canvas, wire `HTTPInput.Out -> FileOutput.In` and `FileOutput.Out -> HTTPReply.In`, then use `Align Middle` and `Distribute Horizontally` to arrange the flow cleanly:",
+        "links": [
+          {
+            "topicId": "topic-159",
+            "slug": "httpinput-and-httpreply-nodes",
+            "title": "HTTP & REST Nodes: HTTPInput, HTTPReply, and HTTPRequest",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-161",
+            "slug": "fileinput-node",
+            "title": "File Nodes: FileInput, FileOutput, and FileRead",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/17-exercise-2-creating-a-message-flow-application-step-3.png",
+            "alt": "HTTP Palette drawer showing HTTPInput and HTTPReply"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/17-exercise-2-creating-a-message-flow-application-step-3-2.png",
+            "alt": "Wired HTTPReplyFlow aligned horizontally"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "text": "Select `HTTPInput`, open `Properties > Basic`, and set `Path suffix for URL` to `/test` (so the flow listens on `http://localhost:7800/test`):",
+        "links": [
+          {
+            "topicId": "topic-159",
+            "slug": "httpinput-and-httpreply-nodes",
+            "title": "HTTP & REST Nodes: HTTPInput, HTTPReply, and HTTPRequest",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/17-exercise-2-creating-a-message-flow-application-step-4.png",
+            "alt": "HTTPInput Basic properties with /test URL suffix"
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "text": "Select `FileOutput`, open `Properties > Basic`, set `Directory` to `c:\\labfiles`, `File name or pattern` to `httpreply.log.txt`, and `Mode for writing to file` to `Write directly to the output file (append if file exists)`, then save (`Ctrl+S`):",
+        "links": [
+          {
+            "topicId": "topic-161",
+            "slug": "fileinput-node",
+            "title": "File Nodes: FileInput, FileOutput, and FileRead",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/17-exercise-2-creating-a-message-flow-application-step-5.png",
+            "alt": "FileOutput Basic properties configured for httpreply.log.txt"
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "text": "Click Start Recording (Flow Exerciser) to deploy `HTTPReplyApp` to `server1`, open a web browser to `http://localhost:7800/test` to trigger the flow, and confirm `c:\\labfiles\\httpreply.log.txt` records the incoming HTTP request line:",
+        "links": [
+          {
+            "topicId": "topic-145",
+            "slug": "test-with-flow-exerciser",
+            "title": "Test and Inspect Flows with Flow Exerciser",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/17-exercise-2-creating-a-message-flow-application-step-6.png",
+            "alt": "Browser request to http://localhost:7800/test"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/17-exercise-2-creating-a-message-flow-application-step-6-2.png",
+            "alt": "HTTP request line written to c:\\labfiles\\httpreply.log.txt"
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "text": "Back in ACE Toolkit, click View path in the Flow Exerciser toolbar and click the envelope icons to inspect the recorded `HTTPInputMessage` headers (`X-Original-HTTP-Command`, `Host`, `Accept`), then stop recording to return to edit mode:",
+        "links": [
+          {
+            "topicId": "topic-145",
+            "slug": "test-with-flow-exerciser",
+            "title": "Test and Inspect Flows with Flow Exerciser",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-131",
+            "slug": "ace-first-time-launch",
+            "title": "ACE Toolkit Setup, Workspace, and Workbench Panels",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/17-exercise-2-creating-a-message-flow-application-step-7.png",
+            "alt": "Recorded Message tree for HTTPInput in Flow Exerciser"
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "text": "Right-click `server1` in Integration Explorer -> `Start Web User Interface` (`http://localhost:7600/?tab=0`), open `HTTPReplyApp > HTTPReplyFlow`, and inspect the deployed `Properties` and `Statistics` tabs:",
+        "links": [
+          {
+            "topicId": "topic-131",
+            "slug": "ace-first-time-launch",
+            "title": "ACE Toolkit Setup, Workspace, and Workbench Panels",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/17-exercise-2-creating-a-message-flow-application-step-8.png",
+            "alt": "ACE Web User Interface showing HTTPReplyApp and HTTPReplyFlow"
+          }
+        ]
+      },
+      {
+        "number": 9,
+        "text": "Test runtime flow control from the Web UI by stopping `HTTPReplyFlow` (confirming `http://localhost:7800/test` returns HTTP `404 Not Found` while stopped) and starting the flow again:",
+        "links": [
+          {
+            "topicId": "topic-229",
+            "slug": "esql-if-case-loops",
+            "title": "Control Flow: IF, CASE & Loops (WHILE, FOR, LOOP, REPEAT)",
+            "part": "Part 6: ESQL"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/17-exercise-2-creating-a-message-flow-application-step-9.png",
+            "alt": "Stopping HTTPReplyFlow from the ACE Web User Interface"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ace-mq/16-exercise-1-importing-and-testing-a-message-flow",
+    "order": 16,
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "section": "From the PDF (Course Exercises Guide)",
+    "title": "Exercise 1: Importing and Testing a Message Flow",
+    "reference": "ACE Exercises.pdf (Course Exercises Guide WM668) — Exercise 1, pp. 8-31",
+    "steps": [
+      {
+        "number": 1,
+        "text": "Open the IBM App Connect Enterprise Console and create an independent integration server working directory at `c:\\aceserver`:",
+        "links": [
+          {
+            "topicId": "topic-174",
+            "slug": "mqsiprofile-and-command-console",
+            "title": "Initialize ACE CLI Environment and Fix 'mqsi' Not Recognized (mqsiprofile)",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-186",
+            "slug": "independent-integration-server",
+            "title": "Independent Integration Servers and server.conf.yaml Configuration",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "bash",
+            "code": "mqsicreateworkdir c:\\aceserver"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "text": "Start the integration server (`server1`) using that working directory and verify the console reports `BIP8071I` with REST Admin port `7600` and HTTP listener port `7800` (keep this console window open):",
+        "links": [
+          {
+            "topicId": "topic-195",
+            "slug": "ace-web-ui-and-rest-admin",
+            "title": "Monitor and Administer Flows with ACE Web UI and REST Admin Port",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-182",
+            "slug": "integration-servers-managed",
+            "title": "Managed Integration Servers: Architecture and Lifecycle Commands",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "bash",
+            "code": "IntegrationServer --name server1 --work-dir c:\\aceserver"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/16-exercise-1-importing-and-testing-a-message-flow-step-2.png",
+            "alt": "Integration Server startup output showing port 7600 and 7800"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "text": "Launch ACE Toolkit with workspace `C:\\Workspace\\Lab01`, then right-click `Integration Servers` in Integration Explorer -> `Connect to an integration server`, enter Host `localhost` and Port `7600`, and verify `server1` connects (green arrow):",
+        "links": [
+          {
+            "topicId": "topic-131",
+            "slug": "ace-first-time-launch",
+            "title": "ACE Toolkit Setup, Workspace, and Workbench Panels",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/16-exercise-1-importing-and-testing-a-message-flow-step-3.png",
+            "alt": "Connect to an integration server context menu"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/16-exercise-1-importing-and-testing-a-message-flow-step-3-2.png",
+            "alt": "Connect to Integration Server dialog with localhost 7600"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/16-exercise-1-importing-and-testing-a-message-flow-step-3-3.png",
+            "alt": "Connected server1 Properties panel in Integration Explorer"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "text": "Import the Project Interchange file via `File -> Import -> IBM Integration -> Project Interchange`, browse to `C:\\labfiles\\Lab01-TestSimpleFlow\\SimpleFlowWithMap_PI.zip`, select all resources (`Transformation_Map` application and `Message Model` library), and click Finish:",
+        "links": [
+          {
+            "topicId": "topic-265",
+            "slug": "dfdl-schemas-csv-fixed-width",
+            "title": "DFDL Schemas: Parsing & Serializing CSV, Fixed-Width & Flat Files",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/16-exercise-1-importing-and-testing-a-message-flow-step-4.png",
+            "alt": "Import Project Interchange dialog for SimpleFlowWithMap_PI.zip"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/16-exercise-1-importing-and-testing-a-message-flow-step-4-2.png",
+            "alt": "Imported Transformation_Map application and Message Model library"
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "text": "Expand `Transformation_Map > Flows` and open `Transformation_Map.msgflow`. Click `HTTP Input` to check its `Basic > Path suffix for URL` (`/Transformation_Map`), and inspect the node list in the Outline view:",
+        "links": [],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/16-exercise-1-importing-and-testing-a-message-flow-step-5.png",
+            "alt": "HTTP Input node Path suffix for URL property"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/16-exercise-1-importing-and-testing-a-message-flow-step-5-2.png",
+            "alt": "Outline view of Transformation_Map message flow"
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "text": "Double-click the `Map` node (or open `Maps/Transformation_Map.map`) to review how `<SaleEnvelope>` transforms into `<SaleEnvelopeA>` (for example `OrderDate` mapped to `SaleDate` with `fn:concat`), and open `InputXMLSchema.xsd` in Detailed view to inspect element types:",
+        "links": [],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/16-exercise-1-importing-and-testing-a-message-flow-step-6.png",
+            "alt": "Graphical Data Map in Transformation_Map.map"
+          },
+          {
+            "type": "image",
+            "src": "ace-mq/images/16-exercise-1-importing-and-testing-a-message-flow-step-6-2.png",
+            "alt": "InputXMLSchema.xsd opened in Detailed view"
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "text": "Click the Start Recording (Flow Exerciser) icon in the flow editor toolbar to automatically deploy `Transformation_Map` to `server1` and put the flow into recording mode.",
+        "links": [
+          {
+            "topicId": "topic-145",
+            "slug": "test-with-flow-exerciser",
+            "title": "Test and Inspect Flows with Flow Exerciser",
+            "part": "Part 5: ACE & MQ"
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "text": "Click Send Message in the Flow Exerciser toolbar, confirm `Message1` contains the `<SaleEnvelope>` XML test message, and click Send to invoke the HTTP endpoint and verify a reply is returned:",
+        "links": [
+          {
+            "topicId": "topic-145",
+            "slug": "test-with-flow-exerciser",
+            "title": "Test and Inspect Flows with Flow Exerciser",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/16-exercise-1-importing-and-testing-a-message-flow-step-8.png",
+            "alt": "Flow Exerciser Send Message dialog with Message1 XML"
+          }
+        ]
+      },
+      {
+        "number": 9,
+        "text": "Inspect the highlighted green execution path on the canvas, click the blue envelope icons on each wire to compare the recorded `<SaleEnvelope>` input and `<SaleEnvelopeA>` output trees, then click Stop Recording to return to edit mode:",
+        "links": [],
+        "blocks": [
+          {
+            "type": "image",
+            "src": "ace-mq/images/16-exercise-1-importing-and-testing-a-message-flow-step-9.png",
+            "alt": "Recorded Message dialog showing transformed XML output"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "ace-mq/15-connect-and-test-the-database-sql-server-with-ace-through-an-odbc-dsn",
     "order": 15,
     "topic": "ACE & MQ",
     "topicSlug": "ace-mq",
+    "section": "Fundamentals",
     "title": "Connect and Test the Database (SQL Server with ACE through an ODBC DSN)",
     "steps": [
       {
@@ -148,7 +2549,7 @@
           },
           {
             "type": "note",
-            "text": "To read from and write to the database, see the related handbook sections: Part 6: ESQL > Advanced > Database Access: PASSTHRU, Parameters & Setup (using parameterized `PASSTHRU` for `SELECT`, `INSERT`, `UPDATE`, and `DELETE`, plus `Transaction` mode) and Part 5: ACE & MQ > Database Connectivity (SQL Server, ODBC & JDBC) > Configure Database Credentials, Verify with mqsicvp, and Query SQL Server (binding credentials with `mqsisetdbparms`, verifying with `mqsicvp`, and querying SQL Server from a `Compute` node)."
+            "text": "To read from and write to the database, see [Database Access: PASSTHRU, Parameters & Setup](#topic-239) and [Configure Database Credentials, Verify with mqsicvp, and Query SQL Server](#topic-218)."
           }
         ]
       }
@@ -157,8 +2558,9 @@
   {
     "id": "nice-to-know/14-extract-deepest-bip-error-from-exceptionlist",
     "order": 14,
-    "topic": "Nice to know",
-    "topicSlug": "nice-to-know",
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "section": "Nice to Know",
     "domain": "ACE & MQ",
     "title": "Return Deepest BIP Number and Text from ExceptionList as JSON",
     "steps": [
@@ -340,6 +2742,7 @@
     "order": 13,
     "topic": "ACE & MQ",
     "topicSlug": "ace-mq",
+    "section": "Fundamentals",
     "title": "Cache a Currency Lookup Table in a SHARED ROW",
     "steps": [
       {
@@ -347,15 +2750,15 @@
         "text": "Configure the `Compute` node `Data source` property to `<DSN_Name>` and register credentials using `mqsisetdbparms` or the ACE vault.",
         "links": [
           {
-            "topicId": "topic-218",
-            "slug": "sql-server-credentials-mqsicvp-test",
-            "title": "Configure Database Credentials, Verify with mqsicvp, and Query SQL Server",
+            "topicId": "topic-151",
+            "slug": "compute-node-esql-transform",
+            "title": "Compute Node: Transform Messages with ESQL",
             "part": "Part 5: ACE & MQ"
           },
           {
-            "topicId": "topic-191",
-            "slug": "mqsistartmsgflow-and-stopmsgflow",
-            "title": "Control Message Flows and Reload Servers (mqsistartmsgflow, mqsistopmsgflow, mqsireload)",
+            "topicId": "topic-264",
+            "slug": "ace-vault-credentials-tls-security",
+            "title": "ACE Vault, Credentials & TLS Security (mqsivault, mqsicredentials & Keystores)",
             "part": "Part 5: ACE & MQ"
           }
         ]
@@ -367,7 +2770,7 @@
           {
             "topicId": "topic-239",
             "slug": "esql-database-passthru-select",
-            "title": "Database Access: PASSTHRU, Parameters & Setup",
+            "title": "Database Queries with PASSTHRU, Parameters & ODBC Setup",
             "part": "Part 6: ESQL"
           },
           {
@@ -538,8 +2941,9 @@
   {
     "id": "nice-to-know/12-route-by-amount-using-filter-node",
     "order": 12,
-    "topic": "Nice to know",
-    "topicSlug": "nice-to-know",
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "section": "Nice to Know",
     "domain": "ACE & MQ",
     "title": "Route by Amount Using a Filter Node",
     "steps": [
@@ -562,7 +2966,7 @@
           {
             "topicId": "topic-220",
             "slug": "esql-introduction-and-nodes",
-            "title": "Introduction: Compute, Filter & Database Nodes",
+            "title": "ESQL Introduction: Compute, Filter & Database Nodes",
             "part": "Part 6: ESQL"
           }
         ],
@@ -653,8 +3057,9 @@
   {
     "id": "nice-to-know/11-validate-egyptian-mobile-number",
     "order": 11,
-    "topic": "Nice to know",
-    "topicSlug": "nice-to-know",
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "section": "Nice to Know",
     "domain": "ACE & MQ",
     "title": "Validate an Egyptian Mobile Number",
     "steps": [
@@ -773,8 +3178,9 @@
   {
     "id": "nice-to-know/10-group-transactions-by-currency",
     "order": 10,
-    "topic": "Nice to know",
-    "topicSlug": "nice-to-know",
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "section": "Nice to Know",
     "domain": "ACE & MQ",
     "title": "Group Transactions by Currency and Return Totals",
     "steps": [
@@ -918,8 +3324,9 @@
   {
     "id": "nice-to-know/09-convert-json-customer-to-namespaced-xml",
     "order": 9,
-    "topic": "Nice to know",
-    "topicSlug": "nice-to-know",
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "section": "Nice to Know",
     "domain": "ACE & MQ",
     "title": "Convert JSON Customer to Namespaced XML with Attribute",
     "steps": [
@@ -1044,6 +3451,7 @@
     "order": 8,
     "topic": "ACE & MQ",
     "topicSlug": "ace-mq",
+    "section": "Fundamentals",
     "title": "Transform a JSON Order to XMLNSC",
     "steps": [
       {
@@ -1217,6 +3625,7 @@
     "order": 7,
     "topic": "ACE & MQ",
     "topicSlug": "ace-mq",
+    "section": "Fundamentals",
     "title": "Validate Input and Return a Clean HTTP 400 Error",
     "steps": [
       {
@@ -1441,6 +3850,7 @@
     "order": 6,
     "topic": "ACE & MQ",
     "topicSlug": "ace-mq",
+    "section": "Fundamentals",
     "title": "Enrich a Request from a Database (HTTP 404)",
     "steps": [
       {
@@ -1448,16 +3858,16 @@
         "text": "Configure the `Compute` node `Data source` property to `<DSN_Name>`, register DSN credentials with `mqsisetdbparms` (or the ACE vault), and set `Compute mode` to `LocalEnvironment And Message`.",
         "links": [
           {
-            "topicId": "topic-218",
-            "slug": "sql-server-credentials-mqsicvp-test",
-            "title": "Configure Database Credentials, Verify with mqsicvp, and Query SQL Server",
+            "topicId": "topic-151",
+            "slug": "compute-node-esql-transform",
+            "title": "Compute Node: Transform Messages with ESQL",
             "part": "Part 5: ACE & MQ"
           },
           {
-            "topicId": "topic-191",
-            "slug": "mqsistartmsgflow-and-stopmsgflow",
-            "title": "Control Message Flows and Reload Servers (mqsistartmsgflow, mqsistopmsgflow, mqsireload)",
-            "part": "Part 5: ACE & MQ"
+            "topicId": "topic-222",
+            "slug": "esql-compute-module-and-mode",
+            "title": "Compute Module, Main() & Compute Mode",
+            "part": "Part 6: ESQL"
           }
         ],
         "blocks": [
@@ -1486,7 +3896,7 @@
           {
             "topicId": "topic-239",
             "slug": "esql-database-passthru-select",
-            "title": "Database Access: PASSTHRU, Parameters & Setup",
+            "title": "Database Queries with PASSTHRU, Parameters & ODBC Setup",
             "part": "Part 6: ESQL"
           }
         ],
@@ -1592,6 +4002,7 @@
     "order": 5,
     "topic": "ACE & MQ",
     "topicSlug": "ace-mq",
+    "section": "Fundamentals",
     "title": "Split a Batch and Route Each Record",
     "steps": [
       {
@@ -1741,8 +4152,9 @@
   {
     "id": "nice-to-know/04-mask-card-number-and-reformat-dates",
     "order": 4,
-    "topic": "Nice to know",
-    "topicSlug": "nice-to-know",
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "section": "Nice to Know",
     "domain": "ACE & MQ",
     "title": "Mask a Card Number and Reformat Dates",
     "steps": [
@@ -1879,8 +4291,9 @@
   {
     "id": "nice-to-know/03-total-and-aggregate-paid-transactions",
     "order": 3,
-    "topic": "Nice to know",
-    "topicSlug": "nice-to-know",
+    "topic": "ACE & MQ",
+    "topicSlug": "ace-mq",
+    "section": "Nice to Know",
     "domain": "ACE & MQ",
     "title": "Total and Aggregate Paid Transactions",
     "steps": [
@@ -2058,6 +4471,7 @@
     "order": 2,
     "topic": "ACE & MQ",
     "topicSlug": "ace-mq",
+    "section": "Fundamentals",
     "title": "Convert an XML Order to JSON",
     "steps": [
       {
@@ -2207,6 +4621,7 @@
     "order": 1,
     "topic": "ACE & MQ",
     "topicSlug": "ace-mq",
+    "section": "Fundamentals",
     "title": "Connect Two Applications Through MQ Queues",
     "steps": [
       {

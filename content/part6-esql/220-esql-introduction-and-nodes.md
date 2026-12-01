@@ -2,10 +2,11 @@
 id: topic-220
 slug: esql-introduction-and-nodes
 topicNumber: 220
-title: "Introduction: Compute, Filter & Database Nodes"
+title: "ESQL Introduction: Compute, Filter & Database Nodes"
 part: 'Part 6: ESQL'
-sectionNumber: 45
-sectionTitle: 'Fundamentals'
+sectionNumber: 2
+sectionTitle: 'ESQL Foundations & Execution Model'
+sectionDescription: "Understand where ESQL runs in ACE, the four message trees, and how Compute modules and Compute Mode work."
 versionBadge: 'ESQL'
 difficulty: Beginner
 readingTime: 3 min read

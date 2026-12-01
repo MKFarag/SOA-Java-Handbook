@@ -359,24 +359,26 @@ export const SearchModal: React.FC<SearchModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="search-modal-title"
-      className="fixed inset-0 z-50 flex items-start justify-center pt-6 sm:pt-16 px-3 sm:px-4 bg-black/60 backdrop-blur-sm animate-fadeIn select-none"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-3 sm:pt-14 px-2.5 sm:px-4 bg-black/60 backdrop-blur-sm animate-fadeIn select-none"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl rounded-2xl bg-white dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden text-left flex flex-col transition-all max-h-[85vh]"
+        className="w-full max-w-2xl rounded-2xl bg-white dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden text-left flex flex-col transition-all max-h-[90dvh] sm:max-h-[85vh]"
         onClick={e => e.stopPropagation()}
       >
         {/* Search Input Bar */}
         <div className="flex items-center px-4 py-3 sm:py-3.5 border-b border-zinc-200 dark:border-zinc-800 gap-2 sm:gap-3 bg-white dark:bg-[#18181b] shrink-0">
-          <Search className="w-5 h-5 text-blue-500 shrink-0" />
+          <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-sky-500 to-blue-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+            <Search className="w-4 h-4" />
+          </div>
           <input
             id="search-modal-title"
             ref={inputRef}
             type="text"
             value={query}
             onChange={e => setQuery(e.target.value)}
-            placeholder="Search topics, syntax, JVM, policies, ESQL, Spring..."
-            className="w-full bg-transparent text-sm sm:text-base text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none"
+            placeholder="Search topics, syntax, Callable, ESQL, Spring..."
+            className="w-full bg-transparent text-base text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none"
           />
 
           {query && (
@@ -404,26 +406,29 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         </div>
 
         {/* Scope / Topic Filter Bar */}
-        <div className="px-3 sm:px-4 py-2 border-b border-zinc-150 dark:border-zinc-800/80 bg-zinc-50/80 dark:bg-zinc-900/50 shrink-0 flex flex-col gap-2">
-          {/* Main Part Filter Chips */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 text-xs">
-            <span className="text-[11px] font-semibold text-zinc-400 dark:text-zinc-500 mr-1 shrink-0 flex items-center gap-1">
+        <div className="px-3 sm:px-4 py-2.5 border-b border-zinc-200 dark:border-zinc-800/80 bg-zinc-50/80 dark:bg-zinc-900/50 shrink-0 flex flex-col gap-2">
+          {/* Main Part Filter Chips (wrap cleanly so every topic stays visible and clickable) */}
+          <div className="flex flex-wrap items-center gap-1.5 py-0.5 text-xs">
+            <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 mr-0.5 shrink-0 flex items-center gap-1">
               <Filter className="w-3 h-3" />
               Scope:
             </span>
             {partFilters.map(pf => {
               const isActive = selectedPart === pf.id;
               const count = partCounts[pf.id] ?? 0;
+              const isZeroDuringSearch = Boolean(query.trim()) && count === 0 && !isActive;
               return (
                 <button
                   key={pf.id}
                   type="button"
                   onMouseDown={e => e.preventDefault()} // Keeps focus inside input
                   onClick={() => handleSelectPart(pf.id)}
-                  className={`px-2.5 py-1 rounded-full text-xs transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ${
+                  className={`px-2 sm:px-2.5 py-1 rounded-full text-[11px] sm:text-xs transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ${
                     isActive
                       ? 'bg-blue-600 text-white font-semibold shadow-xs'
-                      : 'bg-zinc-200/70 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-300/70 dark:hover:bg-zinc-700'
+                      : `bg-zinc-200/80 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-300/80 dark:hover:bg-zinc-700 ${
+                          isZeroDuringSearch ? 'opacity-55 hover:opacity-100' : ''
+                        }`
                   }`}
                 >
                   <span>{pf.label}</span>
@@ -431,7 +436,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                     className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
                       isActive
                         ? 'bg-blue-700/80 text-blue-100'
-                        : 'bg-white/60 dark:bg-zinc-900/60 text-zinc-500 dark:text-zinc-400'
+                        : 'bg-white/70 dark:bg-zinc-900/70 text-zinc-600 dark:text-zinc-300'
                     }`}
                   >
                     {count}
@@ -443,7 +448,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
           {/* Sub-section Filter (Active when a specific Part is selected) */}
           {selectedPart !== 'all' && availableSections.length > 0 && (
-            <div className="flex items-center gap-2 pt-1 border-t border-zinc-200/60 dark:border-zinc-800/60 text-xs">
+            <div className="flex flex-wrap items-center gap-2 pt-1.5 border-t border-zinc-200/60 dark:border-zinc-800/60 text-xs">
               <span className="text-[11px] text-zinc-500 dark:text-zinc-400 shrink-0">Section filter:</span>
               <select
                 value={selectedSectionNumber ?? ''}
@@ -451,7 +456,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                   const val = e.target.value;
                   handleSelectSection(val ? parseInt(val, 10) : null);
                 }}
-                className="text-xs bg-white dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 rounded-md px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer max-w-[280px] sm:max-w-md truncate"
+                className="text-xs bg-white dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 rounded-md px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer w-full sm:w-auto sm:max-w-md truncate"
               >
                 <option value="">All sections in this topic ({availableSections.length} sections)</option>
                 {availableSections.map(sec => (
@@ -517,7 +522,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                     <div className="flex items-center justify-between px-2.5 pt-1.5 pb-1 text-xs text-amber-600 dark:text-amber-400 font-semibold select-none">
                       <div className="flex items-center gap-1.5">
                         <Compass className="w-3.5 h-3.5 text-amber-500" />
-                        <span>Closest Matches / نتائج متقاربة</span>
+                        <span>Closest Matches</span>
                         <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300 font-mono">
                           {searchResults.length} {searchResults.length === 1 ? 'topic' : 'topics'}
                         </span>

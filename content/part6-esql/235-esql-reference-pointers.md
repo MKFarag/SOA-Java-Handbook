@@ -4,8 +4,8 @@ slug: esql-reference-pointers
 topicNumber: 235
 title: "REFERENCE Pointers, MOVE & LASTMOVE (Fast Loops)"
 part: 'Part 6: ESQL'
-sectionNumber: 46
-sectionTitle: 'Advanced'
+sectionNumber: 6
+sectionTitle: 'Advanced Tree Manipulation & Pointers'
 versionBadge: 'ESQL'
 difficulty: Intermediate
 readingTime: 3 min read

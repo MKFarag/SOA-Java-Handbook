@@ -4,8 +4,8 @@ slug: esql-arrays-and-cardinality
 topicNumber: 228
 title: "Arrays, CARDINALITY & JSON.Array"
 part: 'Part 6: ESQL'
-sectionNumber: 45
-sectionTitle: 'Fundamentals'
+sectionNumber: 4
+sectionTitle: 'Reading & Writing Message Trees (JSON & XMLNSC)'
 versionBadge: 'ESQL'
 difficulty: Beginner
 readingTime: 3 min read

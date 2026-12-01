@@ -26,6 +26,7 @@ interface PersonalUtilitiesMenuProps {
   unreadBroadcastsCount: number;
   fontScale: number;
   onChangeFontScale: (delta: number) => void;
+  onResetFontScale?: () => void;
   isDark: boolean;
   onToggleTheme: () => void;
   onOpenSaved: () => void;
@@ -48,6 +49,7 @@ export const PersonalUtilitiesMenu: React.FC<PersonalUtilitiesMenuProps> = ({
   unreadBroadcastsCount,
   fontScale,
   onChangeFontScale,
+  onResetFontScale,
   isDark,
   onToggleTheme,
   onOpenSaved,
@@ -114,7 +116,7 @@ export const PersonalUtilitiesMenu: React.FC<PersonalUtilitiesMenuProps> = ({
 
       {/* Dropdown Menu Popover */}
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-72 sm:w-80 rounded-2xl bg-white dark:bg-[#1e1e22] border border-zinc-200 dark:border-zinc-800 shadow-2xl p-2 z-50 text-left animate-in fade-in zoom-in-95 duration-150">
+        <div className="absolute right-0 mt-2 w-[min(20rem,calc(100vw-1.5rem))] rounded-2xl bg-white dark:bg-[#1e1e22] border border-zinc-200 dark:border-zinc-800 shadow-2xl p-2 z-50 text-left animate-in fade-in zoom-in-95 duration-150">
           
           {/* User Header Section */}
           <div className="p-3 pb-3 mb-1.5 border-b border-zinc-100 dark:border-zinc-800/80">
@@ -274,20 +276,29 @@ export const PersonalUtilitiesMenu: React.FC<PersonalUtilitiesMenuProps> = ({
               <div className="flex items-center bg-zinc-100 dark:bg-zinc-800 rounded-lg p-0.5 border border-zinc-200 dark:border-zinc-700/80">
                 <button
                   type="button"
-                  onClick={() => onChangeFontScale(-5)}
-                  className="p-1 hover:text-sky-500 text-zinc-500 dark:text-zinc-400 cursor-pointer"
+                  onClick={() => onChangeFontScale(-10)}
+                  disabled={fontScale <= 80}
+                  className="p-1 hover:text-sky-500 text-zinc-500 dark:text-zinc-400 cursor-pointer disabled:opacity-40"
                   title="Decrease font size"
+                  aria-label="Decrease font size"
                 >
                   <ZoomOut className="w-3.5 h-3.5" />
                 </button>
-                <span className="px-2 font-mono text-[11px] text-zinc-700 dark:text-zinc-200 min-w-8 text-center">
-                  {fontScale}%
-                </span>
                 <button
                   type="button"
-                  onClick={() => onChangeFontScale(5)}
-                  className="p-1 hover:text-sky-500 text-zinc-500 dark:text-zinc-400 cursor-pointer"
+                  onClick={() => onResetFontScale?.()}
+                  className="px-2 font-mono text-[11px] text-zinc-700 dark:text-zinc-200 min-w-10 text-center cursor-pointer hover:text-sky-500"
+                  title="Reset font size to 100%"
+                >
+                  {fontScale}%
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onChangeFontScale(10)}
+                  disabled={fontScale >= 150}
+                  className="p-1 hover:text-sky-500 text-zinc-500 dark:text-zinc-400 cursor-pointer disabled:opacity-40"
                   title="Increase font size"
+                  aria-label="Increase font size"
                 >
                   <ZoomIn className="w-3.5 h-3.5" />
                 </button>

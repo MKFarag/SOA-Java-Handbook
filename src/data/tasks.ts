@@ -30,11 +30,40 @@ export const TASK_LOG_ITEMS: TaskLogEntry[] = (rawTasks as unknown as TaskLogEnt
   }))
 }));
 
-export const EXTRA_TASK_TOPICS: string[] = ['Nice to know'];
+export interface TaskSubsectionConfig {
+  label: string;
+  description: string;
+  emptyMessage?: string;
+}
 
-export const TASK_TOPICS: string[] = [
-  ...MAIN_SECTIONS
-    .filter(sec => sec.part !== 'Part 6: ESQL')
-    .map(sec => sec.label),
-  ...EXTRA_TASK_TOPICS
-];
+export const TASK_SUBSECTIONS: Record<string, TaskSubsectionConfig[]> = {
+  'ACE & MQ': [
+    {
+      label: 'Fundamentals',
+      description: 'Core IBM ACE, MQ, ESQL, and ODBC tasks used in day-to-day integration development.'
+    },
+    {
+      label: 'Nice to Know',
+      description: 'Extra real-world patterns, validation utilities, and practical ESQL techniques.'
+    },
+    {
+      label: 'From the PDF (Course Exercises Guide)',
+      description: 'Hands-on exercises and solutions from the IBM ACE Course Exercises Guide PDF.',
+      emptyMessage: 'Ready for Course Exercises Guide PDF exercises — tasks added to this section will appear here.'
+    }
+  ]
+};
+
+export const EXTRA_TASK_TOPICS: string[] = [];
+
+const CANONICAL_TASK_TOPICS: string[] = MAIN_SECTIONS
+  .filter(sec => sec.part !== 'Part 6: ESQL')
+  .map(sec => sec.label);
+
+const POPULATED_TOPIC_SET = new Set(TASK_LOG_ITEMS.map(task => task.topic));
+
+export const ACTIVE_TASK_TOPICS: string[] = CANONICAL_TASK_TOPICS.filter(
+  label => POPULATED_TOPIC_SET.has(label) || Boolean(TASK_SUBSECTIONS[label])
+);
+
+export const TASK_TOPICS: string[] = ACTIVE_TASK_TOPICS;

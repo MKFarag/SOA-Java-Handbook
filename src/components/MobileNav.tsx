@@ -72,9 +72,10 @@ export const MobileNav: React.FC<MobileNavProps> = ({
         <button
           type="button"
           onClick={onOpenSearch}
-          className="flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition-all cursor-pointer"
+          className="flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl text-sky-600 dark:text-sky-400 font-semibold transition-all cursor-pointer"
+          aria-label="Search handbook"
         >
-          <div className="w-9 h-7 rounded-lg bg-sky-500/10 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center border border-sky-500/25">
+          <div className="w-11 h-8 rounded-xl bg-gradient-to-tr from-sky-500 to-blue-600 text-white flex items-center justify-center shadow-md shadow-sky-500/30 active:scale-95 transition-transform">
             <Search className="w-4 h-4" />
           </div>
           <span className="text-[10px] mt-0.5 tracking-tight">Search</span>

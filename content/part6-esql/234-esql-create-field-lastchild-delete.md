@@ -4,8 +4,9 @@ slug: esql-create-field-lastchild-delete
 topicNumber: 234
 title: "Tree Mutation: CREATE FIELD, LASTCHILD, DELETE & DETACH"
 part: 'Part 6: ESQL'
-sectionNumber: 46
-sectionTitle: 'Advanced'
+sectionNumber: 6
+sectionTitle: 'Advanced Tree Manipulation & Pointers'
+sectionDescription: "Mutate dynamic trees with CREATE/DELETE/DETACH, iterate fast with REFERENCE pointers, query trees with SELECT, and serialize with ASBITSTREAM/PARSE."
 versionBadge: 'ESQL'
 difficulty: Beginner
 readingTime: 3 min read

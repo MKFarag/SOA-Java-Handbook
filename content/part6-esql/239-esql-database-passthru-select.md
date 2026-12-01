@@ -2,10 +2,11 @@
 id: topic-239
 slug: esql-database-passthru-select
 topicNumber: 239
-title: "Database Access: PASSTHRU, Parameters & Setup"
+title: "Database Queries with PASSTHRU, Parameters & ODBC Setup"
 part: 'Part 6: ESQL'
-sectionNumber: 46
-sectionTitle: 'Advanced'
+sectionNumber: 7
+sectionTitle: 'Database Operations in ESQL'
+sectionDescription: "Query and update relational databases from ESQL using PASSTHRU, native Database.* CRUD statements, transactions, SQLCODE checks, and stored procedures."
 versionBadge: 'ESQL'
 difficulty: Intermediate
 readingTime: 3 min read

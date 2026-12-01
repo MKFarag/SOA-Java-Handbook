@@ -1045,6 +1045,11 @@ export function compileAllTasks(repoRoot = process.cwd()) {
             ? data.reference.trim()
             : undefined;
 
+        const badge =
+          typeof data.badge === 'string' && data.badge.trim()
+            ? data.badge.trim()
+            : undefined;
+
         const parsedSteps = parseRichSteps(parsed.content, {
           taskDirPath: dirPath,
           tasksRoot,
@@ -1082,6 +1087,23 @@ export function compileAllTasks(repoRoot = process.cwd()) {
             ? ['Part 5: ACE & MQ', 'Part 6: ESQL']
             : domainPart;
 
+        const explicitSection =
+          typeof data.section === 'string' && data.section.trim()
+            ? data.section.trim()
+            : undefined;
+
+        let effectiveTopic = matchedSection.label;
+        let effectiveTopicSlug = matchedSection.slug;
+        let effectiveSection = explicitSection;
+
+        if (topicSlug === 'nice-to-know' && domainSection) {
+          effectiveTopic = domainSection.label;
+          effectiveTopicSlug = domainSection.slug;
+          effectiveSection = explicitSection || 'Nice to Know';
+        } else if (topicSlug === 'ace-mq') {
+          effectiveSection = explicitSection || 'Fundamentals';
+        }
+
         const steps = parsedSteps.map(step => ({
           ...(typeof step.number === 'number' ? { number: step.number } : {}),
           ...(step.method ? { method: step.method } : {}),
@@ -1093,11 +1115,13 @@ export function compileAllTasks(repoRoot = process.cwd()) {
         tasks.push({
           id: `${topicSlug}/${file.replace(/\.md$/, '')}`,
           order,
-          topic: matchedSection.label,
-          topicSlug: matchedSection.slug,
+          topic: effectiveTopic,
+          topicSlug: effectiveTopicSlug,
+          ...(effectiveSection ? { section: effectiveSection } : {}),
           ...(domainSection ? { domain: domainSection.label } : {}),
           title,
           ...(reference ? { reference } : {}),
+          ...(badge ? { badge } : {}),
           steps
         });
       }

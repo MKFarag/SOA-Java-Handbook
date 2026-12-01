@@ -457,7 +457,9 @@
       "topic-146",
       "topic-144",
       "topic-145",
-      "topic-148"
+      "topic-148",
+      "topic-265",
+      "topic-266"
     ]
   },
   {
@@ -474,19 +476,23 @@
       "topic-163",
       "topic-147",
       "topic-165",
-      "topic-166"
+      "topic-166",
+      "topic-263"
     ]
   },
   {
     "sectionNumber": 5,
-    "title": "Transport & Integration Nodes (MQ, HTTP & File)",
+    "title": "Transport, API, File & Callable Nodes",
     "part": "Part 5: ACE & MQ",
-    "description": "IBM MQ nodes (MQInput, MQOutput, MQGet, MQReply), HTTP nodes (HTTPInput, HTTPReply, HTTPRequest), REST API Projects (OpenAPI/Swagger, RESTRequest), and File nodes.",
+    "description": "IBM MQ, HTTP, REST API, SOAP/WSDL, File, Apache Kafka, and Callable Flow nodes for synchronous and asynchronous integration.",
     "topicIds": [
       "topic-154",
       "topic-159",
       "topic-254",
-      "topic-161"
+      "topic-161",
+      "topic-260",
+      "topic-261",
+      "topic-267"
     ]
   },
   {
@@ -509,7 +515,8 @@
       "topic-177",
       "topic-180",
       "topic-182",
-      "topic-186"
+      "topic-186",
+      "topic-264"
     ]
   },
   {
@@ -521,7 +528,8 @@
       "topic-188",
       "topic-190",
       "topic-191",
-      "topic-196"
+      "topic-196",
+      "topic-262"
     ]
   },
   {
@@ -570,11 +578,12 @@
       "topic-195",
       "topic-193",
       "topic-219",
-      "topic-173"
+      "topic-173",
+      "topic-268"
     ]
   },
   {
-    "sectionNumber": 44,
+    "sectionNumber": 1,
     "title": "Message Tree Roots",
     "part": "Part 6: ESQL",
     "description": "Master path lookup tables for every ESQL message tree root — InputRoot, OutputRoot, InputBody, Root, Environment, LocalEnvironment, and ExceptionList — showing what each path reads/writes and where it comes from.",
@@ -583,43 +592,93 @@
     ]
   },
   {
-    "sectionNumber": 45,
-    "title": "Fundamentals",
+    "sectionNumber": 2,
+    "title": "ESQL Foundations & Execution Model",
     "part": "Part 6: ESQL",
-    "description": "Understand what ESQL is, where .esql files run, and how Compute, Filter, and Database nodes differ.",
+    "description": "Understand where ESQL runs in ACE, the four message trees, and how Compute modules and Compute Mode work.",
     "topicIds": [
       "topic-220",
       "topic-221",
-      "topic-222",
-      "topic-223",
-      "topic-224",
-      "topic-225",
-      "topic-226",
-      "topic-227",
-      "topic-228",
-      "topic-229",
-      "topic-230",
-      "topic-231",
-      "topic-232",
-      "topic-233"
+      "topic-222"
     ]
   },
   {
-    "sectionNumber": 46,
-    "title": "Advanced",
+    "sectionNumber": 3,
+    "title": "Variables, Declarations & Control Flow",
     "part": "Part 6: ESQL",
-    "description": "Create, append, prepend, delete, and move message tree nodes cleanly using CREATE FIELD, CREATE LASTCHILD/FIRSTCHILD, DELETE FIELD, and DETACH/ATTACH.",
+    "description": "Declare variables, constants, SHARED and EXTERNAL (UDP) fields, handle NULLs safely, write IF/CASE/loops, and reuse procedures & functions.",
+    "topicIds": [
+      "topic-223",
+      "topic-225",
+      "topic-229",
+      "topic-241"
+    ]
+  },
+  {
+    "sectionNumber": 4,
+    "title": "Reading & Writing Message Trees (JSON & XMLNSC)",
+    "part": "Part 6: ESQL",
+    "description": "Navigate tree paths and XML namespaces, handle XMLNSC vs JSON differences, build output domains, and loop over arrays.",
+    "topicIds": [
+      "topic-224",
+      "topic-226",
+      "topic-227",
+      "topic-228"
+    ]
+  },
+  {
+    "sectionNumber": 5,
+    "title": "Built-In Functions (Strings, Casting, Math & Dates)",
+    "part": "Part 6: ESQL",
+    "description": "Transform strings, convert types with CAST, run math utilities, and parse or format dates and timestamps.",
+    "topicIds": [
+      "topic-230",
+      "topic-231",
+      "topic-232"
+    ]
+  },
+  {
+    "sectionNumber": 6,
+    "title": "Advanced Tree Manipulation & Pointers",
+    "part": "Part 6: ESQL",
+    "description": "Mutate dynamic trees with CREATE/DELETE/DETACH, iterate fast with REFERENCE pointers, query trees with SELECT, and serialize with ASBITSTREAM/PARSE.",
     "topicIds": [
       "topic-234",
       "topic-235",
       "topic-236",
+      "topic-243"
+    ]
+  },
+  {
+    "sectionNumber": 7,
+    "title": "Database Operations in ESQL",
+    "part": "Part 6: ESQL",
+    "description": "Query and update relational databases from ESQL using PASSTHRU, native Database.* CRUD statements, transactions, SQLCODE checks, and stored procedures.",
+    "topicIds": [
+      "topic-239",
+      "topic-269",
+      "topic-270"
+    ]
+  },
+  {
+    "sectionNumber": 8,
+    "title": "Flow State, Routing & Transport Headers",
+    "part": "Part 6: ESQL",
+    "description": "Share state in Environment, override dynamic destinations in LocalEnvironment, emit multiple messages with PROPAGATE, and configure MQMD/MQRFH2/HTTP headers.",
+    "topicIds": [
       "topic-237",
       "topic-238",
-      "topic-239",
+      "topic-242"
+    ]
+  },
+  {
+    "sectionNumber": 9,
+    "title": "Error Handling, Best Practices & Reference",
+    "part": "Part 6: ESQL",
+    "description": "Handle errors with THROW and ExceptionList walkers, avoid classic ESQL pitfalls, apply performance best practices, and use the quick-reference cheat sheet.",
+    "topicIds": [
+      "topic-233",
       "topic-240",
-      "topic-241",
-      "topic-242",
-      "topic-243",
       "topic-244",
       "topic-245"
     ]

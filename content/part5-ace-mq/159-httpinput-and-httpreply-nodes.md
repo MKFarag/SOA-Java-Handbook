@@ -5,7 +5,7 @@ topicNumber: 156
 title: "HTTP & REST Nodes: HTTPInput, HTTPReply, and HTTPRequest"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 5
-sectionTitle: 'Transport & Integration Nodes (MQ, HTTP & File)'
+sectionTitle: 'Transport, API, File & Callable Nodes'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 4 min read

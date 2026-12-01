@@ -4,8 +4,9 @@ slug: esql-string-functions
 topicNumber: 230
 title: "String Functions (SUBSTRING, TRIM, LEFT, RIGHT, REPLICATE)"
 part: 'Part 6: ESQL'
-sectionNumber: 45
-sectionTitle: 'Fundamentals'
+sectionNumber: 5
+sectionTitle: 'Built-In Functions (Strings, Casting, Math & Dates)'
+sectionDescription: "Transform strings, convert types with CAST, run math utilities, and parse or format dates and timestamps."
 versionBadge: 'ESQL'
 difficulty: Beginner
 readingTime: 3 min read

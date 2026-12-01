@@ -2,10 +2,11 @@
 id: topic-237
 slug: esql-environment-vs-localenvironment
 topicNumber: 237
-title: "Environment vs LocalEnvironment"
+title: "Environment vs LocalEnvironment (Flow State & Destination Overrides)"
 part: 'Part 6: ESQL'
-sectionNumber: 46
-sectionTitle: 'Advanced'
+sectionNumber: 8
+sectionTitle: 'Flow State, Routing & Transport Headers'
+sectionDescription: "Share state in Environment, override dynamic destinations in LocalEnvironment, emit multiple messages with PROPAGATE, and configure MQMD/MQRFH2/HTTP headers."
 versionBadge: 'ESQL'
 difficulty: Beginner
 readingTime: 3 min read

@@ -2,10 +2,10 @@
 id: topic-244
 slug: esql-production-best-practices
 topicNumber: 244
-title: "Production Best Practices & Performance"
+title: "ESQL Production Best Practices & Performance"
 part: 'Part 6: ESQL'
-sectionNumber: 46
-sectionTitle: 'Advanced'
+sectionNumber: 9
+sectionTitle: 'Error Handling, Best Practices & Reference'
 versionBadge: 'ESQL'
 difficulty: Intermediate
 readingTime: 3 min read

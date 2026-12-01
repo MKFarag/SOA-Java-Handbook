@@ -4,8 +4,9 @@ slug: esql-navigating-message-tree
 topicNumber: 224
 title: "Tree Navigation: Paths, Attributes & Namespaces"
 part: 'Part 6: ESQL'
-sectionNumber: 45
-sectionTitle: 'Fundamentals'
+sectionNumber: 4
+sectionTitle: 'Reading & Writing Message Trees (JSON & XMLNSC)'
+sectionDescription: "Navigate tree paths and XML namespaces, handle XMLNSC vs JSON differences, build output domains, and loop over arrays."
 versionBadge: 'ESQL'
 difficulty: Beginner
 readingTime: 3 min read

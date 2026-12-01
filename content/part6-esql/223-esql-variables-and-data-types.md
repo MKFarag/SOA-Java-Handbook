@@ -2,10 +2,11 @@
 id: topic-223
 slug: esql-variables-and-data-types
 topicNumber: 223
-title: "Variables (DECLARE), Data Types & Modifiers"
+title: "Variables & Declarations (DECLARE, Data Types, SHARED & EXTERNAL)"
 part: 'Part 6: ESQL'
-sectionNumber: 45
-sectionTitle: 'Fundamentals'
+sectionNumber: 3
+sectionTitle: 'Variables, Declarations & Control Flow'
+sectionDescription: "Declare variables, constants, SHARED and EXTERNAL (UDP) fields, handle NULLs safely, write IF/CASE/loops, and reuse procedures & functions."
 versionBadge: 'ESQL'
 difficulty: Beginner
 readingTime: 3 min read

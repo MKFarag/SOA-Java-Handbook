@@ -4,8 +4,8 @@ slug: esql-read-fields-and-nulls
 topicNumber: 225
 title: "NULL Handling, COALESCE & Three-Valued Logic"
 part: 'Part 6: ESQL'
-sectionNumber: 45
-sectionTitle: 'Fundamentals'
+sectionNumber: 3
+sectionTitle: 'Variables, Declarations & Control Flow'
 versionBadge: 'ESQL'
 difficulty: Beginner
 readingTime: 3 min read

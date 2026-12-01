@@ -4,8 +4,8 @@ slug: esql-date-time-functions
 topicNumber: 232
 title: "Date & Time Functions (CURRENT_DATE, TIMESTAMP & FORMAT)"
 part: 'Part 6: ESQL'
-sectionNumber: 45
-sectionTitle: 'Fundamentals'
+sectionNumber: 5
+sectionTitle: 'Built-In Functions (Strings, Casting, Math & Dates)'
 versionBadge: 'ESQL'
 difficulty: Beginner
 readingTime: 3 min read

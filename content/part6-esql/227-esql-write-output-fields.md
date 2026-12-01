@@ -4,8 +4,8 @@ slug: esql-write-output-fields
 topicNumber: 227
 title: "Building Output Messages & Parser Domains"
 part: 'Part 6: ESQL'
-sectionNumber: 45
-sectionTitle: 'Fundamentals'
+sectionNumber: 4
+sectionTitle: 'Reading & Writing Message Trees (JSON & XMLNSC)'
 versionBadge: 'ESQL'
 difficulty: Beginner
 readingTime: 3 min read

@@ -5,8 +5,8 @@ topicNumber: 155
 title: "IBM MQ Nodes: MQInput, MQOutput, MQGet, and MQReply"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 5
-sectionTitle: 'Transport & Integration Nodes (MQ, HTTP & File)'
-sectionDescription: "IBM MQ nodes (MQInput, MQOutput, MQGet, MQReply), HTTP nodes (HTTPInput, HTTPReply, HTTPRequest), REST API Projects (OpenAPI/Swagger, RESTRequest), and File nodes."
+sectionTitle: 'Transport, API, File & Callable Nodes'
+sectionDescription: "IBM MQ, HTTP, REST API, SOAP/WSDL, File, Apache Kafka, and Callable Flow nodes for synchronous and asynchronous integration."
 versionBadge: 'ACE 12.0 / MQ 9.4'
 difficulty: Beginner
 readingTime: 5 min read

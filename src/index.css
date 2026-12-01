@@ -9,8 +9,15 @@
     --bg-sidebar: #f1f5f9;
     --border-color: #e2e8f0;
     --text-primary: #0f172a;
-    --text-secondary: #475569;
+    --text-secondary: #334155;
+    --text-body: #1e293b;
     --text-muted: #64748b;
+    --heading-h1: #0f172a;
+    --heading-h2: #0369a1;
+    --heading-h3: #0f172a;
+    --heading-h4: #334155;
+    --heading-h2-border: #e2e8f0;
+    --reading-scale: 1;
     --accent-orange: #ea580c;
     --accent-orange-hover: #c2410c;
     --accent-blue: #2563eb;
@@ -29,9 +36,15 @@
     --bg-card: #1e1e1e;
     --bg-sidebar: #141416;
     --border-color: #2e2e32;
-    --text-primary: #f4f4f5;
-    --text-secondary: #a1a1aa;
-    --text-muted: #71717a;
+    --text-primary: #fafafa;
+    --text-secondary: #d4d4d8;
+    --text-body: #e4e4e7;
+    --text-muted: #a1a1aa;
+    --heading-h1: #ffffff;
+    --heading-h2: #7dd3fc;
+    --heading-h3: #f4f4f5;
+    --heading-h4: #d4d4d8;
+    --heading-h2-border: #2e2e34;
     --accent-orange: #f97316;
     --accent-orange-hover: #fb923c;
     --accent-blue: #38bdf8;
@@ -66,23 +79,23 @@
     font-family: "Cascadia Code", "Fira Code", Consolas, Menlo, Monaco, monospace;
   }
 
-  /* Inline code highlighting */
+  /* Inline code highlighting (calm & integrated with reading prose) */
   code:not(pre code) {
-    background-color: #f1f5f9;
+    background-color: rgba(15, 23, 42, 0.055);
     color: #0f172a;
-    padding: 0.15em 0.35em;
-    border-radius: 0.25rem;
-    font-size: 0.875em;
-    font-weight: 600;
-    border: 1px solid #e2e8f0;
+    padding: 0.12em 0.36em;
+    border-radius: 0.3rem;
+    font-size: 0.87em;
+    font-weight: 500;
+    border: 1px solid rgba(15, 23, 42, 0.08);
     word-break: break-word;
     overflow-wrap: anywhere;
   }
 
   .dark code:not(pre code) {
-    background-color: #27272a;
-    color: #f4f4f5;
-    border-color: #3f3f46;
+    background-color: rgba(255, 255, 255, 0.07);
+    color: #e4e4e7;
+    border-color: rgba(255, 255, 255, 0.09);
   }
 }
 
@@ -211,7 +224,28 @@
   }
 }
 
+/* Reading Surface Scaling (isolated from header/sidebar/modals) */
+.reading-surface {
+  font-size: calc(1rem * var(--reading-scale, 1));
+}
+.reading-title {
+  font-size: calc(clamp(1.5rem, 3.2vw, 2.25rem) * var(--reading-scale, 1));
+  line-height: 1.2;
+}
+.reading-lead {
+  font-size: calc(clamp(0.95rem, 1.5vw, 1.125rem) * var(--reading-scale, 1));
+  line-height: 1.7;
+}
+.tasklog-reading-text {
+  font-size: calc(0.9375rem * var(--reading-scale, 1));
+  line-height: 1.7;
+}
+
 /* Markdown Body GFM Styles */
+.markdown-body {
+  font-size: calc(1rem * var(--reading-scale, 1));
+  color: var(--text-body);
+}
 .markdown-body h1,
 .markdown-body h2,
 .markdown-body h3,
@@ -222,47 +256,47 @@
   overflow-wrap: anywhere;
 }
 .markdown-body h1 {
-  font-size: 1.875rem;
+  font-size: 1.8em;
   font-weight: 800;
   margin-top: 1.5rem;
   margin-bottom: 0.75rem;
-  color: var(--text-primary);
+  color: var(--heading-h1);
   border-bottom: 1px solid var(--border-color);
   padding-bottom: 0.5rem;
 }
 .markdown-body h2 {
-  font-size: 1.375rem;
+  font-size: 1.38em;
   font-weight: 700;
-  margin-top: 2rem;
+  margin-top: 2.25rem;
   margin-bottom: 0.75rem;
-  color: var(--text-primary);
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 0.4rem;
+  color: var(--heading-h2);
+  border-bottom: 1px solid var(--heading-h2-border);
+  padding-bottom: 0.45rem;
 }
 .markdown-body h3 {
-  font-size: 1.15rem;
+  font-size: 1.15em;
   font-weight: 600;
-  margin-top: 1.5rem;
+  margin-top: 1.6rem;
   margin-bottom: 0.5rem;
-  color: var(--text-primary);
+  color: var(--heading-h3);
 }
 .markdown-body h4 {
-  font-size: 1rem;
+  font-size: 1.02em;
   font-weight: 600;
   margin-top: 1.25rem;
   margin-bottom: 0.35rem;
-  color: var(--text-primary);
+  color: var(--heading-h4);
 }
 .markdown-body p {
-  line-height: 1.7;
-  margin-bottom: 1rem;
-  color: var(--text-secondary);
+  line-height: 1.78;
+  margin-bottom: 1.1rem;
+  color: var(--text-body);
 }
 .markdown-body ul, .markdown-body ol {
-  margin-bottom: 1rem;
+  margin-bottom: 1.1rem;
   padding-left: 1.5rem;
-  line-height: 1.7;
-  color: var(--text-secondary);
+  line-height: 1.78;
+  color: var(--text-body);
 }
 .markdown-body ul {
   list-style-type: disc;
@@ -271,7 +305,12 @@
   list-style-type: decimal;
 }
 .markdown-body li {
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.35rem;
+}
+.markdown-body strong,
+.markdown-body b {
+  color: var(--heading-h1);
+  font-weight: 600;
 }
 .table-scroll-wrapper {
   display: block;
@@ -321,16 +360,10 @@
   min-width: 640px;
   border-collapse: collapse;
   margin: 0;
-  font-size: 0.8125rem;
+  font-size: 0.86em;
   line-height: 1.55;
   display: table;
   text-align: left;
-}
-
-@media (min-width: 768px) {
-  .markdown-body table {
-    font-size: 0.875rem;
-  }
 }
 
 .markdown-body thead {
@@ -365,14 +398,14 @@
 .markdown-body td {
   padding: 0.75rem 1rem;
   border: 1px solid var(--border-color);
-  color: var(--text-secondary);
+  color: var(--text-body);
   text-align: left;
   vertical-align: top;
 }
 
 .dark .markdown-body td {
   border-color: #27272a;
-  color: #d4d4d8;
+  color: var(--text-body);
 }
 
 .markdown-body th[align="center"],
@@ -422,13 +455,14 @@
   padding: 0.75rem 1.25rem;
   border-radius: 0 0.5rem 0.5rem 0;
   margin: 1.25rem 0;
-  color: var(--text-secondary);
+  color: var(--text-body);
   border-top: 1px solid var(--border-color);
   border-right: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
 }
 .dark .markdown-body blockquote {
-  background-color: #1f1f23;
+  background-color: #1c1f26;
+  color: #e2e8f0;
 }
 
 /* Progressive Disclosure: Collapsible Details / Summary */
@@ -692,16 +726,6 @@
 .dark .markdown-body blockquote.callout-important::before {
   color: #a78bfa;
 }
-.dark .markdown-body blockquote.callout-caution::before {
-  color: #fb7185;
-}
-.markdown-body blockquote.callout-important::before {
-  content: '📌 IMPORTANT';
-  color: #7c3aed;
-}
-.dark .markdown-body blockquote.callout-important::before {
-  color: #a78bfa;
-}
 
 /* Output attached to code blocks fallback */
 .markdown-body pre + details[data-type="output"],
@@ -855,8 +879,23 @@
   overflow-x: auto;
   margin: 1.25rem 0;
   font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-size: calc(0.84rem * var(--reading-scale, 1));
+  line-height: 1.55;
+}
+@media (min-width: 640px) {
+  .markdown-body pre,
+  .markdown-body .tab-pane-code,
+  .markdown-body .standalone-code-container .line-content,
+  .markdown-body .terminal-content,
+  .markdown-body .syntax-box {
+    font-size: calc(0.9rem * var(--reading-scale, 1));
+  }
+}
+.markdown-body .tab-pane-code,
+.markdown-body .standalone-code-container .line-content,
+.markdown-body .terminal-content,
+.markdown-body .syntax-box {
+  font-size: calc(0.84rem * var(--reading-scale, 1));
 }
 .markdown-body hr {
   border: none;
@@ -1051,6 +1090,16 @@
 .tasklog-drawer-panel .code-tab-container {
   margin: 0.625rem 0 0.25rem 0;
 }
+.tasklog-drawer-panel .tab-pane-code,
+.tasklog-drawer-panel .line-content {
+  font-size: calc(0.84rem * var(--reading-scale, 1));
+}
+@media (min-width: 640px) {
+  .tasklog-drawer-panel .tab-pane-code,
+  .tasklog-drawer-panel .line-content {
+    font-size: calc(0.875rem * var(--reading-scale, 1));
+  }
+}
 
 @keyframes tasklog-backdrop-in {
   from {
@@ -1120,5 +1169,111 @@
   .tasklog-drawer-panel {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* Integrated Line-by-Line Breakdown Panel inside Code Blocks */
+.code-breakdown-panel {
+  border-top: 1px solid #2a2a32;
+  background-color: #16161a;
+  color: #e4e4e7;
+  font-size: calc(0.875rem * var(--reading-scale, 1));
+  line-height: 1.65;
+  text-align: left;
+}
+.code-breakdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  background-color: #1c1c21;
+  border-bottom: 1px solid #26262e;
+}
+.code-breakdown-list {
+  display: flex;
+  flex-direction: column;
+}
+.code-breakdown-row {
+  padding: 0.75rem 0.95rem;
+  border-bottom: 1px solid #222229;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.code-breakdown-row:last-child {
+  border-bottom: none;
+}
+.code-breakdown-expr-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.code-breakdown-idx {
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: 0.72em;
+  color: #71717a;
+  padding-top: 0.25rem;
+  flex-shrink: 0;
+  user-select: none;
+}
+.code-breakdown-expr {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: 0.86em;
+  line-height: 1.5;
+  padding: 0.22rem 0.55rem;
+  border-radius: 0.4rem;
+  background-color: #212229;
+  color: #dbeafe;
+  border: 1px solid #2e303b;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.code-breakdown-desc {
+  padding-left: 1.45rem;
+  color: #d4d4d8;
+  font-size: 0.94em;
+  line-height: 1.65;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.code-breakdown-desc code {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  color: #e4e4e7 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 0.08em 0.32em !important;
+  border-radius: 0.25rem !important;
+  font-size: 0.88em !important;
+  font-weight: 500 !important;
+}
+.code-breakdown-desc strong {
+  color: #fafafa !important;
+  font-weight: 600 !important;
+}
+.code-breakdown-desc p {
+  color: #d4d4d8 !important;
+  margin-bottom: 0.35rem !important;
+}
+.code-breakdown-desc p:last-child {
+  margin-bottom: 0 !important;
+}
+.code-breakdown-desc ul,
+.code-breakdown-desc ol {
+  margin: 0.35rem 0 0 0 !important;
+  padding-left: 1.25rem !important;
+  color: #d4d4d8 !important;
+}
+@media (max-width: 639px) {
+  .code-breakdown-row {
+    padding: 0.65rem 0.75rem;
+  }
+  .code-breakdown-desc {
+    padding-left: 0;
   }
 }

@@ -94,9 +94,12 @@ export const CertificateGateModal: React.FC<CertificateGateModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-fadeIn">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-md animate-fadeIn"
+      onClick={onClose}
+    >
       <div 
-        className="w-full max-w-md bg-white dark:bg-[#18181b] border border-amber-500/30 rounded-2xl shadow-2xl overflow-hidden transition-all text-left"
+        className="w-full max-w-md max-h-[90dvh] flex flex-col bg-white dark:bg-[#18181b] border border-amber-500/30 rounded-2xl shadow-2xl overflow-hidden transition-all text-left"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header with Lock Graphic */}
@@ -126,7 +129,7 @@ export const CertificateGateModal: React.FC<CertificateGateModalProps> = ({
         </div>
 
         {/* Verification Form */}
-        <div className="p-6 space-y-4">
+        <div className="p-4 sm:p-6 space-y-4 overflow-y-auto">
           <form onSubmit={handleVerify} className="space-y-4">
             <div>
               <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">

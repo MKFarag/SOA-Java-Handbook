@@ -4,8 +4,8 @@ slug: esql-four-message-trees
 topicNumber: 221
 title: "The 4 Message Trees (Root, Env, LocalEnv, ExceptionList)"
 part: 'Part 6: ESQL'
-sectionNumber: 45
-sectionTitle: 'Fundamentals'
+sectionNumber: 2
+sectionTitle: 'ESQL Foundations & Execution Model'
 versionBadge: 'ESQL'
 difficulty: Beginner
 readingTime: 3 min read

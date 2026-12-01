@@ -5,7 +5,7 @@ topicNumber: 158
 title: "File Nodes: FileInput, FileOutput, and FileRead"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 5
-sectionTitle: 'Transport & Integration Nodes (MQ, HTTP & File)'
+sectionTitle: 'Transport, API, File & Callable Nodes'
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 3 min read

@@ -64,10 +64,11 @@ export function App() {
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   });
 
-  // Font scale (default: 100%)
+  // Font scale (default: 100%, range: 80% - 150%)
   const [fontScale, setFontScale] = useState<number>(() => {
     const saved = localStorage.getItem('java_handbook_fontscale');
-    return saved ? parseInt(saved, 10) : 100;
+    const parsed = saved ? parseInt(saved, 10) : 100;
+    return Number.isFinite(parsed) ? Math.min(150, Math.max(80, parsed)) : 100;
   });
 
   // Synchronous Initial View & Active Topic Parsing to eliminate refresh flicker
@@ -338,11 +339,20 @@ export function App() {
     }
   }, [isDark]);
 
-  // Sync font scale on documentElement
+  // Sync reading font scale via CSS variable (keeps header/sidebar/modals unaffected)
   useEffect(() => {
-    document.documentElement.style.fontSize = `${fontScale}%`;
+    document.documentElement.style.removeProperty('font-size');
+    document.documentElement.style.setProperty('--reading-scale', (fontScale / 100).toFixed(2));
     localStorage.setItem('java_handbook_fontscale', fontScale.toString());
   }, [fontScale]);
+
+  const handleChangeFontScale = useCallback((delta: number) => {
+    setFontScale(prev => Math.min(150, Math.max(80, prev + delta)));
+  }, []);
+
+  const handleResetFontScale = useCallback(() => {
+    setFontScale(100);
+  }, []);
 
   // Sync saved bookmarks locally
   useEffect(() => {
@@ -718,7 +728,8 @@ export function App() {
         isDark={isDark}
         onToggleTheme={() => setIsDark(prev => !prev)}
         fontScale={fontScale}
-        onChangeFontScale={(delta) => setFontScale(prev => Math.min(130, Math.max(85, prev + delta)))}
+        onChangeFontScale={handleChangeFontScale}
+        onResetFontScale={handleResetFontScale}
         currentStudent={currentStudent}
         unreadBroadcastsCount={unreadBroadcastsCount}
         isCertificateUnlocked={isCertificateUnlocked || validCompletedCount >= ALL_TOPICS.length}
@@ -760,6 +771,7 @@ export function App() {
               onOpenBroadcasts={handleOpenBroadcasts}
               onOpenKnowledgeBase={() => handleNavigateView('knowledge-base')}
               onOpenTaskLog={() => handleNavigateView('tasks')}
+              onOpenSearch={() => setIsSearchOpen(true)}
               taskLogCount={TASK_LOG_ITEMS.length}
             />
           )}
@@ -773,6 +785,9 @@ export function App() {
               onToggleSaved={handleToggleSaved}
               isCompleted={completedTopicIds.has(activeTopic.id)}
               onToggleCompleted={handleToggleCompleted}
+              fontScale={fontScale}
+              onChangeFontScale={handleChangeFontScale}
+              onResetFontScale={handleResetFontScale}
             />
           )}
 
@@ -835,7 +850,12 @@ export function App() {
           )}
 
           {currentView === 'tasks' && (
-            <TaskLogView onSelectTopic={handleSelectTopic} />
+            <TaskLogView
+              onSelectTopic={handleSelectTopic}
+              fontScale={fontScale}
+              onChangeFontScale={handleChangeFontScale}
+              onResetFontScale={handleResetFontScale}
+            />
           )}
         </main>
       </div>

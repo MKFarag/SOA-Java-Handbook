@@ -18,7 +18,8 @@ import {
   Brain,
   Network,
   ClipboardList,
-  FileCode2
+  FileCode2,
+  Search
 } from 'lucide-react';
 import { SECTIONS, ALL_TOPICS } from '../data/topics';
 import type { PartType, BroadcastItem } from '../types';
@@ -36,6 +37,7 @@ interface HomeViewProps {
   onOpenCapstone?: (part?: PartType) => void;
   onOpenKnowledgeBase?: () => void;
   onOpenTaskLog?: () => void;
+  onOpenSearch?: () => void;
   taskLogCount?: number;
   broadcasts?: BroadcastItem[];
   onOpenBroadcasts?: () => void;
@@ -48,6 +50,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onOpenCapstone,
   onOpenKnowledgeBase,
   onOpenTaskLog,
+  onOpenSearch,
   taskLogCount = 0,
   broadcasts,
   onOpenBroadcasts
@@ -174,7 +177,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       label: 'ESQL',
       tag: 'Part 6',
       subtitle: 'Message Tree Programming',
-      description: 'IBM ACE Extended SQL in W3Schools style: Message Tree Roots Reference, Fundamentals, and Advanced Tree, DB & Error patterns.',
+      description: 'IBM ACE Extended SQL in W3Schools style: Message Tree Roots, Variables, JSON/XMLNSC, Built-in Functions, Database Ops & Production Patterns.',
       icon: FileCode2,
       accentText: 'text-violet-600 dark:text-violet-400',
       accentBg: 'bg-violet-500/10 dark:bg-violet-500/15',
@@ -214,6 +217,28 @@ export const HomeView: React.FC<HomeViewProps> = ({
             A comprehensive, offline-first technical handbook engineered for software developers. Features verified syntax, real-world lookup tables, interactive output traces, and production architecture patterns.
           </p>
         </div>
+
+        {/* Interactive Hero Search Bar */}
+        {onOpenSearch && (
+          <div className="max-w-xl mx-auto pt-1">
+            <button
+              type="button"
+              onClick={onOpenSearch}
+              className="w-full flex items-center justify-between gap-3 px-4 py-3 sm:py-3.5 rounded-2xl bg-white dark:bg-[#1c1d22] border border-sky-500/35 dark:border-sky-400/30 hover:border-sky-500/70 shadow-sm hover:shadow-[0_8px_30px_-8px_rgba(56,189,248,0.35)] transition-all cursor-pointer group text-left"
+              aria-label="Search handbook topics"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="w-8 h-8 rounded-xl bg-gradient-to-tr from-sky-500 to-blue-600 text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform shrink-0">
+                  <Search className="w-4 h-4" />
+                </span>
+                <span className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-300 truncate">
+                  Search Java, Spring, ACE, Callable, ESQL, SQL...
+                </span>
+              </div>
+              <ArrowRight className="w-4 h-4 text-sky-500/70 group-hover:text-sky-500 group-hover:translate-x-0.5 transition-all shrink-0" />
+            </button>
+          </div>
+        )}
 
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -459,7 +484,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               
               {/* Selected Pillar Header */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${selectedPillar.accentBg} ${selectedPillar.accentText}`}>
                     <IconComponent className="w-5 h-5" />
                   </div>
@@ -714,7 +739,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <a
               href="https://www.linkedin.com/in/mk-farag/"
               target="_blank"

@@ -5,7 +5,7 @@ topicNumber: 157
 title: "ACE REST API Projects (OpenAPI/Swagger), Subflows, and RESTRequest Nodes"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 5
-sectionTitle: 'Transport & Integration Nodes (MQ, HTTP & File)'
+sectionTitle: 'Transport, API, File & Callable Nodes'
 versionBadge: 'ACE 12.0'
 difficulty: Intermediate
 readingTime: 4 min read
