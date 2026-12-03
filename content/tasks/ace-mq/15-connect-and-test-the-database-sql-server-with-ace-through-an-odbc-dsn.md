@@ -44,6 +44,16 @@ title: Connect and Test the Database (SQL Server with ACE through an ODBC DSN)
 14. Click Next, select SQL Server authentication, and enter the username and password created earlier.
 15. Click Next twice, then select Use strong encryption for data and Trust server certificate.
 16. Click Finish, then Test Data Source, and confirm that you see TESTS COMPLETED SUCCESSFULLY!
-17. In ACE, enter the DSN name in the Compute node properties.
+17. Open the IBM App Connect Enterprise Console, bind the Integration Node to the ODBC DSN credentials using `mqsisetdbparms`, and reload the node with `mqsireload`.
+    ```bash
+    mqsisetdbparms <IntegrationNodeName> -n odbc::<DSN_Name> -u <UserName> -p <Password>
+    mqsireload <IntegrationNodeName>
+    ```
+    > Note: For an Independent Integration Server, run `mqsisetdbparms -w <WorkDirPath> -n odbc::<DSN_Name> -u <UserName> -p <Password>` and restart the server.
+18. Verify the ODBC connection from ACE using `mqsicvp` and confirm you see `BIP8290I: Verification passed for the ODBC environment.`.
+    ```bash
+    mqsicvp <IntegrationNodeName> -n <DSN_Name>
+    ```
+19. In ACE, enter the DSN name in the Compute node properties.
     ![DSN in the Compute node properties](./images/15-connect-and-test-the-database-sql-server-with-ace-through-an-odbc-dsn-step-17.png)
-    > Note: To read from and write to the database, see [Database Access: PASSTHRU, Parameters & Setup](#topic-239) and [Configure Database Credentials, Verify with mqsicvp, and Query SQL Server](#topic-218).
+    > Note: To read from and write to the database, see [Database CRUD Statements (SELECT, INSERT, UPDATE, DELETE) & Transactions](#topic-269), [Database Queries with PASSTHRU, Parameters & ODBC Setup](#topic-239), and [Configure Database Credentials, Verify with mqsicvp, and Query SQL Server](#topic-218).

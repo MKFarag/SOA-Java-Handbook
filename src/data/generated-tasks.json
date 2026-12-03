@@ -10,14 +10,8 @@
     "steps": [
       {
         "number": 1,
-        "text": "Create the `dbo.CUSTOMERS` table (`ID`, `NAME`, `AGE`) with sample seed rows in SQL Server, and confirm your 64-bit ODBC System DSN (`<DSN_Name>`) and ACE database credentials (`mqsisetdbparms` or `mqsicredentials` vault) are configured.",
+        "text": "Create the `dbo.CUSTOMERS` table (`ID`, `NAME`, `AGE`) with sample seed rows in SQL Server, and confirm your 64-bit ODBC System DSN (`<DSN_Name>`) and ACE credentials (`mqsisetdbparms`) are configured.",
         "links": [
-          {
-            "topicId": "topic-264",
-            "slug": "ace-vault-credentials-tls-security",
-            "title": "ACE Vault, Credentials & TLS Security (mqsivault, mqsicredentials & Keystores)",
-            "part": "Part 5: ACE & MQ"
-          },
           {
             "topicId": "topic-216",
             "slug": "sql-server-odbc-windows-64bit",
@@ -35,7 +29,7 @@
               {
                 "line": 1,
                 "endLine": 5,
-                "text": "Creates the `dbo.CUSTOMERS` table with primary key `ID`, non-null `NAME`, and `AGE` constrained between `1` and `150`."
+                "text": "Creates the `dbo.CUSTOMERS` table with primary key `ID`, required `NAME`, and `AGE` constrained between `1` and `150`."
               },
               {
                 "line": 6,
@@ -58,7 +52,7 @@
           },
           {
             "type": "note",
-            "text": "See [Connect ACE to SQL Server on Windows (64-bit ODBC)](#topic-216) and [Configure Database Credentials, Verify with mqsicvp, and Query SQL Server](#topic-218) to register `<DSN_Name>`. If using MySQL or PostgreSQL instead of SQL Server, remove `dbo.` / `GO` and use `VARCHAR(100)`."
+            "text": "See [Connect ACE to SQL Server on Windows (64-bit ODBC)](#topic-216) and [Configure Database Credentials, Verify with mqsicvp, and Query SQL Server](#topic-218) to register and bind `<DSN_Name>`. If using MySQL or PostgreSQL instead of SQL Server, omit `dbo.` / `GO` and use `VARCHAR(100)`."
           }
         ]
       },
@@ -77,7 +71,7 @@
           {
             "type": "code",
             "language": "json",
-            "code": "{\n  \"swagger\": \"2.0\",\n  \"info\": {\n    \"title\": \"Customer CRUD API\",\n    \"version\": \"1.0.0\",\n    \"description\": \"Sample Customer CRUD REST API for IBM ACE with ESQL, ODBC Database, and Error Handling.\"\n  },\n  \"basePath\": \"/customerapi/v1\",\n  \"schemes\": [\n    \"http\"\n  ],\n  \"consumes\": [\n    \"application/json\"\n  ],\n  \"produces\": [\n    \"application/json\"\n  ],\n  \"paths\": {\n    \"/customers\": {\n      \"get\": {\n        \"operationId\": \"getAllCustomers\",\n        \"summary\": \"Get all customers\",\n        \"responses\": {\n          \"200\": {\n            \"description\": \"List of all customers\",\n            \"schema\": {\n              \"type\": \"array\",\n              \"items\": {\n                \"$ref\": \"#/definitions/Customer\"\n              }\n            }\n          },\n          \"500\": {\n            \"description\": \"Internal server error\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          }\n        }\n      },\n      \"post\": {\n        \"operationId\": \"createCustomer\",\n        \"summary\": \"Create a new customer\",\n        \"parameters\": [\n          {\n            \"name\": \"body\",\n            \"in\": \"body\",\n            \"required\": true,\n            \"schema\": {\n              \"$ref\": \"#/definitions/Customer\"\n            }\n          }\n        ],\n        \"responses\": {\n          \"201\": {\n            \"description\": \"Customer created\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/Customer\"\n            }\n          },\n          \"400\": {\n            \"description\": \"Validation error or duplicate customer ID\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          },\n          \"500\": {\n            \"description\": \"Internal server error\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          }\n        }\n      }\n    },\n    \"/customers/{id}\": {\n      \"parameters\": [\n        {\n          \"name\": \"id\",\n          \"in\": \"path\",\n          \"required\": true,\n          \"type\": \"integer\",\n          \"format\": \"int32\"\n        }\n      ],\n      \"get\": {\n        \"operationId\": \"getCustomerById\",\n        \"summary\": \"Get one customer by ID\",\n        \"responses\": {\n          \"200\": {\n            \"description\": \"Customer found\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/Customer\"\n            }\n          },\n          \"400\": {\n            \"description\": \"Invalid customer ID\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          },\n          \"404\": {\n            \"description\": \"Customer not found\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          },\n          \"500\": {\n            \"description\": \"Internal server error\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          }\n        }\n      },\n      \"put\": {\n        \"operationId\": \"updateCustomer\",\n        \"summary\": \"Update an existing customer by ID\",\n        \"parameters\": [\n          {\n            \"name\": \"body\",\n            \"in\": \"body\",\n            \"required\": true,\n            \"schema\": {\n              \"$ref\": \"#/definitions/CustomerUpdate\"\n            }\n          }\n        ],\n        \"responses\": {\n          \"200\": {\n            \"description\": \"Customer updated\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/Customer\"\n            }\n          },\n          \"400\": {\n            \"description\": \"Invalid customer ID or payload\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          },\n          \"404\": {\n            \"description\": \"Customer not found\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          },\n          \"500\": {\n            \"description\": \"Internal server error\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          }\n        }\n      },\n      \"delete\": {\n        \"operationId\": \"deleteCustomer\",\n        \"summary\": \"Delete a customer by ID\",\n        \"responses\": {\n          \"200\": {\n            \"description\": \"Customer deleted\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/DeleteResponse\"\n            }\n          },\n          \"400\": {\n            \"description\": \"Invalid customer ID\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          },\n          \"404\": {\n            \"description\": \"Customer not found\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          },\n          \"500\": {\n            \"description\": \"Internal server error\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          }\n        }\n      }\n    }\n  },\n  \"definitions\": {\n    \"Customer\": {\n      \"type\": \"object\",\n      \"required\": [\n        \"id\",\n        \"name\",\n        \"age\"\n      ],\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"format\": \"int32\",\n          \"example\": 101\n        },\n        \"name\": {\n          \"type\": \"string\",\n          \"example\": \"Mona Ali\"\n        },\n        \"age\": {\n          \"type\": \"integer\",\n          \"format\": \"int32\",\n          \"example\": 26\n        }\n      }\n    },\n    \"CustomerUpdate\": {\n      \"type\": \"object\",\n      \"required\": [\n        \"name\",\n        \"age\"\n      ],\n      \"properties\": {\n        \"name\": {\n          \"type\": \"string\",\n          \"example\": \"Mona Ali Updated\"\n        },\n        \"age\": {\n          \"type\": \"integer\",\n          \"format\": \"int32\",\n          \"example\": 27\n        }\n      }\n    },\n    \"DeleteResponse\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"message\": {\n          \"type\": \"string\",\n          \"example\": \"Customer deleted successfully\"\n        },\n        \"id\": {\n          \"type\": \"integer\",\n          \"format\": \"int32\",\n          \"example\": 101\n        }\n      }\n    },\n    \"ErrorResponse\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"status\": {\n          \"type\": \"integer\",\n          \"format\": \"int32\",\n          \"example\": 404\n        },\n        \"error\": {\n          \"type\": \"string\",\n          \"example\": \"Not Found\"\n        },\n        \"message\": {\n          \"type\": \"string\",\n          \"example\": \"Customer with ID 999 was not found\"\n        },\n        \"bipCode\": {\n          \"type\": \"integer\",\n          \"format\": \"int32\",\n          \"example\": 2951\n        }\n      }\n    }\n  }\n}",
+            "code": "{\n  \"swagger\": \"2.0\",\n  \"info\": {\n    \"title\": \"Customer CRUD API\",\n    \"version\": \"1.0.0\",\n    \"description\": \"Sample Customer CRUD REST API for IBM ACE with native ESQL Database CRUD and Error Handling.\"\n  },\n  \"basePath\": \"/customerapi/v1\",\n  \"schemes\": [\n    \"http\"\n  ],\n  \"consumes\": [\n    \"application/json\"\n  ],\n  \"produces\": [\n    \"application/json\"\n  ],\n  \"paths\": {\n    \"/customers\": {\n      \"get\": {\n        \"operationId\": \"getAllCustomers\",\n        \"summary\": \"Get all customers\",\n        \"responses\": {\n          \"200\": {\n            \"description\": \"List of all customers\",\n            \"schema\": {\n              \"type\": \"array\",\n              \"items\": {\n                \"$ref\": \"#/definitions/Customer\"\n              }\n            }\n          },\n          \"500\": {\n            \"description\": \"Internal server error\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          }\n        }\n      },\n      \"post\": {\n        \"operationId\": \"createCustomer\",\n        \"summary\": \"Create a new customer\",\n        \"parameters\": [\n          {\n            \"name\": \"body\",\n            \"in\": \"body\",\n            \"required\": true,\n            \"schema\": {\n              \"$ref\": \"#/definitions/Customer\"\n            }\n          }\n        ],\n        \"responses\": {\n          \"201\": {\n            \"description\": \"Customer created\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/Customer\"\n            }\n          },\n          \"400\": {\n            \"description\": \"Validation error or duplicate customer ID\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          },\n          \"500\": {\n            \"description\": \"Internal server error\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          }\n        }\n      }\n    },\n    \"/customers/{id}\": {\n      \"parameters\": [\n        {\n          \"name\": \"id\",\n          \"in\": \"path\",\n          \"required\": true,\n          \"type\": \"integer\",\n          \"format\": \"int32\"\n        }\n      ],\n      \"get\": {\n        \"operationId\": \"getCustomerById\",\n        \"summary\": \"Get one customer by ID\",\n        \"responses\": {\n          \"200\": {\n            \"description\": \"Customer found\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/Customer\"\n            }\n          },\n          \"400\": {\n            \"description\": \"Invalid customer ID\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          },\n          \"404\": {\n            \"description\": \"Customer not found\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          },\n          \"500\": {\n            \"description\": \"Internal server error\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          }\n        }\n      },\n      \"put\": {\n        \"operationId\": \"updateCustomer\",\n        \"summary\": \"Update an existing customer by ID\",\n        \"parameters\": [\n          {\n            \"name\": \"body\",\n            \"in\": \"body\",\n            \"required\": true,\n            \"schema\": {\n              \"$ref\": \"#/definitions/CustomerUpdate\"\n            }\n          }\n        ],\n        \"responses\": {\n          \"200\": {\n            \"description\": \"Customer updated\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/Customer\"\n            }\n          },\n          \"400\": {\n            \"description\": \"Invalid customer ID or payload\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          },\n          \"404\": {\n            \"description\": \"Customer not found\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          },\n          \"500\": {\n            \"description\": \"Internal server error\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          }\n        }\n      },\n      \"delete\": {\n        \"operationId\": \"deleteCustomer\",\n        \"summary\": \"Delete a customer by ID\",\n        \"responses\": {\n          \"200\": {\n            \"description\": \"Customer deleted\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/DeleteResponse\"\n            }\n          },\n          \"400\": {\n            \"description\": \"Invalid customer ID\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          },\n          \"404\": {\n            \"description\": \"Customer not found\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          },\n          \"500\": {\n            \"description\": \"Internal server error\",\n            \"schema\": {\n              \"$ref\": \"#/definitions/ErrorResponse\"\n            }\n          }\n        }\n      }\n    }\n  },\n  \"definitions\": {\n    \"Customer\": {\n      \"type\": \"object\",\n      \"required\": [\n        \"id\",\n        \"name\",\n        \"age\"\n      ],\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"format\": \"int32\",\n          \"example\": 101\n        },\n        \"name\": {\n          \"type\": \"string\",\n          \"example\": \"Mona Ali\"\n        },\n        \"age\": {\n          \"type\": \"integer\",\n          \"format\": \"int32\",\n          \"example\": 26\n        }\n      }\n    },\n    \"CustomerUpdate\": {\n      \"type\": \"object\",\n      \"required\": [\n        \"name\",\n        \"age\"\n      ],\n      \"properties\": {\n        \"name\": {\n          \"type\": \"string\",\n          \"example\": \"Mona Ali Updated\"\n        },\n        \"age\": {\n          \"type\": \"integer\",\n          \"format\": \"int32\",\n          \"example\": 27\n        }\n      }\n    },\n    \"DeleteResponse\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"message\": {\n          \"type\": \"string\",\n          \"example\": \"Customer deleted\"\n        },\n        \"id\": {\n          \"type\": \"integer\",\n          \"format\": \"int32\",\n          \"example\": 101\n        }\n      }\n    },\n    \"ErrorResponse\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"error\": {\n          \"type\": \"string\",\n          \"example\": \"Customer not found\"\n        }\n      }\n    }\n  }\n}",
             "filename": "customer-api-swagger.json",
             "explanations": [
               {
@@ -137,14 +131,14 @@
               },
               {
                 "line": 245,
-                "endLine": 267,
-                "text": "Defines `ErrorResponse` used by both direct `400`/`404` responses and centralized `Catch` error handlers (`bipCode`)."
+                "endLine": 254,
+                "text": "Defines the clean `ErrorResponse` JSON model (`{ \"error\": \"...\" }`) returned for `400`, `404`, and `500` responses."
               }
             ]
           },
           {
             "type": "note",
-            "text": "Swagger 2.0 JSON imports directly into ACE 11, 12, and 13 Toolkit, Swagger UI (`http://localhost:7800/customerapi/v1/api-docs`), and Postman. Use the **Download** button to save `customer-api-swagger.json` or **Copy** to paste it into your project."
+            "text": "Swagger 2.0 JSON imports directly into ACE 11, 12, and 13 Toolkit, Swagger UI (`http://localhost:7800/customerapi/v1/api-docs`), and Postman. Use **Download** to save `customer-api-swagger.json` or **Copy** to paste it into your project."
           }
         ]
       },
@@ -198,77 +192,69 @@
       },
       {
         "number": 5,
-        "text": "Implement `POST /customers` inside `createCustomer.subflow` (`CreateCustomer_Compute`) to validate `id`, `name`, and `age`, reject duplicate `ID` values with HTTP `400`, execute a parameterized `PASSTHRU` `INSERT`, and return HTTP `201 Created`.",
-        "links": [
-          {
-            "topicId": "topic-239",
-            "slug": "esql-database-passthru-select",
-            "title": "Database Queries with PASSTHRU, Parameters & ODBC Setup",
-            "part": "Part 6: ESQL"
-          }
-        ],
+        "text": "Implement `POST /customers` inside `createCustomer.subflow` (`CreateCustomer_Compute`) to validate `id`, `name`, and `age`, check for duplicate `ID` with a native `SELECT`, insert the row with `INSERT INTO Database.dbo.CUSTOMERS`, and return HTTP `201 Created`.",
+        "links": [],
         "blocks": [
           {
             "type": "code",
             "language": "esql",
-            "code": "BROKER SCHEMA com.example.customer\n\nCREATE COMPUTE MODULE CreateCustomer_Compute\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        SET OutputRoot.Properties = InputRoot.Properties;\n        SET OutputRoot.HTTPResponseHeader.\"Content-Type\" = 'application/json';\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE rawId    CHARACTER TRIM(COALESCE(CAST(InputRoot.JSON.Data.id   AS CHARACTER), ''));\n        DECLARE custName CHARACTER TRIM(COALESCE(CAST(InputRoot.JSON.Data.name AS CHARACTER), ''));\n        DECLARE rawAge   CHARACTER TRIM(COALESCE(CAST(InputRoot.JSON.Data.age  AS CHARACTER), ''));\n\n        DECLARE custId  INTEGER CAST(rawId  AS INTEGER DEFAULT -1);\n        DECLARE custAge INTEGER CAST(rawAge AS INTEGER DEFAULT -1);\n\n        IF custId <= 0 OR custName = '' OR custAge <= 0 OR custAge > 150 THEN\n            SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 400;\n            SET OutputRoot.JSON.Data.status  = 400;\n            SET OutputRoot.JSON.Data.error   = 'Bad Request';\n            SET OutputRoot.JSON.Data.message = 'Valid positive id, non-empty name, and age (1-150) are required';\n            RETURN TRUE;\n        END IF;\n\n        SET Environment.Variables.existing[] = PASSTHRU(\n            'SELECT ID FROM dbo.CUSTOMERS WHERE ID = ?',\n            custId\n        );\n\n        IF EXISTS(Environment.Variables.existing[]) THEN\n            SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 400;\n            SET OutputRoot.JSON.Data.status  = 400;\n            SET OutputRoot.JSON.Data.error   = 'Bad Request';\n            SET OutputRoot.JSON.Data.message = 'Customer with ID ' || CAST(custId AS CHARACTER) || ' already exists';\n            RETURN TRUE;\n        END IF;\n\n        PASSTHRU(\n            'INSERT INTO dbo.CUSTOMERS (ID, NAME, AGE) VALUES (?, ?, ?)'\n            VALUES(custId, custName, custAge)\n        );\n\n        SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 201;\n        SET OutputRoot.JSON.Data.id   = custId;\n        SET OutputRoot.JSON.Data.name = custName;\n        SET OutputRoot.JSON.Data.age  = custAge;\n        RETURN TRUE;\n    END;\nEND MODULE;",
+            "code": "BROKER SCHEMA com.example.customer\n\nCREATE COMPUTE MODULE CreateCustomer_Compute\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE custId   INTEGER   InputRoot.JSON.Data.id;\n        DECLARE custName CHARACTER InputRoot.JSON.Data.name;\n        DECLARE custAge  INTEGER   InputRoot.JSON.Data.age;\n\n        IF custId IS NULL OR custId <= 0 OR COALESCE(custName, '') = '' OR custAge IS NULL OR custAge <= 0 THEN\n            SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 400;\n            SET OutputRoot.JSON.Data.error = 'Valid id, name, and age are required';\n            RETURN TRUE;\n        END IF;\n\n        SET Environment.Variables.existing[] =\n            SELECT C.ID\n            FROM Database.dbo.CUSTOMERS AS C\n            WHERE C.ID = custId;\n\n        IF EXISTS(Environment.Variables.existing[]) THEN\n            SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 400;\n            SET OutputRoot.JSON.Data.error = 'Customer ID already exists';\n            RETURN TRUE;\n        END IF;\n\n        INSERT INTO Database.dbo.CUSTOMERS (ID, NAME, AGE)\n        VALUES (custId, custName, custAge);\n\n        SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 201;\n        SET OutputRoot.JSON.Data.id   = custId;\n        SET OutputRoot.JSON.Data.name = custName;\n        SET OutputRoot.JSON.Data.age  = custAge;\n        RETURN TRUE;\n    END;\nEND MODULE;",
             "explanations": [
               {
                 "line": 1,
-                "text": "Declares the broker schema grouping all Customer REST API ESQL modules."
+                "text": "Declares the broker schema grouping the Customer REST API ESQL modules."
               },
               {
                 "line": 3,
                 "endLine": 4,
-                "text": "Defines `CreateCustomer_Compute` and its entry-point `Main()` function."
+                "text": "Defines `CreateCustomer_Compute` and its `Main()` entry point."
               },
               {
                 "line": 6,
-                "endLine": 8,
-                "text": "Preserves `Properties`, sets `Content-Type: application/json`, and attaches a `JSON` output parser domain."
+                "endLine": 7,
+                "text": "Copies incoming transport headers with `CopyMessageHeaders()` (auto-generated by ACE Toolkit) and creates the `JSON` output domain."
               },
               {
-                "line": 10,
-                "endLine": 12,
-                "text": "Safely coerces incoming JSON fields to trimmed `CHARACTER` strings before integer conversion to avoid `COALESCE` type-mismatch errors."
+                "line": 9,
+                "endLine": 11,
+                "text": "Reads `id`, `name`, and `age` directly from the incoming JSON body."
               },
               {
-                "line": 14,
-                "endLine": 15,
-                "text": "Parses `custId` and `custAge` as `INTEGER`, falling back to `-1` when missing or non-numeric."
+                "line": 13,
+                "endLine": 17,
+                "text": "Rejects missing or invalid values with HTTP `400` and a clean `error` message."
               },
               {
-                "line": 17,
-                "endLine": 23,
-                "text": "Rejects invalid or out-of-range inputs with HTTP `400 Bad Request` and a clear JSON error payload."
+                "line": 19,
+                "endLine": 22,
+                "text": "Checks whether a customer with `custId` already exists using a native ESQL `SELECT` against `Database.dbo.CUSTOMERS`."
               },
               {
-                "line": 25,
+                "line": 24,
                 "endLine": 28,
-                "text": "Checks via parameterized `PASSTHRU` whether a customer with `custId` already exists in `dbo.CUSTOMERS`."
+                "text": "Returns HTTP `400` when a duplicate `ID` is found."
               },
               {
                 "line": 30,
-                "endLine": 36,
-                "text": "Returns HTTP `400 Bad Request` when a duplicate `ID` is detected."
+                "endLine": 31,
+                "text": "Inserts the new customer row using native ESQL `INSERT INTO Database.dbo.CUSTOMERS`."
               },
               {
-                "line": 38,
-                "endLine": 41,
-                "text": "Inserts the new customer row using bound `?` parameters (`VALUES(...)` without a preceding comma)."
-              },
-              {
-                "line": 43,
-                "endLine": 47,
-                "text": "Sets HTTP `201 Created`, echoes the created customer JSON, and propagates the response."
+                "line": 33,
+                "endLine": 37,
+                "text": "Sets HTTP `201 Created` and returns the created customer JSON."
               }
             ]
+          },
+          {
+            "type": "note",
+            "text": "See [Database CRUD Statements (SELECT, INSERT, UPDATE, DELETE) & Transactions](#topic-269) for native `Database.<Schema>.<Table>` queries and automatic variable binding directly in ESQL."
           }
         ]
       },
       {
         "number": 6,
-        "text": "Implement `GET /customers` inside `getAllCustomers.subflow` (`GetAllCustomers_Compute`) to select all rows from `dbo.CUSTOMERS`, wrap them in a root `JSON.Array` (`Data`), and return HTTP `200 OK` (or `[]` when empty).",
+        "text": "Implement `GET /customers` inside `getAllCustomers.subflow` (`GetAllCustomers_Compute`) using a native `SELECT ... FROM Database.dbo.CUSTOMERS`, wrap the rows in `IDENTITY (JSON.Array)Data`, and return HTTP `200 OK` (or `[]` when empty).",
         "links": [
           {
             "topicId": "topic-228",
@@ -281,7 +267,7 @@
           {
             "type": "code",
             "language": "esql",
-            "code": "BROKER SCHEMA com.example.customer\n\nCREATE COMPUTE MODULE GetAllCustomers_Compute\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        SET OutputRoot.Properties = InputRoot.Properties;\n        SET OutputRoot.HTTPResponseHeader.\"Content-Type\" = 'application/json';\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        SET Environment.Variables.customers[] = PASSTHRU(\n            'SELECT ID, NAME, AGE FROM dbo.CUSTOMERS ORDER BY ID'\n        );\n\n        SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 200;\n        CREATE FIELD OutputRoot.JSON.Data IDENTITY (JSON.Array)Data;\n\n        DECLARE i INTEGER 1;\n        FOR row AS Environment.Variables.customers[] DO\n            SET OutputRoot.JSON.Data.Item[i].id   = CAST(row.ID  AS INTEGER);\n            SET OutputRoot.JSON.Data.Item[i].name = row.NAME;\n            SET OutputRoot.JSON.Data.Item[i].age  = CAST(row.AGE AS INTEGER);\n            SET i = i + 1;\n        END FOR;\n\n        RETURN TRUE;\n    END;\nEND MODULE;",
+            "code": "BROKER SCHEMA com.example.customer\n\nCREATE COMPUTE MODULE GetAllCustomers_Compute\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        SET Environment.Variables.customers[] =\n            SELECT C.ID, C.NAME, C.AGE\n            FROM Database.dbo.CUSTOMERS AS C;\n\n        CREATE FIELD OutputRoot.JSON.Data IDENTITY (JSON.Array)Data;\n\n        DECLARE i INTEGER 1;\n        FOR cust AS Environment.Variables.customers[] DO\n            SET OutputRoot.JSON.Data.Item[i].id   = cust.ID;\n            SET OutputRoot.JSON.Data.Item[i].name = cust.NAME;\n            SET OutputRoot.JSON.Data.Item[i].age  = cust.AGE;\n            SET i = i + 1;\n        END FOR;\n\n        RETURN TRUE;\n    END;\nEND MODULE;",
             "explanations": [
               {
                 "line": 1,
@@ -294,45 +280,44 @@
               },
               {
                 "line": 6,
-                "endLine": 8,
-                "text": "Preserves `Properties`, sets `Content-Type: application/json`, and creates the `JSON` output root."
+                "endLine": 7,
+                "text": "Copies headers and initializes the `JSON` output domain."
               },
               {
-                "line": 10,
-                "endLine": 12,
-                "text": "Queries all customer rows ordered by `ID` into `Environment.Variables.customers[]`."
+                "line": 9,
+                "endLine": 11,
+                "text": "Fetches all customer rows from `Database.dbo.CUSTOMERS` into `Environment.Variables.customers[]`."
               },
               {
-                "line": 14,
-                "endLine": 15,
-                "text": "Sets HTTP `200 OK` and marks `OutputRoot.JSON.Data` as `JSON.Array` so ACE emits `[...]` instead of `{\"Item\": ...}`."
+                "line": 13,
+                "text": "Creates `OutputRoot.JSON.Data` as `JSON.Array` so ACE emits `[...]` (returns `[]` cleanly if the table is empty)."
               },
               {
-                "line": 17,
-                "endLine": 23,
-                "text": "Iterates over all returned rows (1-based `Item[i]`), casting `ID` and `AGE` to JSON integers; produces `[]` when zero rows match."
+                "line": 15,
+                "endLine": 21,
+                "text": "Loops over each row (`1`-based `Item[i]`) and maps `id`, `name`, and `age`."
               },
               {
-                "line": 25,
-                "text": "Propagates the JSON array response to the REST reply flow."
+                "line": 23,
+                "text": "Propagates the JSON array response (HTTP `200` by default)."
               }
             ]
           },
           {
             "type": "note",
-            "text": "See [Arrays, CARDINALITY & JSON.Array](#topic-228) — `CREATE FIELD OutputRoot.JSON.Data IDENTITY (JSON.Array)Data;` is mandatory so ACE serializes a top-level JSON array (`[]`)."
+            "text": "See [Arrays, CARDINALITY & JSON.Array](#topic-228) — `CREATE FIELD OutputRoot.JSON.Data IDENTITY (JSON.Array)Data;` is required so ACE outputs `[...]` instead of `{\"Item\": ...}`. Note also that native ESQL `SELECT` on `Database.*` does not use `ORDER BY`."
           }
         ]
       },
       {
         "number": 7,
-        "text": "Implement `GET /customers/{id}` inside `getCustomerById.subflow` (`GetCustomerById_Compute`) to read `InputLocalEnvironment.REST.Input.Parameters.id`, validate the numeric `ID` (`400`), return `404` if missing, or return the customer JSON (`200`).",
+        "text": "Implement `GET /customers/{id}` inside `getCustomerById.subflow` (`GetCustomerById_Compute`) to read `InputLocalEnvironment.REST.Input.Parameters.id`, validate the `ID` (`400`), query `Database.dbo.CUSTOMERS`, return `404` when missing, or return the customer JSON (`200`).",
         "links": [],
         "blocks": [
           {
             "type": "code",
             "language": "esql",
-            "code": "BROKER SCHEMA com.example.customer\n\nCREATE COMPUTE MODULE GetCustomerById_Compute\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        SET OutputRoot.Properties = InputRoot.Properties;\n        SET OutputRoot.HTTPResponseHeader.\"Content-Type\" = 'application/json';\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE rawId  CHARACTER TRIM(COALESCE(CAST(InputLocalEnvironment.REST.Input.Parameters.id AS CHARACTER), ''));\n        DECLARE custId INTEGER   CAST(rawId AS INTEGER DEFAULT -1);\n\n        IF custId <= 0 THEN\n            SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 400;\n            SET OutputRoot.JSON.Data.status  = 400;\n            SET OutputRoot.JSON.Data.error   = 'Bad Request';\n            SET OutputRoot.JSON.Data.message = 'Customer id path parameter must be a positive integer';\n            RETURN TRUE;\n        END IF;\n\n        SET Environment.Variables.cust[] = PASSTHRU(\n            'SELECT ID, NAME, AGE FROM dbo.CUSTOMERS WHERE ID = ?',\n            custId\n        );\n\n        IF NOT EXISTS(Environment.Variables.cust[]) THEN\n            SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 404;\n            SET OutputRoot.JSON.Data.status  = 404;\n            SET OutputRoot.JSON.Data.error   = 'Not Found';\n            SET OutputRoot.JSON.Data.message = 'Customer with ID ' || CAST(custId AS CHARACTER) || ' was not found';\n            RETURN TRUE;\n        END IF;\n\n        SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 200;\n        SET OutputRoot.JSON.Data.id   = CAST(Environment.Variables.cust[1].ID  AS INTEGER);\n        SET OutputRoot.JSON.Data.name = Environment.Variables.cust[1].NAME;\n        SET OutputRoot.JSON.Data.age  = CAST(Environment.Variables.cust[1].AGE AS INTEGER);\n        RETURN TRUE;\n    END;\nEND MODULE;",
+            "code": "BROKER SCHEMA com.example.customer\n\nCREATE COMPUTE MODULE GetCustomerById_Compute\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE custId INTEGER CAST(InputLocalEnvironment.REST.Input.Parameters.id AS INTEGER DEFAULT -1);\n\n        IF custId IS NULL OR custId <= 0 THEN\n            SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 400;\n            SET OutputRoot.JSON.Data.error = 'Invalid customer id';\n            RETURN TRUE;\n        END IF;\n\n        SET Environment.Variables.cust[] =\n            SELECT C.ID, C.NAME, C.AGE\n            FROM Database.dbo.CUSTOMERS AS C\n            WHERE C.ID = custId;\n\n        IF NOT EXISTS(Environment.Variables.cust[]) THEN\n            SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 404;\n            SET OutputRoot.JSON.Data.error = 'Customer not found';\n            RETURN TRUE;\n        END IF;\n\n        SET OutputRoot.JSON.Data.id   = Environment.Variables.cust.ID;\n        SET OutputRoot.JSON.Data.name = Environment.Variables.cust.NAME;\n        SET OutputRoot.JSON.Data.age  = Environment.Variables.cust.AGE;\n        RETURN TRUE;\n    END;\nEND MODULE;",
             "explanations": [
               {
                 "line": 1,
@@ -341,37 +326,36 @@
               {
                 "line": 3,
                 "endLine": 4,
-                "text": "Defines `GetCustomerById_Compute` and its `Main()` function."
+                "text": "Defines `GetCustomerById_Compute` and its `Main()` entry point."
               },
               {
                 "line": 6,
-                "endLine": 8,
-                "text": "Copies `Properties`, sets `Content-Type: application/json`, and creates the `JSON` domain."
+                "endLine": 7,
+                "text": "Copies headers and attaches the `JSON` domain."
               },
               {
-                "line": 10,
-                "endLine": 11,
-                "text": "Reads `{id}` from `InputLocalEnvironment.REST.Input.Parameters.id` and parses it as `INTEGER` (`-1` on failure)."
+                "line": 9,
+                "text": "Reads path parameter `{id}` and casts it to `INTEGER` (`-1` if non-numeric)."
               },
               {
-                "line": 13,
-                "endLine": 19,
-                "text": "Returns HTTP `400 Bad Request` when the path `{id}` is missing, zero, negative, or non-numeric."
+                "line": 11,
+                "endLine": 15,
+                "text": "Returns HTTP `400` if `{id}` is missing, non-numeric, or `<= 0`."
               },
               {
-                "line": 21,
-                "endLine": 24,
-                "text": "Looks up the customer row in `dbo.CUSTOMERS` using a bound `?` parameter."
+                "line": 17,
+                "endLine": 20,
+                "text": "Queries `Database.dbo.CUSTOMERS` for the matching `ID`."
               },
               {
-                "line": 26,
-                "endLine": 32,
-                "text": "Returns HTTP `404 Not Found` with an error message when no matching customer row exists."
+                "line": 22,
+                "endLine": 26,
+                "text": "Returns HTTP `404` when no row matches `custId`."
               },
               {
-                "line": 34,
-                "endLine": 38,
-                "text": "Returns HTTP `200 OK` with the customer's `id`, `name`, and `age`."
+                "line": 28,
+                "endLine": 31,
+                "text": "Writes `id`, `name`, and `age` to `OutputRoot.JSON.Data` and returns HTTP `200`."
               }
             ]
           }
@@ -379,20 +363,13 @@
       },
       {
         "number": 8,
-        "text": "Implement `PUT /customers/{id}` inside `updateCustomer.subflow` (`UpdateCustomer_Compute`) to validate path `id` plus body `name`/`age` (`400`), return `404` if the customer does not exist, execute `PASSTHRU` `UPDATE`, and return HTTP `200 OK`.",
-        "links": [
-          {
-            "topicId": "topic-239",
-            "slug": "esql-database-passthru-select",
-            "title": "Database Queries with PASSTHRU, Parameters & ODBC Setup",
-            "part": "Part 6: ESQL"
-          }
-        ],
+        "text": "Implement `PUT /customers/{id}` inside `updateCustomer.subflow` (`UpdateCustomer_Compute`) to validate `id`, `name`, and `age` (`400`), check existence (`404`), run native `UPDATE Database.dbo.CUSTOMERS`, and return HTTP `200 OK`.",
+        "links": [],
         "blocks": [
           {
             "type": "code",
             "language": "esql",
-            "code": "BROKER SCHEMA com.example.customer\n\nCREATE COMPUTE MODULE UpdateCustomer_Compute\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        SET OutputRoot.Properties = InputRoot.Properties;\n        SET OutputRoot.HTTPResponseHeader.\"Content-Type\" = 'application/json';\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE rawId    CHARACTER TRIM(COALESCE(CAST(InputLocalEnvironment.REST.Input.Parameters.id AS CHARACTER), ''));\n        DECLARE custId   INTEGER   CAST(rawId AS INTEGER DEFAULT -1);\n        DECLARE custName CHARACTER TRIM(COALESCE(CAST(InputRoot.JSON.Data.name AS CHARACTER), ''));\n        DECLARE rawAge   CHARACTER TRIM(COALESCE(CAST(InputRoot.JSON.Data.age  AS CHARACTER), ''));\n        DECLARE custAge  INTEGER   CAST(rawAge AS INTEGER DEFAULT -1);\n\n        IF custId <= 0 OR custName = '' OR custAge <= 0 OR custAge > 150 THEN\n            SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 400;\n            SET OutputRoot.JSON.Data.status  = 400;\n            SET OutputRoot.JSON.Data.error   = 'Bad Request';\n            SET OutputRoot.JSON.Data.message = 'Valid path id, non-empty name, and age (1-150) are required';\n            RETURN TRUE;\n        END IF;\n\n        SET Environment.Variables.existing[] = PASSTHRU(\n            'SELECT ID FROM dbo.CUSTOMERS WHERE ID = ?',\n            custId\n        );\n\n        IF NOT EXISTS(Environment.Variables.existing[]) THEN\n            SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 404;\n            SET OutputRoot.JSON.Data.status  = 404;\n            SET OutputRoot.JSON.Data.error   = 'Not Found';\n            SET OutputRoot.JSON.Data.message = 'Customer with ID ' || CAST(custId AS CHARACTER) || ' was not found';\n            RETURN TRUE;\n        END IF;\n\n        PASSTHRU(\n            'UPDATE dbo.CUSTOMERS SET NAME = ?, AGE = ? WHERE ID = ?'\n            VALUES(custName, custAge, custId)\n        );\n\n        SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 200;\n        SET OutputRoot.JSON.Data.id   = custId;\n        SET OutputRoot.JSON.Data.name = custName;\n        SET OutputRoot.JSON.Data.age  = custAge;\n        RETURN TRUE;\n    END;\nEND MODULE;",
+            "code": "BROKER SCHEMA com.example.customer\n\nCREATE COMPUTE MODULE UpdateCustomer_Compute\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE custId   INTEGER   CAST(InputLocalEnvironment.REST.Input.Parameters.id AS INTEGER DEFAULT -1);\n        DECLARE custName CHARACTER InputRoot.JSON.Data.name;\n        DECLARE custAge  INTEGER   InputRoot.JSON.Data.age;\n\n        IF custId IS NULL OR custId <= 0 OR COALESCE(custName, '') = '' OR custAge IS NULL OR custAge <= 0 THEN\n            SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 400;\n            SET OutputRoot.JSON.Data.error = 'Valid id, name, and age are required';\n            RETURN TRUE;\n        END IF;\n\n        SET Environment.Variables.existing[] =\n            SELECT C.ID\n            FROM Database.dbo.CUSTOMERS AS C\n            WHERE C.ID = custId;\n\n        IF NOT EXISTS(Environment.Variables.existing[]) THEN\n            SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 404;\n            SET OutputRoot.JSON.Data.error = 'Customer not found';\n            RETURN TRUE;\n        END IF;\n\n        UPDATE Database.dbo.CUSTOMERS AS C\n        SET NAME = custName,\n            AGE  = custAge\n        WHERE C.ID = custId;\n\n        SET OutputRoot.JSON.Data.id   = custId;\n        SET OutputRoot.JSON.Data.name = custName;\n        SET OutputRoot.JSON.Data.age  = custAge;\n        RETURN TRUE;\n    END;\nEND MODULE;",
             "explanations": [
               {
                 "line": 1,
@@ -405,38 +382,38 @@
               },
               {
                 "line": 6,
-                "endLine": 8,
-                "text": "Copies `Properties`, sets `Content-Type: application/json`, and attaches `JSON` output."
+                "endLine": 7,
+                "text": "Copies headers and creates the `JSON` output root."
               },
               {
-                "line": 10,
-                "endLine": 14,
-                "text": "Extracts path `{id}` alongside JSON body `name` and `age` using null-safe string-then-integer casting."
+                "line": 9,
+                "endLine": 11,
+                "text": "Reads path `{id}` alongside JSON body `name` and `age`."
               },
               {
-                "line": 16,
+                "line": 13,
+                "endLine": 17,
+                "text": "Rejects invalid `id`, empty `name`, or invalid `age` with HTTP `400`."
+              },
+              {
+                "line": 19,
                 "endLine": 22,
-                "text": "Rejects invalid `id`, empty `name`, or invalid `age` with HTTP `400 Bad Request`."
+                "text": "Checks `Database.dbo.CUSTOMERS` to confirm the customer exists."
               },
               {
                 "line": 24,
-                "endLine": 27,
-                "text": "Verifies whether the target customer row exists in `dbo.CUSTOMERS`."
+                "endLine": 28,
+                "text": "Returns HTTP `404` when the customer does not exist."
               },
               {
-                "line": 29,
-                "endLine": 35,
-                "text": "Returns HTTP `404 Not Found` if no row matches `custId`."
+                "line": 30,
+                "endLine": 33,
+                "text": "Updates `NAME` and `AGE` using native ESQL `UPDATE`."
               },
               {
-                "line": 37,
-                "endLine": 40,
-                "text": "Updates `NAME` and `AGE` using parameterized `PASSTHRU` `VALUES(...)`."
-              },
-              {
-                "line": 42,
-                "endLine": 46,
-                "text": "Returns HTTP `200 OK` with the updated customer JSON object."
+                "line": 35,
+                "endLine": 38,
+                "text": "Returns HTTP `200` with the updated customer JSON."
               }
             ]
           }
@@ -444,20 +421,13 @@
       },
       {
         "number": 9,
-        "text": "Implement `DELETE /customers/{id}` inside `deleteCustomer.subflow` (`DeleteCustomer_Compute`) to validate path `id` (`400`), return `404` when missing, execute `PASSTHRU` `DELETE`, and return HTTP `200 OK`.",
-        "links": [
-          {
-            "topicId": "topic-239",
-            "slug": "esql-database-passthru-select",
-            "title": "Database Queries with PASSTHRU, Parameters & ODBC Setup",
-            "part": "Part 6: ESQL"
-          }
-        ],
+        "text": "Implement `DELETE /customers/{id}` inside `deleteCustomer.subflow` (`DeleteCustomer_Compute`) to validate `{id}` (`400`), return `404` when missing, run native `DELETE FROM Database.dbo.CUSTOMERS`, and return HTTP `200 OK`.",
+        "links": [],
         "blocks": [
           {
             "type": "code",
             "language": "esql",
-            "code": "BROKER SCHEMA com.example.customer\n\nCREATE COMPUTE MODULE DeleteCustomer_Compute\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        SET OutputRoot.Properties = InputRoot.Properties;\n        SET OutputRoot.HTTPResponseHeader.\"Content-Type\" = 'application/json';\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE rawId  CHARACTER TRIM(COALESCE(CAST(InputLocalEnvironment.REST.Input.Parameters.id AS CHARACTER), ''));\n        DECLARE custId INTEGER   CAST(rawId AS INTEGER DEFAULT -1);\n\n        IF custId <= 0 THEN\n            SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 400;\n            SET OutputRoot.JSON.Data.status  = 400;\n            SET OutputRoot.JSON.Data.error   = 'Bad Request';\n            SET OutputRoot.JSON.Data.message = 'Customer id path parameter must be a positive integer';\n            RETURN TRUE;\n        END IF;\n\n        SET Environment.Variables.existing[] = PASSTHRU(\n            'SELECT ID FROM dbo.CUSTOMERS WHERE ID = ?',\n            custId\n        );\n\n        IF NOT EXISTS(Environment.Variables.existing[]) THEN\n            SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 404;\n            SET OutputRoot.JSON.Data.status  = 404;\n            SET OutputRoot.JSON.Data.error   = 'Not Found';\n            SET OutputRoot.JSON.Data.message = 'Customer with ID ' || CAST(custId AS CHARACTER) || ' was not found';\n            RETURN TRUE;\n        END IF;\n\n        PASSTHRU(\n            'DELETE FROM dbo.CUSTOMERS WHERE ID = ?'\n            VALUES(custId)\n        );\n\n        SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 200;\n        SET OutputRoot.JSON.Data.message = 'Customer deleted successfully';\n        SET OutputRoot.JSON.Data.id      = custId;\n        RETURN TRUE;\n    END;\nEND MODULE;",
+            "code": "BROKER SCHEMA com.example.customer\n\nCREATE COMPUTE MODULE DeleteCustomer_Compute\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE custId INTEGER CAST(InputLocalEnvironment.REST.Input.Parameters.id AS INTEGER DEFAULT -1);\n\n        IF custId IS NULL OR custId <= 0 THEN\n            SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 400;\n            SET OutputRoot.JSON.Data.error = 'Invalid customer id';\n            RETURN TRUE;\n        END IF;\n\n        SET Environment.Variables.existing[] =\n            SELECT C.ID\n            FROM Database.dbo.CUSTOMERS AS C\n            WHERE C.ID = custId;\n\n        IF NOT EXISTS(Environment.Variables.existing[]) THEN\n            SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 404;\n            SET OutputRoot.JSON.Data.error = 'Customer not found';\n            RETURN TRUE;\n        END IF;\n\n        DELETE FROM Database.dbo.CUSTOMERS AS C\n        WHERE C.ID = custId;\n\n        SET OutputRoot.JSON.Data.message = 'Customer deleted';\n        SET OutputRoot.JSON.Data.id      = custId;\n        RETURN TRUE;\n    END;\nEND MODULE;",
             "explanations": [
               {
                 "line": 1,
@@ -470,38 +440,37 @@
               },
               {
                 "line": 6,
-                "endLine": 8,
-                "text": "Preserves `Properties`, sets `Content-Type: application/json`, and creates the `JSON` output root."
+                "endLine": 7,
+                "text": "Copies headers and initializes the `JSON` output root."
               },
               {
-                "line": 10,
-                "endLine": 11,
-                "text": "Reads and parses the `{id}` path parameter."
+                "line": 9,
+                "text": "Reads and casts the path parameter `{id}` to `INTEGER`."
               },
               {
-                "line": 13,
-                "endLine": 19,
-                "text": "Returns HTTP `400 Bad Request` when `{id}` is not a positive integer."
+                "line": 11,
+                "endLine": 15,
+                "text": "Returns HTTP `400` if `{id}` is not a positive integer."
               },
               {
-                "line": 21,
-                "endLine": 24,
-                "text": "Checks `dbo.CUSTOMERS` to confirm the customer exists before deleting."
+                "line": 17,
+                "endLine": 20,
+                "text": "Checks whether the customer exists in `Database.dbo.CUSTOMERS`."
               },
               {
-                "line": 26,
-                "endLine": 32,
-                "text": "Returns HTTP `404 Not Found` if `custId` does not exist."
+                "line": 22,
+                "endLine": 26,
+                "text": "Returns HTTP `404` if no matching row exists."
               },
               {
-                "line": 34,
-                "endLine": 37,
-                "text": "Deletes the row using parameterized `PASSTHRU` `DELETE`."
+                "line": 28,
+                "endLine": 29,
+                "text": "Deletes the row using native ESQL `DELETE`."
               },
               {
-                "line": 39,
-                "endLine": 42,
-                "text": "Returns HTTP `200 OK` with a confirmation message and deleted `id`."
+                "line": 31,
+                "endLine": 33,
+                "text": "Returns HTTP `200` with a confirmation message and deleted `id`."
               }
             ]
           }
@@ -510,63 +479,46 @@
       {
         "number": 10,
         "method": "Direct Inline HTTP Status Handling (Return 400 / 404 & Error Message Directly)",
-        "text": "Keep the direct `400` and `404` response branches in Steps 5–9, and wrap `PASSTHRU` SQL calls inside a scoped `BEGIN ... END;` block with `DECLARE EXIT HANDLER FOR SQLSTATE LIKE '%'` so database constraint violations (`SQLSTATE = '23000'`) or ODBC failures also return clean HTTP `400` / `500` JSON directly without propagating an unhandled exception.",
-        "links": [
-          {
-            "topicId": "topic-239",
-            "slug": "esql-database-passthru-select",
-            "title": "Database Queries with PASSTHRU, Parameters & ODBC Setup",
-            "part": "Part 6: ESQL"
-          }
-        ],
+        "text": "Keep the inline `400` and `404` checks from Steps 5–9, and optionally wrap any database write (`INSERT`, `UPDATE`, `DELETE`) inside a scoped `BEGIN ... END;` block with `DECLARE EXIT HANDLER FOR SQLSTATE LIKE '%'` so SQL/ODBC errors also return clean `400` / `500` JSON directly.",
+        "links": [],
         "blocks": [
           {
             "type": "code",
             "language": "esql",
-            "code": "BROKER SCHEMA com.example.customer\n\nCREATE COMPUTE MODULE CreateCustomer_InlineHandler_Compute\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        SET OutputRoot.Properties = InputRoot.Properties;\n        SET OutputRoot.HTTPResponseHeader.\"Content-Type\" = 'application/json';\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE rawId    CHARACTER TRIM(COALESCE(CAST(InputRoot.JSON.Data.id   AS CHARACTER), ''));\n        DECLARE custName CHARACTER TRIM(COALESCE(CAST(InputRoot.JSON.Data.name AS CHARACTER), ''));\n        DECLARE rawAge   CHARACTER TRIM(COALESCE(CAST(InputRoot.JSON.Data.age  AS CHARACTER), ''));\n\n        DECLARE custId  INTEGER CAST(rawId  AS INTEGER DEFAULT -1);\n        DECLARE custAge INTEGER CAST(rawAge AS INTEGER DEFAULT -1);\n\n        IF custId <= 0 OR custName = '' OR custAge <= 0 OR custAge > 150 THEN\n            SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 400;\n            SET OutputRoot.JSON.Data.status  = 400;\n            SET OutputRoot.JSON.Data.error   = 'Bad Request';\n            SET OutputRoot.JSON.Data.message = 'Valid positive id, non-empty name, and age (1-150) are required';\n            RETURN TRUE;\n        END IF;\n\n        DECLARE dbFailed BOOLEAN   FALSE;\n        DECLARE dbState  CHARACTER '';\n        DECLARE dbText   CHARACTER '';\n\n        BEGIN\n            DECLARE EXIT HANDLER FOR SQLSTATE LIKE '%'\n            BEGIN\n                SET dbFailed = TRUE;\n                SET dbState  = COALESCE(SQLSTATE, '');\n                SET dbText   = COALESCE(SQLERRORTEXT, 'Database operation failed');\n            END;\n\n            PASSTHRU(\n                'INSERT INTO dbo.CUSTOMERS (ID, NAME, AGE) VALUES (?, ?, ?)'\n                VALUES(custId, custName, custAge)\n            );\n        END;\n\n        IF dbFailed THEN\n            IF dbState = '23000' THEN\n                SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 400;\n                SET OutputRoot.JSON.Data.status  = 400;\n                SET OutputRoot.JSON.Data.error   = 'Bad Request';\n                SET OutputRoot.JSON.Data.message = 'Customer ID already exists or violates constraints';\n            ELSE\n                SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 500;\n                SET OutputRoot.JSON.Data.status  = 500;\n                SET OutputRoot.JSON.Data.error   = 'Internal Server Error';\n                SET OutputRoot.JSON.Data.message = dbText;\n            END IF;\n            RETURN TRUE;\n        END IF;\n\n        SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 201;\n        SET OutputRoot.JSON.Data.id   = custId;\n        SET OutputRoot.JSON.Data.name = custName;\n        SET OutputRoot.JSON.Data.age  = custAge;\n        RETURN TRUE;\n    END;\nEND MODULE;",
+            "code": "DECLARE dbFailed BOOLEAN   FALSE;\nDECLARE dbState  CHARACTER '';\n\nBEGIN\n    DECLARE EXIT HANDLER FOR SQLSTATE LIKE '%'\n    BEGIN\n        SET dbFailed = TRUE;\n        SET dbState  = COALESCE(SQLSTATE, '');\n    END;\n\n    INSERT INTO Database.dbo.CUSTOMERS (ID, NAME, AGE)\n    VALUES (custId, custName, custAge);\nEND;\n\nIF dbFailed THEN\n    SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode =\n        CASE WHEN dbState = '23000' THEN 400 ELSE 500 END;\n    SET OutputRoot.JSON.Data.error = 'Database error (' || dbState || ')';\n    RETURN TRUE;\nEND IF;",
             "explanations": [
               {
                 "line": 1,
-                "endLine": 23,
-                "text": "Sets JSON response headers and performs inline input validation returning HTTP `400` immediately on invalid fields."
+                "endLine": 2,
+                "text": "Declares outer flags (`dbFailed`, `dbState`) so the SQL state remains readable after the `BEGIN ... END` block finishes."
               },
               {
-                "line": 25,
-                "endLine": 27,
-                "text": "Declares outer-scoped status flags (`dbFailed`, `dbState`, `dbText`) so error details remain readable after the scoped block exits."
+                "line": 4,
+                "endLine": 9,
+                "text": "Declares an inline `EXIT HANDLER` at the top of the inner block to catch any SQL error (`SQLSTATE LIKE '%'`)."
               },
               {
-                "line": 29,
-                "endLine": 35,
-                "text": "Declares an inline `EXIT HANDLER` at the very top of its `BEGIN ... END` block to catch any ODBC/SQL error (`SQLSTATE LIKE '%'`)."
+                "line": 11,
+                "endLine": 12,
+                "text": "Executes the native `INSERT`; if SQL fails, the handler captures `SQLSTATE` and exits the inner block cleanly."
               },
               {
-                "line": 37,
-                "endLine": 41,
-                "text": "Runs the parameterized `INSERT`; on SQL failure, the handler records `SQLSTATE` / `SQLERRORTEXT` and exits the inner block cleanly."
-              },
-              {
-                "line": 43,
-                "endLine": 56,
-                "text": "Maps constraint violations (`SQLSTATE = '23000'`) to HTTP `400` and unexpected database failures to HTTP `500` JSON."
-              },
-              {
-                "line": 58,
-                "endLine": 62,
-                "text": "Returns HTTP `201 Created` with the inserted customer JSON when `dbFailed` is `FALSE`."
+                "line": 15,
+                "endLine": 20,
+                "text": "Maps duplicate/constraint errors (`SQLSTATE = '23000'`) to HTTP `400` and other DB errors to HTTP `500`, returning a clean JSON `error`."
               }
             ]
           },
           {
             "type": "note",
-            "text": "See [Error Handling: THROW, Handlers & ExceptionList](#topic-240) — every `DECLARE ... HANDLER` must appear at the top of its `BEGIN ... END` block after local declarations and before any executable statement."
+            "text": "See [Error Handling: THROW, Handlers & ExceptionList](#topic-240) — `DECLARE ... HANDLER` must always be placed at the top of its `BEGIN ... END` block before executable statements."
           }
         ]
       },
       {
         "number": 11,
         "method": "Direct Inline HTTP Status Handling (Return 400 / 404 & Error Message Directly)",
-        "text": "Deploy `CustomerAPI` to your Integration Server (`7800`) and test all five CRUD operations plus HTTP `400` and `404` responses using `curl`, Postman, or Swagger UI (`http://localhost:7800/customerapi/v1/api-docs`).",
+        "text": "Deploy `CustomerAPI` to your Integration Server (`7800`) and test all five CRUD endpoints plus `400` and `404` responses with `curl`, Postman, or Swagger UI (`http://localhost:7800/customerapi/v1/api-docs`).",
         "links": [
           {
             "topicId": "topic-254",
@@ -579,19 +531,19 @@
           {
             "type": "code",
             "language": "bash",
-            "code": "# 1. GET all customers (HTTP 200)\ncurl -i http://localhost:7800/customerapi/v1/customers\n\n# 2. POST create a customer (HTTP 201)\ncurl -i -X POST http://localhost:7800/customerapi/v1/customers ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"id\\\":101,\\\"name\\\":\\\"Nour Adel\\\",\\\"age\\\":28}\"\n\n# 3. POST invalid / duplicate customer (HTTP 400)\ncurl -i -X POST http://localhost:7800/customerapi/v1/customers ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"id\\\":101,\\\"name\\\":\\\"\\\",\\\"age\\\":-5}\"\n\n# 4. GET by ID (HTTP 200) vs missing ID (HTTP 404) vs non-numeric ID (HTTP 400)\ncurl -i http://localhost:7800/customerapi/v1/customers/101\ncurl -i http://localhost:7800/customerapi/v1/customers/999\ncurl -i http://localhost:7800/customerapi/v1/customers/abc\n\n# 5. PUT update existing customer (HTTP 200) vs missing ID (HTTP 404)\ncurl -i -X PUT http://localhost:7800/customerapi/v1/customers/101 ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"name\\\":\\\"Nour Adel Updated\\\",\\\"age\\\":29}\"\ncurl -i -X PUT http://localhost:7800/customerapi/v1/customers/999 ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"name\\\":\\\"Ghost\\\",\\\"age\\\":30}\"\n\n# 6. DELETE customer (HTTP 200) vs already deleted / missing ID (HTTP 404)\ncurl -i -X DELETE http://localhost:7800/customerapi/v1/customers/101\ncurl -i -X DELETE http://localhost:7800/customerapi/v1/customers/101"
+            "code": "# GET all customers (200)\ncurl -i http://localhost:7800/customerapi/v1/customers\n\n# POST create customer (201) vs invalid/duplicate (400)\ncurl -i -X POST http://localhost:7800/customerapi/v1/customers ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"id\\\":101,\\\"name\\\":\\\"Nour Adel\\\",\\\"age\\\":28}\"\ncurl -i -X POST http://localhost:7800/customerapi/v1/customers ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"id\\\":101,\\\"name\\\":\\\"\\\",\\\"age\\\":-5}\"\n\n# GET by ID (200) vs missing (404) vs invalid ID (400)\ncurl -i http://localhost:7800/customerapi/v1/customers/101\ncurl -i http://localhost:7800/customerapi/v1/customers/999\ncurl -i http://localhost:7800/customerapi/v1/customers/abc\n\n# PUT update (200) & DELETE (200)\ncurl -i -X PUT http://localhost:7800/customerapi/v1/customers/101 ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"name\\\":\\\"Nour Adel Updated\\\",\\\"age\\\":29}\"\ncurl -i -X DELETE http://localhost:7800/customerapi/v1/customers/101"
           },
           {
             "type": "code",
             "language": "json",
-            "code": "// POST /customers -> HTTP 201 Created\n{\n  \"id\": 101,\n  \"name\": \"Nour Adel\",\n  \"age\": 28\n}\n\n// POST /customers (invalid body) -> HTTP 400 Bad Request\n{\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"message\": \"Valid positive id, non-empty name, and age (1-150) are required\"\n}\n\n// GET /customers/999 -> HTTP 404 Not Found\n{\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"message\": \"Customer with ID 999 was not found\"\n}"
+            "code": "// POST /customers -> HTTP 201 Created\n{\n  \"id\": 101,\n  \"name\": \"Nour Adel\",\n  \"age\": 28\n}\n\n// POST /customers (invalid or duplicate) -> HTTP 400 Bad Request\n{\n  \"error\": \"Valid id, name, and age are required\"\n}\n\n// GET /customers/999 -> HTTP 404 Not Found\n{\n  \"error\": \"Customer not found\"\n}"
           }
         ]
       },
       {
         "number": 10,
         "method": "TryCatch Node & THROW USER EXCEPTION (Centralized Catch Error Handler)",
-        "text": "Wire exception-based handling either inside each operation `.subflow` (`Input -> TryCatch`, with `Try -> Operation Compute -> Output` and `Catch -> Catch_Error_Compute -> Output`) or once at the API level by generating the `Catch` and `Failure` error handler subflows under `REST API Description > Error Handling`.",
+        "text": "Wire `TryCatch` error handling inside each operation `.subflow` (`Input -> TryCatch`, with `Try -> Operation Compute -> Output` and `Catch -> Catch_Error_Compute -> Output`) or generate the shared `Catch` and `Failure` subflows once under `REST API Description > Error Handling`.",
         "links": [
           {
             "topicId": "topic-146",
@@ -609,14 +561,14 @@
         "blocks": [
           {
             "type": "note",
-            "text": "Generating the shared `Catch` and `Failure` subflows in `REST API Description > Error Handling` lets all five CRUD operations reuse a single `Catch_Error_Compute` node without repeating `TryCatch` wiring in every subflow, while a per-subflow `TryCatch` node gives operation-level recovery control."
+            "text": "Generating the shared `Catch` and `Failure` subflows in `REST API Description > Error Handling` lets all five CRUD operations share one `Catch_Error_Compute` node without duplicating `TryCatch` in each subflow."
           }
         ]
       },
       {
         "number": 11,
         "method": "TryCatch Node & THROW USER EXCEPTION (Centralized Catch Error Handler)",
-        "text": "In your operation `Compute` nodes (`POST`, `GET by ID`, `PUT`, `DELETE`), replace the inline `400` and `404` JSON return blocks with `THROW USER EXCEPTION MESSAGE 2951 VALUES('<status>', '<message>')` and let database exceptions propagate naturally to the `Catch` branch.",
+        "text": "In your operation `Compute` nodes (`POST`, `GET by ID`, `PUT`, `DELETE`), replace the inline `400` / `404` blocks with `THROW USER EXCEPTION MESSAGE 2951 VALUES('<status>', '<message>')` so all validation, not-found, and database errors route straight to the `Catch` branch.",
         "links": [
           {
             "topicId": "topic-151",
@@ -629,50 +581,50 @@
           {
             "type": "code",
             "language": "esql",
-            "code": "BROKER SCHEMA com.example.customer\n\nCREATE COMPUTE MODULE UpdateCustomer_Throw_Compute\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        SET OutputRoot.Properties = InputRoot.Properties;\n        SET OutputRoot.HTTPResponseHeader.\"Content-Type\" = 'application/json';\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE rawId    CHARACTER TRIM(COALESCE(CAST(InputLocalEnvironment.REST.Input.Parameters.id AS CHARACTER), ''));\n        DECLARE custId   INTEGER   CAST(rawId AS INTEGER DEFAULT -1);\n        DECLARE custName CHARACTER TRIM(COALESCE(CAST(InputRoot.JSON.Data.name AS CHARACTER), ''));\n        DECLARE rawAge   CHARACTER TRIM(COALESCE(CAST(InputRoot.JSON.Data.age  AS CHARACTER), ''));\n        DECLARE custAge  INTEGER   CAST(rawAge AS INTEGER DEFAULT -1);\n\n        IF custId <= 0 OR custName = '' OR custAge <= 0 OR custAge > 150 THEN\n            THROW USER EXCEPTION\n                MESSAGE 2951\n                VALUES('400', 'Valid path id, non-empty name, and age (1-150) are required');\n        END IF;\n\n        SET Environment.Variables.existing[] = PASSTHRU(\n            'SELECT ID FROM dbo.CUSTOMERS WHERE ID = ?',\n            custId\n        );\n\n        IF NOT EXISTS(Environment.Variables.existing[]) THEN\n            THROW USER EXCEPTION\n                MESSAGE 2951\n                VALUES('404', 'Customer with ID ' || CAST(custId AS CHARACTER) || ' was not found');\n        END IF;\n\n        PASSTHRU(\n            'UPDATE dbo.CUSTOMERS SET NAME = ?, AGE = ? WHERE ID = ?'\n            VALUES(custName, custAge, custId)\n        );\n\n        SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 200;\n        SET OutputRoot.JSON.Data.id   = custId;\n        SET OutputRoot.JSON.Data.name = custName;\n        SET OutputRoot.JSON.Data.age  = custAge;\n        RETURN TRUE;\n    END;\nEND MODULE;",
+            "code": "BROKER SCHEMA com.example.customer\n\nCREATE COMPUTE MODULE UpdateCustomer_Throw_Compute\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        CALL CopyMessageHeaders();\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE custId   INTEGER   CAST(InputLocalEnvironment.REST.Input.Parameters.id AS INTEGER DEFAULT -1);\n        DECLARE custName CHARACTER InputRoot.JSON.Data.name;\n        DECLARE custAge  INTEGER   InputRoot.JSON.Data.age;\n\n        IF custId IS NULL OR custId <= 0 OR COALESCE(custName, '') = '' OR custAge IS NULL OR custAge <= 0 THEN\n            THROW USER EXCEPTION MESSAGE 2951\n                VALUES('400', 'Valid id, name, and age are required');\n        END IF;\n\n        SET Environment.Variables.existing[] =\n            SELECT C.ID\n            FROM Database.dbo.CUSTOMERS AS C\n            WHERE C.ID = custId;\n\n        IF NOT EXISTS(Environment.Variables.existing[]) THEN\n            THROW USER EXCEPTION MESSAGE 2951\n                VALUES('404', 'Customer not found');\n        END IF;\n\n        UPDATE Database.dbo.CUSTOMERS AS C\n        SET NAME = custName,\n            AGE  = custAge\n        WHERE C.ID = custId;\n\n        SET OutputRoot.JSON.Data.id   = custId;\n        SET OutputRoot.JSON.Data.name = custName;\n        SET OutputRoot.JSON.Data.age  = custAge;\n        RETURN TRUE;\n    END;\nEND MODULE;",
             "explanations": [
               {
                 "line": 1,
-                "endLine": 14,
-                "text": "Sets JSON headers and safely parses path `{id}` plus JSON `name` and `age`."
+                "endLine": 11,
+                "text": "Copies headers, initializes `JSON` output, and reads path `{id}` plus body `name` and `age`."
               },
               {
-                "line": 16,
-                "endLine": 20,
-                "text": "Aborts execution immediately on invalid input by throwing `BIP2951` with `'400'` in `Insert[1]` and the validation message in `Insert[2]`."
+                "line": 13,
+                "endLine": 16,
+                "text": "Throws `BIP2951` with `'400'` in `Insert[1]` and the error message in `Insert[2]` on invalid input."
               },
               {
-                "line": 22,
-                "endLine": 25,
-                "text": "Checks whether `custId` exists in `dbo.CUSTOMERS`."
+                "line": 18,
+                "endLine": 21,
+                "text": "Checks whether `custId` exists in `Database.dbo.CUSTOMERS`."
               },
               {
-                "line": 27,
+                "line": 23,
+                "endLine": 26,
+                "text": "Throws `BIP2951` with `'404'` and `'Customer not found'` when no row matches."
+              },
+              {
+                "line": 28,
                 "endLine": 31,
-                "text": "Throws `BIP2951` with `'404'` in `Insert[1]` and the not-found message in `Insert[2]` so `TryCatch.Catch` or the REST `Catch` handler formats the reply."
+                "text": "Executes the native `UPDATE`; any ODBC error automatically throws a `DatabaseException` to the `Catch` terminal."
               },
               {
                 "line": 33,
                 "endLine": 36,
-                "text": "Updates the record; any unexpected ODBC failure throws a `DatabaseException` caught by the same handler."
-              },
-              {
-                "line": 38,
-                "endLine": 42,
-                "text": "Emits HTTP `200 OK` with the updated customer JSON on success."
+                "text": "Emits the updated customer JSON with HTTP `200 OK`."
               }
             ]
           },
           {
             "type": "note",
-            "text": "Apply the exact same `THROW USER EXCEPTION MESSAGE 2951 VALUES(...)` pattern in `POST` (`VALUES('400', 'Valid positive id, non-empty name, and age (1-150) are required')` and `VALUES('400', 'Customer with ID ... already exists')`), `GET by ID`, and `DELETE` (`VALUES('400', 'Customer id path parameter must be a positive integer')` and `VALUES('404', 'Customer with ID ... was not found')`)."
+            "text": "Apply the exact same `THROW USER EXCEPTION MESSAGE 2951 VALUES(...)` pattern in `POST` (`VALUES('400', 'Valid id, name, and age are required')` / `VALUES('400', 'Customer ID already exists')`), `GET by ID`, and `DELETE` (`VALUES('400', 'Invalid customer id')` / `VALUES('404', 'Customer not found')`)."
           }
         ]
       },
       {
         "number": 12,
         "method": "TryCatch Node & THROW USER EXCEPTION (Centralized Catch Error Handler)",
-        "text": "Implement the centralized `Catch_Error_Compute` module (`Compute mode` = `LocalEnvironment And Message`) to traverse `InputExceptionList.*[1]` downward with `MOVE e LASTCHILD`, map `BIP2951` (`'400'`/`'404'`) and `DatabaseException` duplicate constraints (`23000` -> `400`) or unexpected faults (`500`), and return a consistent JSON error payload.",
+        "text": "Implement `Catch_Error_Compute` (`Compute mode` = `LocalEnvironment And Message`) to walk `InputExceptionList.*[1]` downward with `MOVE e LASTCHILD`, map `BIP2951` (`'400'` / `'404'`) and duplicate constraint errors (`23000` -> `400`) or fallback `500`, and return a clean JSON error.",
         "links": [
           {
             "topicId": "topic-151",
@@ -691,66 +643,51 @@
           {
             "type": "code",
             "language": "esql",
-            "code": "BROKER SCHEMA com.example.customer\n\nCREATE COMPUTE MODULE Catch_Error_Compute\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        SET OutputRoot.Properties = InputRoot.Properties;\n        SET OutputRoot.HTTPResponseHeader.\"Content-Type\" = 'application/json';\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE bipCode   INTEGER   0;\n        DECLARE errText   CHARACTER 'Unexpected server error';\n        DECLARE firstArg  CHARACTER '';\n        DECLARE secondArg CHARACTER '';\n        DECLARE thirdArg  CHARACTER '';\n        DECLARE e         REFERENCE TO InputExceptionList.*[1];\n\n        WHILE LASTMOVE(e) DO\n            IF e.Number IS NOT NULL THEN\n                SET bipCode   = e.Number;\n                SET firstArg  = COALESCE(CAST(e.Insert[1].Text AS CHARACTER), '');\n                SET secondArg = COALESCE(CAST(e.Insert[2].Text AS CHARACTER), '');\n                SET thirdArg  = COALESCE(CAST(e.Insert[3].Text AS CHARACTER), '');\n                IF thirdArg <> '' THEN\n                    SET errText = thirdArg;\n                ELSEIF e.Insert[1].Text IS NOT NULL THEN\n                    SET errText = e.Insert[1].Text;\n                ELSEIF e.Text IS NOT NULL THEN\n                    SET errText = e.Text;\n                END IF;\n            END IF;\n            MOVE e LASTCHILD;\n        END WHILE;\n\n        DECLARE httpStatus INTEGER 500;\n        DECLARE errorLabel CHARACTER 'Internal Server Error';\n\n        IF bipCode = 2951 AND firstArg IN ('400', '404') THEN\n            SET httpStatus = CAST(firstArg AS INTEGER DEFAULT 500);\n            IF secondArg <> '' THEN\n                SET errText = secondArg;\n            END IF;\n            SET errorLabel = CASE httpStatus\n                WHEN 400 THEN 'Bad Request'\n                WHEN 404 THEN 'Not Found'\n                ELSE 'Internal Server Error'\n            END;\n        ELSEIF CONTAINS(firstArg, '23000') OR CONTAINS(errText, 'PRIMARY KEY') THEN\n            SET httpStatus = 400;\n            SET errorLabel = 'Bad Request';\n            SET errText    = 'Customer ID already exists or violates database constraints';\n        END IF;\n\n        SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = httpStatus;\n        SET OutputRoot.JSON.Data.status  = httpStatus;\n        SET OutputRoot.JSON.Data.error   = errorLabel;\n        SET OutputRoot.JSON.Data.bipCode = bipCode;\n        SET OutputRoot.JSON.Data.message = errText;\n        RETURN TRUE;\n    END;\nEND MODULE;",
+            "code": "BROKER SCHEMA com.example.customer\n\nCREATE COMPUTE MODULE Catch_Error_Compute\n    CREATE FUNCTION Main() RETURNS BOOLEAN\n    BEGIN\n        SET OutputRoot.Properties = InputRoot.Properties;\n        CREATE LASTCHILD OF OutputRoot DOMAIN('JSON');\n\n        DECLARE status INTEGER   500;\n        DECLARE msg    CHARACTER 'Unexpected error';\n        DECLARE e      REFERENCE TO InputExceptionList.*[1];\n\n        WHILE LASTMOVE(e) DO\n            IF e.Number IS NOT NULL THEN\n                IF e.Number = 2951 AND e.Insert[1].Text IN ('400', '404') THEN\n                    SET status = CAST(e.Insert[1].Text AS INTEGER DEFAULT 500);\n                    SET msg    = COALESCE(e.Insert[2].Text, msg);\n                ELSEIF e.Insert[1].Text = '23000' THEN\n                    SET status = 400;\n                    SET msg    = 'Customer ID already exists';\n                ELSEIF e.Insert[1].Text IS NOT NULL THEN\n                    SET msg    = e.Insert[1].Text;\n                END IF;\n            END IF;\n            MOVE e LASTCHILD;\n        END WHILE;\n\n        SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = status;\n        SET OutputRoot.JSON.Data.error = msg;\n        RETURN TRUE;\n    END;\nEND MODULE;",
             "explanations": [
               {
                 "line": 1,
-                "endLine": 8,
-                "text": "Sets JSON headers and initializes the JSON output tree on the `Catch` branch."
+                "endLine": 7,
+                "text": "Preserves `Properties` and creates the `JSON` output root on the `Catch` branch."
               },
               {
-                "line": 10,
-                "endLine": 15,
-                "text": "Initializes defaults and binds `REFERENCE e` to the root exception element inside `InputExceptionList.*[1]`."
+                "line": 9,
+                "endLine": 11,
+                "text": "Sets default HTTP `500` status and points `REFERENCE e` to `InputExceptionList.*[1]`."
               },
               {
-                "line": 17,
-                "endLine": 32,
-                "text": "Walks down the nested exception tree via `MOVE e LASTCHILD`; guarding with `IF e.Number IS NOT NULL` captures the deepest exception (`BIP` code and inserts) without being overwritten by child `Insert` leaf nodes."
+                "line": 13,
+                "endLine": 26,
+                "text": "Walks down `InputExceptionList` with `MOVE e LASTCHILD`; guarding with `IF e.Number IS NOT NULL` reads `BIP2951` (`400`/`404` + message), SQL duplicate constraints (`23000` -> `400`), or fallback error text without being overwritten by child `Insert` leaf nodes."
               },
               {
-                "line": 34,
-                "endLine": 35,
-                "text": "Defaults unhandled runtime faults to HTTP `500 Internal Server Error`."
-              },
-              {
-                "line": 37,
-                "endLine": 46,
-                "text": "Translates `BIP2951` user exceptions (`'400'` or `'404'` in `Insert[1]`) into the matching HTTP status code, reason label, and human-readable `Insert[2]` message."
-              },
-              {
-                "line": 47,
-                "endLine": 51,
-                "text": "Translates `DatabaseException` primary-key or constraint violations (`SQLSTATE '23000'`) into HTTP `400 Bad Request`."
-              },
-              {
-                "line": 53,
-                "endLine": 58,
-                "text": "Sets `ReplyStatusCode` on `OutputLocalEnvironment` and returns the structured error JSON including `bipCode`."
+                "line": 28,
+                "endLine": 30,
+                "text": "Sets `ReplyStatusCode` on `OutputLocalEnvironment` and returns `{ \"error\": \"...\" }` JSON."
               }
             ]
           },
           {
             "type": "note",
-            "text": "Checking `IF e.Number IS NOT NULL THEN` inside the `WHILE LASTMOVE(e)` loop prevents child `Insert` leaf elements (which have no `Number`) from clearing or overwriting the deepest exception values."
+            "text": "Checking `IF e.Number IS NOT NULL THEN` inside `WHILE LASTMOVE(e) DO` prevents child `Insert` leaf nodes from overwriting the extracted status or message."
           }
         ]
       },
       {
         "number": 13,
         "method": "TryCatch Node & THROW USER EXCEPTION (Centralized Catch Error Handler)",
-        "text": "Deploy `CustomerAPI` and verify with `curl` or Postman that thrown `400`, `404`, and `DatabaseException` errors are caught by `Catch_Error_Compute` and returned with the matching HTTP status code and `bipCode`.",
+        "text": "Deploy `CustomerAPI` and verify with `curl` or Postman that thrown `400`, `404`, and database exceptions are caught by `Catch_Error_Compute` and return the matching HTTP status code and JSON `error` message.",
         "links": [],
         "blocks": [
           {
             "type": "code",
             "language": "bash",
-            "code": "# Trigger 400 validation exception (BIP2951)\ncurl -i -X PUT http://localhost:7800/customerapi/v1/customers/abc ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"name\\\":\\\"Mona\\\",\\\"age\\\":26}\"\n\n# Trigger 404 not-found exception (BIP2951)\ncurl -i http://localhost:7800/customerapi/v1/customers/999\n\n# Trigger 400 duplicate ID exception (BIP2951 or DatabaseException SQLSTATE 23000)\ncurl -i -X POST http://localhost:7800/customerapi/v1/customers ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"id\\\":1,\\\"name\\\":\\\"Duplicate\\\",\\\"age\\\":30}\""
+            "code": "# Trigger 400 validation exception (BIP2951)\ncurl -i -X PUT http://localhost:7800/customerapi/v1/customers/abc ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"name\\\":\\\"Mona\\\",\\\"age\\\":26}\"\n\n# Trigger 404 not-found exception (BIP2951)\ncurl -i http://localhost:7800/customerapi/v1/customers/999\n\n# Trigger 400 duplicate ID exception (BIP2951 or SQLSTATE 23000)\ncurl -i -X POST http://localhost:7800/customerapi/v1/customers ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"id\\\":1,\\\"name\\\":\\\"Duplicate\\\",\\\"age\\\":30}\""
           },
           {
             "type": "code",
             "language": "json",
-            "code": "// PUT /customers/abc -> HTTP 400 Bad Request (Catch_Error_Compute)\n{\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"bipCode\": 2951,\n  \"message\": \"Valid path id, non-empty name, and age (1-150) are required\"\n}\n\n// GET /customers/999 -> HTTP 404 Not Found (Catch_Error_Compute)\n{\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"bipCode\": 2951,\n  \"message\": \"Customer with ID 999 was not found\"\n}"
+            "code": "// PUT /customers/abc -> HTTP 400 Bad Request\n{\n  \"error\": \"Valid id, name, and age are required\"\n}\n\n// GET /customers/999 -> HTTP 404 Not Found\n{\n  \"error\": \"Customer not found\"\n}"
           }
         ]
       }
@@ -3289,6 +3226,54 @@
       },
       {
         "number": 17,
+        "text": "Open the IBM App Connect Enterprise Console, bind the Integration Node to the ODBC DSN credentials using `mqsisetdbparms`, and reload the node with `mqsireload`.",
+        "links": [
+          {
+            "topicId": "topic-191",
+            "slug": "mqsistartmsgflow-and-stopmsgflow",
+            "title": "Control Message Flows and Reload Servers (mqsistartmsgflow, mqsistopmsgflow, mqsireload)",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-174",
+            "slug": "mqsiprofile-and-command-console",
+            "title": "Initialize ACE CLI Environment and Fix 'mqsi' Not Recognized (mqsiprofile)",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "bash",
+            "code": "mqsisetdbparms <IntegrationNodeName> -n odbc::<DSN_Name> -u <UserName> -p <Password>\nmqsireload <IntegrationNodeName>"
+          },
+          {
+            "type": "note",
+            "text": "For an Independent Integration Server, run `mqsisetdbparms -w <WorkDirPath> -n odbc::<DSN_Name> -u <UserName> -p <Password>` and restart the server."
+          }
+        ]
+      },
+      {
+        "number": 18,
+        "text": "Verify the ODBC connection from ACE using `mqsicvp` and confirm you see `BIP8290I: Verification passed for the ODBC environment.`.",
+        "links": [
+          {
+            "topicId": "topic-218",
+            "slug": "sql-server-credentials-mqsicvp-test",
+            "title": "Configure Database Credentials, Verify with mqsicvp, and Query SQL Server",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "bash",
+            "code": "mqsicvp <IntegrationNodeName> -n <DSN_Name>"
+          }
+        ]
+      },
+      {
+        "number": 19,
         "text": "In ACE, enter the DSN name in the Compute node properties.",
         "links": [
           {
@@ -3306,7 +3291,7 @@
           },
           {
             "type": "note",
-            "text": "To read from and write to the database, see [Database Access: PASSTHRU, Parameters & Setup](#topic-239) and [Configure Database Credentials, Verify with mqsicvp, and Query SQL Server](#topic-218)."
+            "text": "To read from and write to the database, see [Database CRUD Statements (SELECT, INSERT, UPDATE, DELETE) & Transactions](#topic-269), [Database Queries with PASSTHRU, Parameters & ODBC Setup](#topic-239), and [Configure Database Credentials, Verify with mqsicvp, and Query SQL Server](#topic-218)."
           }
         ]
       }
