@@ -224,7 +224,7 @@ export interface CodeLineExplanation {
 }
 
 export type TaskStepBlock =
-  | { type: 'code'; language: string; code: string; explanations?: CodeLineExplanation[] }
+  | { type: 'code'; language: string; code: string; filename?: string; explanations?: CodeLineExplanation[] }
   | { type: 'image'; src: string; alt: string }
   | { type: 'note'; text: string };
 

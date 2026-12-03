@@ -718,8 +718,10 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({
                         key={codeBlockKey}
                         code={block.code}
                         language={block.language}
-                        title={isCmd ? 'Command' : 'Code Snippet'}
+                        filename={block.filename}
+                        title={block.filename || (isCmd ? 'Command' : 'Code Snippet')}
                         lineExplanations={block.explanations}
+                        downloadable={Boolean(block.filename)}
                       />
                     </div>
                   );

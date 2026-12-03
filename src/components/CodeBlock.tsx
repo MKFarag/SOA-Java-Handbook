@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Copy, Check, Terminal, Code2, WrapText, BookOpen } from 'lucide-react';
+import { Copy, Check, Terminal, Code2, WrapText, BookOpen, Download } from 'lucide-react';
 import { highlightCodeLines } from '../lib/codeHighlight';
 import type { CodeLineExplanation } from '../types';
 
@@ -10,6 +10,7 @@ interface CodeBlockProps {
   filename?: string;
   title?: string;
   lineExplanations?: CodeLineExplanation[];
+  downloadable?: boolean;
 }
 
 function renderExplanationText(text: string): React.ReactNode {
@@ -35,17 +36,20 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
   language = 'java',
   filename,
   title,
-  lineExplanations
+  lineExplanations,
+  downloadable = false
 }) => {
   const [activeTab, setActiveTab] = useState<'code' | 'output'>('code');
   const [isWrapped, setIsWrapped] = useState(false);
   const [showExplanations, setShowExplanations] = useState(false);
   const [prevCode, setPrevCode] = useState(code);
   const [copied, setCopied] = useState(false);
+  const [downloaded, setDownloaded] = useState(false);
 
   if (code !== prevCode) {
     setPrevCode(code);
     setShowExplanations(false);
+    setDownloaded(false);
   }
 
   const cleanCode = useMemo(() => code.trim(), [code]);
@@ -97,6 +101,27 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
     navigator.clipboard.writeText(textToCopy);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleDownload = () => {
+    const lower = language.toLowerCase();
+    const mimeType =
+      lower === 'json'
+        ? 'application/json;charset=utf-8'
+        : lower === 'yaml' || lower === 'yml'
+        ? 'application/yaml;charset=utf-8'
+        : 'text/plain;charset=utf-8';
+    const blob = new Blob([`${cleanCode}\n`], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename || 'snippet.txt';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setDownloaded(true);
+    setTimeout(() => setDownloaded(false), 2000);
   };
 
   const padDigits = lines.length >= 100 ? 3 : 2;
@@ -197,6 +222,28 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
             <WrapText className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden sm:inline">{isWrapped ? 'Wrapped' : 'Wrap'}</span>
           </button>
+
+          {downloadable && filename && (
+            <button
+              type="button"
+              onClick={handleDownload}
+              className="download-btn flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-lg text-emerald-300 hover:text-emerald-200 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 transition-all cursor-pointer"
+              title={`Download ${filename}`}
+              data-codeblock-download-btn="true"
+            >
+              {downloaded ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <span className="text-emerald-400 font-semibold">Saved!</span>
+                </>
+              ) : (
+                <>
+                  <Download className="w-3.5 h-3.5 shrink-0" />
+                  <span className="hidden sm:inline">Download</span>
+                </>
+              )}
+            </button>
+          )}
 
           <button
             type="button"

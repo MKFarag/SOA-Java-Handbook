@@ -716,6 +716,14 @@ function normalizeCodeLanguage(rawInfo) {
   return cleaned.split(/\s+/)[0];
 }
 
+function extractCodeFilename(rawInfo) {
+  const info = String(rawInfo || '').trim();
+  const match = info.match(/\bfilename=(?:"([^"]+)"|'([^']+)'|([^\s]+))/i);
+  if (!match) return undefined;
+  const safeName = (match[1] || match[2] || match[3] || '').replace(/[\\/]/g, '').trim();
+  return safeName || undefined;
+}
+
 export const EXTRA_TASK_SECTIONS = [
   {
     part: null,
@@ -787,7 +795,8 @@ export function parseRichSteps(markdownBody, { taskDirPath, tasksRoot, taskLabel
     currentStep.blocks.push({
       type: 'code',
       language: fence.language,
-      code: fence.lines.join('\n')
+      code: fence.lines.join('\n'),
+      ...(fence.filename ? { filename: fence.filename } : {})
     });
   };
 
@@ -851,6 +860,7 @@ export function parseRichSteps(markdownBody, { taskDirPath, tasksRoot, taskLabel
         fenceChar: fenceMatch[2][0],
         fenceLen: fenceMatch[2].length,
         language: normalizeCodeLanguage(fenceMatch[3]),
+        filename: extractCodeFilename(fenceMatch[3]),
         lines: []
       };
       continue;
