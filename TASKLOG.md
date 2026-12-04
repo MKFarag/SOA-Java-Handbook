@@ -19,6 +19,7 @@ Steps:
    Image: <file name from _inbox> | <short caption>  (optional)
    Note: <optional>
 Method: <optional method label when steps branch into alternative methods>
+Optional: <optional section label for optional follow-up steps>
 2. ...
 ```
 
@@ -29,6 +30,7 @@ Method: <optional method label when steps branch into alternative methods>
 - `Steps`: Required. Numbered list (`1.`, `2.`, ...). Each step may optionally include `Code:`, `Image:`, and/or `Note:` blocks underneath in any order.
 - Line-by-line code explanations: Optional ```` ```explain ```` block placed immediately after a fenced code block (using `<line>: <text>` or `<start>-<end>: <text>`) adds an interactive **Explain Code** toggle inside `CodeBlock` without altering copyable raw code.
 - `Method`: Optional section header (`Method: <label>`) placed before a group of numbered steps when a task branches into alternative methods. Each method group renders as its own labeled section in Task Log while preserving its step numbers.
+- `Optional`: Optional section header (`Optional: <label>`) placed before a group of numbered follow-up steps that are optional. Each optional group renders as its own dashed `Optional` section in Task Log while preserving its step numbers.
 
 ---
 

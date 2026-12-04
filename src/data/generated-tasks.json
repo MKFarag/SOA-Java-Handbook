@@ -1131,7 +1131,14 @@
       {
         "number": 3,
         "text": "Switch to Data view or create Data Design Project `DB_DATA_PROJECT`, connect to both local DB2 databases (`SAMPLE` and `MSGSTORE`, JDBC port `50000`, User `Administrator` / Password `passw0rd`, Schema `ADMINISTRATOR`), discover their table definitions, then right-click `RouteComplaint -> Manage included projects` and include `DB_DATA_PROJECT`:",
-        "links": [],
+        "links": [
+          {
+            "topicId": "topic-271",
+            "slug": "database-definition-dbm-esql-content-assist",
+            "title": "Database Definitions (.dbm), Data Design Projects & ESQL Content Assist (Ctrl+Space)",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
         "blocks": [
           {
             "type": "image",
@@ -3292,6 +3299,116 @@
           {
             "type": "note",
             "text": "To read from and write to the database, see [Database CRUD Statements (SELECT, INSERT, UPDATE, DELETE) & Transactions](#topic-269), [Database Queries with PASSTHRU, Parameters & ODBC Setup](#topic-239), and [Configure Database Credentials, Verify with mqsicvp, and Query SQL Server](#topic-218)."
+          }
+        ]
+      },
+      {
+        "number": 20,
+        "optionalSection": "Create a Database Definition (.dbm) for ESQL Content Assist (Ctrl+Space)",
+        "text": "Download the Microsoft JDBC Driver for SQL Server ZIP from [Microsoft Learn](https://learn.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server), extract it to a permanent short path without spaces (for example `C:\\sqljdbc_13.6\\`), and locate the Java 8 JAR `mssql-jdbc-<version>.jre8.jar` inside `enu\\jars\\`.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "note",
+            "text": "IBM ACE 12.0.x Toolkit runs on Java 8 (JRE 1.8) — always pick the `.jre8.jar` file (never `.jre11.jar`, `-javadoc.jar`, or `-sources.jar`) to avoid `UnsupportedClassVersionError`."
+          }
+        ]
+      },
+      {
+        "number": 21,
+        "optionalSection": "Create a Database Definition (.dbm) for ESQL Content Assist (Ctrl+Space)",
+        "text": "In ACE Toolkit, open `Data Source Explorer` (`Window > Show View > Other... > Data Management > Data Source Explorer`), right-click `Database Connections > New...`, select `SQL Server`, enter a Connection Name (for example `ACE_db`), and click `Next`.",
+        "links": [
+          {
+            "topicId": "topic-131",
+            "slug": "ace-first-time-launch",
+            "title": "ACE Toolkit Setup, Workspace, and Workbench Panels",
+            "part": "Part 5: ACE & MQ"
+          }
+        ]
+      },
+      {
+        "number": 22,
+        "optionalSection": "Create a Database Definition (.dbm) for ESQL Content Assist (Ctrl+Space)",
+        "text": "Choose a built-in SQL Server JDBC driver template, open `Edit Driver Definition` (`JAR List`), remove any default missing JAR placeholder (such as `sqljdbc4.jar`), add `mssql-jdbc-<version>.jre8.jar`, confirm Driver Class is `com.microsoft.sqlserver.jdbc.SQLServerDriver`, fill Database, Host (`localhost`), Port (`1433`), SQL User and Password (check `Save password`), and click `Test Connection` until you see `Connection succeeded.`, then click `Finish`.",
+        "links": [],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "text",
+            "code": "jdbc:sqlserver://localhost:1433;databaseName=<DatabaseName>;trustServerCertificate=true"
+          },
+          {
+            "type": "note",
+            "text": "Newer Microsoft JDBC drivers (10.2+) default to `encrypt=true`, so append `;trustServerCertificate=true` (or `;encrypt=false` on local dev) if `Test Connection` fails with an SSL/certificate error. Afterward, expand `Schemas > dbo > Tables` in `Data Source Explorer` to verify your tables appear."
+          }
+        ]
+      },
+      {
+        "number": 23,
+        "optionalSection": "Create a Database Definition (.dbm) for ESQL Content Assist (Ctrl+Space)",
+        "text": "Make sure `Project > Build Automatically` is checked, then go to `File > New > Other... > Integration Development > Database Definition`, create a new `Data design project` (click `No` if prompted to open the `Data` perspective), choose `SQL Server` with the matching version, pick your tested JDBC connection, select the `dbo` schema and required tables, and click `Finish`.",
+        "links": [
+          {
+            "topicId": "topic-271",
+            "slug": "database-definition-dbm-esql-content-assist",
+            "title": "Database Definitions (.dbm), Data Design Projects & ESQL Content Assist (Ctrl+Space)",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "note",
+            "text": "Database definitions (`.dbm`) must live inside a Data Design Project — never inside a Shared Library — so `dbmbuilder` indexes schemas, tables, and columns for ESQL validation and Content Assist."
+          }
+        ]
+      },
+      {
+        "number": 24,
+        "optionalSection": "Create a Database Definition (.dbm) for ESQL Content Assist (Ctrl+Space)",
+        "text": "Link the Data Design Project to your Application in `Application Development` view by right-clicking your Application, selecting `Manage included projects`, checking your Data Design Project, and clicking `OK`.",
+        "links": [
+          {
+            "topicId": "topic-271",
+            "slug": "database-definition-dbm-esql-content-assist",
+            "title": "Database Definitions (.dbm), Data Design Projects & ESQL Content Assist (Ctrl+Space)",
+            "part": "Part 5: ACE & MQ"
+          },
+          {
+            "topicId": "topic-135",
+            "slug": "create-first-application",
+            "title": "Create an ACE Application Project",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "note",
+            "text": "A Data Design Project can only be included in one Application or Static Library at a time."
+          }
+        ]
+      },
+      {
+        "number": 25,
+        "optionalSection": "Create a Database Definition (.dbm) for ESQL Content Assist (Ctrl+Space)",
+        "text": "Open your `.esql` file and press `Ctrl+Space` after `FROM Database.` (capital `D`) or `FROM Database.dbo.` to autocomplete schemas and tables, and after `<alias>.` inside `SELECT` or `WHERE` to autocomplete columns, then save (`Ctrl+S`) and confirm the `Problems` view shows no `Unresolvable database table reference` warning.",
+        "links": [
+          {
+            "topicId": "topic-271",
+            "slug": "database-definition-dbm-esql-content-assist",
+            "title": "Database Definitions (.dbm), Data Design Projects & ESQL Content Assist (Ctrl+Space)",
+            "part": "Part 5: ACE & MQ"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "code",
+            "language": "esql",
+            "code": "SET Environment.Variables.Customers[] =\n    SELECT c.*\n    FROM Database.dbo.CUSTOMERS AS c\n    WHERE c.ID = id;"
+          },
+          {
+            "type": "note",
+            "text": "Always type `Database.` with a capital `D` (not `database.` or `DATABASE.`) and keep no syntax errors above your cursor. For full details and troubleshooting, see [Database Definitions (.dbm), Data Design Projects & ESQL Content Assist (Ctrl+Space)](#topic-271)."
           }
         ]
       }

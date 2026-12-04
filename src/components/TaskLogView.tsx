@@ -239,6 +239,7 @@ function renderReference(reference: string): React.ReactNode {
 
 function stepMatchesQuery(step: TaskStep, q: string): boolean {
   if (step.method && step.method.toLowerCase().includes(q)) return true;
+  if (step.optionalSection && step.optionalSection.toLowerCase().includes(q)) return true;
   const lower = step.text.toLowerCase();
   if (lower.includes(q) || stripInlineSyntax(step.text).includes(q)) return true;
   if (!step.blocks) return false;
@@ -263,21 +264,30 @@ function stepMatchesQuery(step: TaskStep, q: string): boolean {
 
 interface StepGroup {
   method?: string;
+  optionalSection?: string;
   items: Array<{ step: TaskStep; stepIndex: number }>;
 }
 
 /**
- * Group consecutive steps by optional Method label while keeping each step's flat array index.
+ * Group consecutive steps by optional Method or Optional label while keeping each step's flat array index.
  */
 function groupStepsByMethod(steps: TaskStep[]): StepGroup[] {
   const groups: StepGroup[] = [];
   for (let i = 0; i < steps.length; i++) {
     const step = steps[i];
     const lastGroup = groups[groups.length - 1];
-    if (lastGroup && lastGroup.method === step.method) {
+    if (
+      lastGroup &&
+      lastGroup.method === step.method &&
+      lastGroup.optionalSection === step.optionalSection
+    ) {
       lastGroup.items.push({ step, stepIndex: i });
     } else {
-      groups.push({ method: step.method, items: [{ step, stepIndex: i }] });
+      groups.push({
+        method: step.method,
+        optionalSection: step.optionalSection,
+        items: [{ step, stepIndex: i }]
+      });
     }
   }
   return groups;
@@ -1222,6 +1232,30 @@ export const TaskLogView: React.FC<TaskLogViewProps> = ({
                               </span>
                               <h3 className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100 leading-snug break-words">
                                 {group.method}
+                              </h3>
+                            </div>
+                            <ol className="space-y-3">
+                              {group.items.map(({ step, stepIndex }) =>
+                                renderStepItem(selectedTask, step, stepIndex)
+                              )}
+                            </ol>
+                          </section>
+                        );
+                      }
+
+                      if (group.optionalSection) {
+                        return (
+                          <section
+                            key={`optional-${groupIdx}`}
+                            aria-label={`Optional: ${group.optionalSection}`}
+                            className="rounded-xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-50/60 dark:bg-zinc-900/35 p-3 sm:p-3.5 space-y-3"
+                          >
+                            <div className="flex flex-wrap items-center gap-2 pb-2 border-b border-zinc-200/80 dark:border-zinc-800/80">
+                              <span className="tasklog-badge px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider shrink-0">
+                                Optional
+                              </span>
+                              <h3 className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100 leading-snug break-words">
+                                {group.optionalSection}
                               </h3>
                             </div>
                             <ol className="space-y-3">

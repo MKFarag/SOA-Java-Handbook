@@ -561,12 +561,13 @@
     "sectionNumber": 11,
     "title": "Database Connectivity (SQL Server, ODBC & JDBC)",
     "part": "Part 5: ACE & MQ",
-    "description": "Choosing ODBC vs JDBC in ACE, Windows 64-bit ODBC DSN and Linux odbc.ini setup, mqsisetdbparms credentials, mqsicvp verification, and JDBCProviders.",
+    "description": "Choosing ODBC vs JDBC in ACE, Windows 64-bit ODBC DSN and Linux odbc.ini setup, mqsisetdbparms credentials, mqsicvp verification, JDBCProviders, and Database Definitions (.dbm) for ESQL Content Assist.",
     "topicIds": [
       "topic-215",
       "topic-216",
       "topic-217",
-      "topic-218"
+      "topic-218",
+      "topic-271"
     ]
   },
   {

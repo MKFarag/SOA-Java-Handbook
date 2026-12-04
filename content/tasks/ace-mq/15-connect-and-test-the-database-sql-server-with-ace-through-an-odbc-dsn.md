@@ -57,3 +57,25 @@ title: Connect and Test the Database (SQL Server with ACE through an ODBC DSN)
 19. In ACE, enter the DSN name in the Compute node properties.
     ![DSN in the Compute node properties](./images/15-connect-and-test-the-database-sql-server-with-ace-through-an-odbc-dsn-step-17.png)
     > Note: To read from and write to the database, see [Database CRUD Statements (SELECT, INSERT, UPDATE, DELETE) & Transactions](#topic-269), [Database Queries with PASSTHRU, Parameters & ODBC Setup](#topic-239), and [Configure Database Credentials, Verify with mqsicvp, and Query SQL Server](#topic-218).
+
+Optional: Create a Database Definition (.dbm) for ESQL Content Assist (Ctrl+Space)
+20. Download the Microsoft JDBC Driver for SQL Server ZIP from [Microsoft Learn](https://learn.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server), extract it to a permanent short path without spaces (for example `C:\sqljdbc_13.6\`), and locate the Java 8 JAR `mssql-jdbc-<version>.jre8.jar` inside `enu\jars\`.
+    > Note: IBM ACE 12.0.x Toolkit runs on Java 8 (JRE 1.8) — always pick the `.jre8.jar` file (never `.jre11.jar`, `-javadoc.jar`, or `-sources.jar`) to avoid `UnsupportedClassVersionError`.
+21. In ACE Toolkit, open `Data Source Explorer` (`Window > Show View > Other... > Data Management > Data Source Explorer`), right-click `Database Connections > New...`, select `SQL Server`, enter a Connection Name (for example `ACE_db`), and click `Next`.
+22. Choose a built-in SQL Server JDBC driver template, open `Edit Driver Definition` (`JAR List`), remove any default missing JAR placeholder (such as `sqljdbc4.jar`), add `mssql-jdbc-<version>.jre8.jar`, confirm Driver Class is `com.microsoft.sqlserver.jdbc.SQLServerDriver`, fill Database, Host (`localhost`), Port (`1433`), SQL User and Password (check `Save password`), and click `Test Connection` until you see `Connection succeeded.`, then click `Finish`.
+    ```text
+    jdbc:sqlserver://localhost:1433;databaseName=<DatabaseName>;trustServerCertificate=true
+    ```
+    > Note: Newer Microsoft JDBC drivers (10.2+) default to `encrypt=true`, so append `;trustServerCertificate=true` (or `;encrypt=false` on local dev) if `Test Connection` fails with an SSL/certificate error. Afterward, expand `Schemas > dbo > Tables` in `Data Source Explorer` to verify your tables appear.
+23. Make sure `Project > Build Automatically` is checked, then go to `File > New > Other... > Integration Development > Database Definition`, create a new `Data design project` (click `No` if prompted to open the `Data` perspective), choose `SQL Server` with the matching version, pick your tested JDBC connection, select the `dbo` schema and required tables, and click `Finish`.
+    > Note: Database definitions (`.dbm`) must live inside a Data Design Project — never inside a Shared Library — so `dbmbuilder` indexes schemas, tables, and columns for ESQL validation and Content Assist.
+24. Link the Data Design Project to your Application in `Application Development` view by right-clicking your Application, selecting `Manage included projects`, checking your Data Design Project, and clicking `OK`.
+    > Note: A Data Design Project can only be included in one Application or Static Library at a time.
+25. Open your `.esql` file and press `Ctrl+Space` after `FROM Database.` (capital `D`) or `FROM Database.dbo.` to autocomplete schemas and tables, and after `<alias>.` inside `SELECT` or `WHERE` to autocomplete columns, then save (`Ctrl+S`) and confirm the `Problems` view shows no `Unresolvable database table reference` warning.
+    ```esql
+    SET Environment.Variables.Customers[] =
+        SELECT c.*
+        FROM Database.dbo.CUSTOMERS AS c
+        WHERE c.ID = id;
+    ```
+    > Note: Always type `Database.` with a capital `D` (not `database.` or `DATABASE.`) and keep no syntax errors above your cursor. For full details and troubleshooting, see [Database Definitions (.dbm), Data Design Projects & ESQL Content Assist (Ctrl+Space)](#topic-271).

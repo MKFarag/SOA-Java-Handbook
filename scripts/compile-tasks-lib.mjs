@@ -742,6 +742,7 @@ export function parseRichSteps(markdownBody, { taskDirPath, tasksRoot, taskLabel
   const steps = [];
   let currentStep = null;
   let currentMethod = null;
+  let currentOptionalSection = null;
   let inCodeFence = null;
   let currentNote = null;
   let hasStartedBlocks = false;
@@ -816,6 +817,7 @@ export function parseRichSteps(markdownBody, { taskDirPath, tasksRoot, taskLabel
       steps.push({
         number: currentStep.number,
         ...(currentStep.method ? { method: currentStep.method } : {}),
+        ...(currentStep.optionalSection ? { optionalSection: currentStep.optionalSection } : {}),
         text: currentStep.text.trim(),
         blocks: currentStep.blocks
       });
@@ -847,6 +849,17 @@ export function parseRichSteps(markdownBody, { taskDirPath, tasksRoot, taskLabel
       flushStep();
       const methodTitle = methodMatch[1].replace(/^\*\*|\*\*$/g, '').trim();
       currentMethod = methodTitle || null;
+      currentOptionalSection = null;
+      continue;
+    }
+
+    // Optional section heading: Optional: <label> (or ### Optional: <label>)
+    const optionalMatch = line.match(/^\s*(?:#{1,6}\s*)?Optional:\s*(.+?)\s*$/i);
+    if (optionalMatch) {
+      flushStep();
+      const optionalTitle = optionalMatch[1].replace(/^\*\*|\*\*$/g, '').trim();
+      currentOptionalSection = optionalTitle || null;
+      currentMethod = null;
       continue;
     }
 
@@ -873,6 +886,7 @@ export function parseRichSteps(markdownBody, { taskDirPath, tasksRoot, taskLabel
       currentStep = {
         number: parseInt(itemMatch[1], 10),
         ...(currentMethod ? { method: currentMethod } : {}),
+        ...(currentOptionalSection ? { optionalSection: currentOptionalSection } : {}),
         text: itemMatch[2].trim(),
         blocks: []
       };
@@ -1117,6 +1131,7 @@ export function compileAllTasks(repoRoot = process.cwd()) {
         const steps = parsedSteps.map(step => ({
           ...(typeof step.number === 'number' ? { number: step.number } : {}),
           ...(step.method ? { method: step.method } : {}),
+          ...(step.optionalSection ? { optionalSection: step.optionalSection } : {}),
           text: step.text,
           links: matchStepToTopics(step.text, matchParts, topicIndex),
           ...(step.blocks.length > 0 ? { blocks: step.blocks } : {})

@@ -231,6 +231,7 @@ export type TaskStepBlock =
 export interface TaskStep {
   number?: number;
   method?: string;
+  optionalSection?: string;
   text: string;
   links: TaskStepLink[];
   blocks?: TaskStepBlock[];

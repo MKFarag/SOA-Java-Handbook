@@ -6,7 +6,7 @@ title: "ODBC vs JDBC in ACE and SQL Server Network Prerequisites"
 part: 'Part 5: ACE & MQ'
 sectionNumber: 11
 sectionTitle: 'Database Connectivity (SQL Server, ODBC & JDBC)'
-sectionDescription: "Choosing ODBC vs JDBC in ACE, Windows 64-bit ODBC DSN and Linux odbc.ini setup, mqsisetdbparms credentials, mqsicvp verification, and JDBCProviders."
+sectionDescription: "Choosing ODBC vs JDBC in ACE, Windows 64-bit ODBC DSN and Linux odbc.ini setup, mqsisetdbparms credentials, mqsicvp verification, JDBCProviders, and Database Definitions (.dbm) for ESQL Content Assist."
 versionBadge: 'ACE 12.0'
 difficulty: Beginner
 readingTime: 2 min read
