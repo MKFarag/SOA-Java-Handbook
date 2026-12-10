@@ -217,14 +217,34 @@ async function auditAllTopicsMobile(page, failures) {
 async function auditOgAndExplain(page, failures) {
   const checks = [
     {
+      topicId: 'topic-283',
+      ogExpected: ['DocumentTitle,', '/Enterprise Repo/Finance/Payable'],
+      improvedExpected: ['SELECT', 'This,', '(InvoiceStatus =', '2026-11-01T00:00:00.000']
+    },
+    {
+      topicId: 'topic-288',
+      ogExpected: ['package com.training.events;', 'public class SerialNumberHandler', 'SimpleDateFormat', 'doc.save(RefreshMode.REFRESH);'],
+      improvedExpected: ['DateTimeFormatter', 'RefreshMode.NO_REFRESH']
+    },
+    {
+      topicId: 'topic-294',
+      ogExpected: ['SELECT InvoiceNumber, VendorName', 'FinanceDocument WITH EXCLUDESUBCLASSES'],
+      improvedExpected: ['Q21 Final Combined Production Query', 'This INFOLDER']
+    },
+    {
       topicId: 'topic-299',
-      improvedExpected: ['PropertyFilter', 'DateTimeFormatter'],
-      ogExpected: ['SimpleDateFormat', 'Basel']
+      ogExpected: ['package com.training.events;', 'public class SerialNumberHandler', 'SimpleDateFormat', 'doc.save(RefreshMode.REFRESH);'],
+      improvedExpected: ['DateTimeFormatter', 'RefreshMode.NO_REFRESH']
     },
     {
       topicId: 'topic-300',
-      improvedExpected: ['ZonedDateTime', 'PropertyFilter'],
-      ogExpected: ['Calendar.getInstance', 'NTIQAL10ClosureDate']
+      ogExpected: ['package com.training.events;', 'public class ClosureDateHandler', 'Calendar.getInstance', 'NTIQAL10ClosureDate', 'doc.save(RefreshMode.REFRESH);'],
+      improvedExpected: ['ZoneOffset.UTC', 'RefreshMode.NO_REFRESH']
+    },
+    {
+      topicId: 'topic-302',
+      ogExpected: ['DO_NOT_AUTO_UNIQUE', 'dayFolder.file'],
+      improvedExpected: ['PayableAutoFilingHandler', 'ensureFolderPath', 'Africa/Cairo']
     }
   ];
 
@@ -238,56 +258,64 @@ async function auditOgAndExplain(page, failures) {
       await page.waitForTimeout(350);
 
       const badge = page.locator('[data-code-version-badge="true"]').first();
-      const ogToggle = page.locator('[data-og-toggle="true"]').first();
-      const ogBanner = page.locator('[data-og-banner="true"]').first();
+      const improvedToggle = page.locator('[data-og-toggle="true"]').first();
+      const versionBanner = page.locator('[data-og-banner="true"]').first();
       const explainBtn = page.locator('[data-breakdown-toggle="true"]').first();
-      const codeContainer = ogToggle.locator('xpath=ancestor::*[contains(@class,"standalone-code-container") or contains(@class,"code-tab-container")]').first();
-
-      if ((await badge.textContent())?.trim() !== 'Improved') {
-        failures.push(`${item.topicId} @${vp.width}px initial badge !== Improved`);
-      }
-      if (await ogBanner.isVisible()) {
-        failures.push(`${item.topicId} @${vp.width}px OG banner visible initially`);
-      }
-
-      const initialText = await codeContainer.innerText();
-      for (const token of item.improvedExpected) {
-        if (!initialText.includes(token)) {
-          failures.push(`${item.topicId} @${vp.width}px Improved code missing "${token}"`);
-        }
-      }
-
-      // Toggle ON OG code
-      await ogToggle.click();
-      await page.waitForTimeout(150);
+      const codeContainer = improvedToggle.locator('xpath=ancestor::*[contains(@class,"standalone-code-container") or contains(@class,"code-tab-container")]').first();
+      const codePane = codeContainer.locator('.overflow-x-auto').first();
 
       if ((await badge.textContent())?.trim() !== 'OG') {
-        failures.push(`${item.topicId} @${vp.width}px badge did not flip to OG`);
+        failures.push(`${item.topicId} @${vp.width}px initial badge !== OG`);
       }
-      if ((await ogToggle.getAttribute('aria-pressed')) !== 'true') {
-        failures.push(`${item.topicId} @${vp.width}px ogToggle aria-pressed !== true`);
+      if ((await improvedToggle.textContent())?.trim() !== 'Improved') {
+        failures.push(`${item.topicId} @${vp.width}px toggle button text !== Improved`);
       }
-      if (!(await ogBanner.isVisible())) {
-        failures.push(`${item.topicId} @${vp.width}px OG banner did not appear`);
+      if (await versionBanner.isVisible()) {
+        failures.push(`${item.topicId} @${vp.width}px version banner visible initially`);
       }
 
-      const ogText = await codeContainer.innerText();
+      const initialText = await codePane.innerText();
       for (const token of item.ogExpected) {
-        if (!ogText.includes(token)) {
-          failures.push(`${item.topicId} @${vp.width}px OG code missing "${token}"`);
+        if (!initialText.includes(token)) {
+          failures.push(`${item.topicId} @${vp.width}px default OG code pane missing "${token}"`);
         }
       }
 
-      // Toggle back to Improved
-      await ogToggle.click();
+      // Toggle ON Improved code
+      await improvedToggle.click();
       await page.waitForTimeout(150);
-      if ((await badge.textContent())?.trim() !== 'Improved' || (await ogBanner.isVisible())) {
-        failures.push(`${item.topicId} @${vp.width}px failed to restore Improved state`);
+
+      if ((await badge.textContent())?.trim() !== 'Improved') {
+        failures.push(`${item.topicId} @${vp.width}px badge did not flip to Improved`);
       }
-      const restoredText = await codeContainer.innerText();
+      if ((await improvedToggle.getAttribute('aria-pressed')) !== 'true') {
+        failures.push(`${item.topicId} @${vp.width}px improvedToggle aria-pressed !== true`);
+      }
+      if (!(await versionBanner.isVisible())) {
+        failures.push(`${item.topicId} @${vp.width}px Improved banner did not appear`);
+      }
+      const bannerText = await versionBanner.innerText();
+      if (bannerText.includes('public class') || bannerText.includes('import java.')) {
+        failures.push(`${item.topicId} @${vp.width}px banner leaked source code: ${bannerText.slice(0, 80)}`);
+      }
+
+      const improvedText = await codePane.innerText();
       for (const token of item.improvedExpected) {
+        if (!improvedText.includes(token)) {
+          failures.push(`${item.topicId} @${vp.width}px Improved code pane missing "${token}"`);
+        }
+      }
+
+      // Toggle back to OG
+      await improvedToggle.click();
+      await page.waitForTimeout(150);
+      if ((await badge.textContent())?.trim() !== 'OG' || (await versionBanner.isVisible())) {
+        failures.push(`${item.topicId} @${vp.width}px failed to restore OG state`);
+      }
+      const restoredText = await codePane.innerText();
+      for (const token of item.ogExpected) {
         if (!restoredText.includes(token)) {
-          failures.push(`${item.topicId} @${vp.width}px restored code missing "${token}"`);
+          failures.push(`${item.topicId} @${vp.width}px restored OG code missing "${token}"`);
         }
       }
 

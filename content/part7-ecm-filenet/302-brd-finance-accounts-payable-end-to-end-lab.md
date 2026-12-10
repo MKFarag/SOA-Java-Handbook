@@ -52,15 +52,14 @@ synonyms:
 
 Compile the handler below against `Jace.jar` + `log4j-1.2.17.jar`, export ONLY the `.class` hierarchy to `PayableAutoFilingHandler.jar`, upload as an **Event Action**, and subscribe `PayableDocument` strictly to **`Creation Event` (Async)**.
 
-Click **`OG`** inside the code block to compare with naive prototype code that skips folder auto-creation and timezone normalization:
+The prototype pattern (`OG`) appears first — click **`Improved`** in the code header to view the compiled `PayableAutoFilingHandler.java` solution:
 
 ```java
 package com.enterprise.filenet.events;
 
+import java.time.LocalDate;
 import java.time.ZoneId;
-import java.time.ZonedDateTime;
 import java.util.Date;
-import org.apache.log4j.Logger;
 
 import com.filenet.api.constants.AutoUniqueName;
 import com.filenet.api.constants.DefineSecurityParentage;
@@ -69,79 +68,58 @@ import com.filenet.api.core.Document;
 import com.filenet.api.core.Factory;
 import com.filenet.api.core.Folder;
 import com.filenet.api.core.ObjectStore;
-import com.filenet.api.core.ReferentialContainmentRelationship;
 import com.filenet.api.engine.EventActionHandler;
 import com.filenet.api.events.ObjectChangeEvent;
 import com.filenet.api.exception.EngineRuntimeException;
 import com.filenet.api.exception.ExceptionCode;
-import com.filenet.api.property.FilterElement;
 import com.filenet.api.property.Properties;
-import com.filenet.api.property.PropertyFilter;
 import com.filenet.api.util.Id;
 
 public class PayableAutoFilingHandler implements EventActionHandler {
-
-    private static final Logger LOG = Logger.getLogger(PayableAutoFilingHandler.class);
-    private static final String ROOT_PAYABLE_PATH = "/Enterprise Archiving System/Bank Departments/Finance/Payable";
-    private static final ZoneId BUSINESS_ZONE = ZoneId.of("Africa/Cairo");
-    private static final String DEFAULT_STAFF_NO = "9999";
+    private static final String ROOT_PATH = "/Enterprise Archiving System/Bank Departments/Finance/Payable";
 
     @Override
     public void onEvent(ObjectChangeEvent event, Id subscriptionId) throws EngineRuntimeException {
-        PropertyFilter pf = new PropertyFilter();
-        pf.addIncludeProperty(new FilterElement(null, null, null, "TransactionDate", null));
-        pf.addIncludeProperty(new FilterElement(null, null, null, "StaffNo", null));
-        pf.addIncludeProperty(new FilterElement(null, null, null, "TransactionType", null));
-        pf.addIncludeProperty(new FilterElement(null, null, null, "DocumentTitle", null));
-
         ObjectStore os = event.getObjectStore();
-        Document doc = Factory.Document.fetchInstance(os, event.get_SourceObjectId(), pf);
+        Document doc = Factory.Document.fetchInstance(os, event.get_SourceObjectId(), null);
         Properties props = doc.getProperties();
 
         Date txDate = props.getDateTimeValue("TransactionDate");
-        String staffNo = props.getStringValue("StaffNo");
         String txType = props.getStringValue("TransactionType");
+        if (txDate == null || txType == null || txType.trim().isEmpty()) return;
 
-        if (txDate == null || txType == null || txType.trim().isEmpty()) {
-            LOG.warn("Missing TransactionDate or TransactionType; skipping auto-filing for " + doc.get_Id());
-            return;
-        }
+        String staffNo = props.getStringValue("StaffNo");
         if (staffNo == null || staffNo.trim().isEmpty()) {
-            staffNo = DEFAULT_STAFF_NO;
+            staffNo = "9999"; // BR001 default
             props.putValue("StaffNo", staffNo);
             doc.save(RefreshMode.NO_REFRESH);
         }
 
-        ZonedDateTime zdt = ZonedDateTime.ofInstant(txDate.toInstant(), BUSINESS_ZONE);
-        String year = String.format("%04d", zdt.getYear());
-        String month = String.format("%02d", zdt.getMonthValue());
-        String day = String.format("%02d", zdt.getDayOfMonth());
-
-        Folder targetFolder = ensureFolderPath(os, ROOT_PAYABLE_PATH, year, month, day, staffNo.trim(), txType.trim());
-        ReferentialContainmentRelationship rcr = targetFolder.file(
-            doc,
-            AutoUniqueName.AUTO_UNIQUE,
-            props.getStringValue("DocumentTitle"),
-            DefineSecurityParentage.DO_NOT_DEFINE_SECURITY_PARENTAGE
+        LocalDate d = txDate.toInstant().atZone(ZoneId.of("Africa/Cairo")).toLocalDate();
+        Folder target = ensureFolderPath(
+            os, ROOT_PATH,
+            String.format("%04d", d.getYear()),
+            String.format("%02d", d.getMonthValue()),
+            String.format("%02d", d.getDayOfMonth()),
+            staffNo.trim(),
+            txType.trim()
         );
-        rcr.save(RefreshMode.NO_REFRESH);
-        LOG.info("Filed Payable doc " + doc.get_Id() + " under " + targetFolder.get_PathName());
+
+        target.file(doc, AutoUniqueName.AUTO_UNIQUE, props.getStringValue("DocumentTitle"),
+            DefineSecurityParentage.DO_NOT_DEFINE_SECURITY_PARENTAGE).save(RefreshMode.NO_REFRESH);
     }
 
     private Folder ensureFolderPath(ObjectStore os, String basePath, String... segments) {
         Folder current = Factory.Folder.fetchInstance(os, basePath, null);
-        String runningPath = basePath;
-        for (String segment : segments) {
-            runningPath = runningPath + "/" + segment;
+        String path = basePath;
+        for (String seg : segments) {
+            path += "/" + seg;
             try {
-                current = Factory.Folder.fetchInstance(os, runningPath, null);
+                current = Factory.Folder.fetchInstance(os, path, null);
             } catch (EngineRuntimeException ex) {
-                if (ex.getExceptionCode() != ExceptionCode.E_OBJECT_NOT_FOUND) {
-                    throw ex;
-                }
-                Folder created = current.createSubFolder(segment);
-                created.save(RefreshMode.REFRESH);
-                current = created;
+                if (ex.getExceptionCode() != ExceptionCode.E_OBJECT_NOT_FOUND) throw ex;
+                current = current.createSubFolder(seg);
+                current.save(RefreshMode.REFRESH);
             }
         }
         return current;
@@ -151,27 +129,30 @@ public class PayableAutoFilingHandler implements EventActionHandler {
 
 <details data-type="og">
 <summary>OG</summary>
-<pre><code class="language-java">// Common brittle prototype pattern before BRD production hardening:
+
+```java
+// Common brittle prototype pattern before BRD production hardening:
 // 1. Assumes target folder already exists (throws E_OBJECT_NOT_FOUND on a new day!)
-// 2. Uses java.util.Date.getYear()+1900 / UTC without ZoneId (midnight shifts day!)
-// 3. Ignores BR001 blank StaffNo fallback ("9999")
+// 2. Ignores BR001 blank StaffNo fallback ("9999")
 Folder dayFolder = Factory.Folder.fetchInstance(
     os,
     "/Enterprise Archiving System/Bank Departments/Finance/Payable/" + rawDateStr,
     null
 );
 dayFolder.file(doc, AutoUniqueName.DO_NOT_AUTO_UNIQUE, title,
-    DefineSecurityParentage.DO_NOT_DEFINE_SECURITY_PARENTAGE).save(RefreshMode.REFRESH);</code></pre>
-<p>Prototypes often hardcode flat folder fetches and <code>DO_NOT_AUTO_UNIQUE</code> (failing whenever two payables share the same title or when a new date segment has not been created yet).</p>
+    DefineSecurityParentage.DO_NOT_DEFINE_SECURITY_PARENTAGE).save(RefreshMode.REFRESH);
+```
+
+Prototypes often hardcode flat folder fetches and `DO_NOT_AUTO_UNIQUE`, failing whenever a new date subfolder does not exist yet or two files share a title.
+
 </details>
 
 ### Line-by-Line Breakdown
 
-- `BUSINESS_ZONE = ZoneId.of("Africa/Cairo")`: Prevents late-night UTC conversion from shifting a `23:30` local transaction onto the wrong calendar day folder!
-- `if (staffNo == null || staffNo.trim().isEmpty())`: Implements **`BR001`** automatically by defaulting missing `StaffNo` to `"9999"` before creating folder segments.
-- `ensureFolderPath(...)`: Walks `/YYYY` → `/MM` → `/DD` → `/<StaffNo>` → `/<TransactionType>`, fetching existing folders when present and catching **strictly** `ExceptionCode.E_OBJECT_NOT_FOUND` before creating missing child folders cleanly.
-- `AutoUniqueName.AUTO_UNIQUE`: Allows multiple Payable receipts uploaded on the same day with identical titles without throwing duplicate containment name collisions.
-- `DefineSecurityParentage.DO_NOT_DEFINE_SECURITY_PARENTAGE`: Files the document structurally into the date tree while preserving `PayableDocument`'s explicit class/policy ACL instead of letting folder ACLs override it.
+- `txDate.toInstant().atZone(ZoneId.of("Africa/Cairo")).toLocalDate()`: Derives `YYYY/MM/DD` cleanly in business local date so late-night transactions stay on the right day.
+- `if (staffNo == null || staffNo.trim().isEmpty())`: Applies **`BR001`** automatically by defaulting missing `StaffNo` to `"9999"`.
+- `ensureFolderPath(...)`: Walks `/YYYY/MM/DD/<StaffNo>/<TransactionType>`, fetching existing folders and creating missing ones only on `E_OBJECT_NOT_FOUND`.
+- `AutoUniqueName.AUTO_UNIQUE`: Prevents duplicate containment name collisions when multiple Payables share the same title.
 
 ---
 

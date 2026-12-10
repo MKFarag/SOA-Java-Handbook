@@ -81,7 +81,7 @@ Many ICN desktops hide or disable the raw SQL toggle widget. Use **ACCE → Obje
 
 ## Exercise 4: Complete SearchSQL Query Matrix (`Q1`–`Q21` + Bonus)
 
-Click **`OG`** below to compare the clean combined production query against classic broken/pitfall attempts (`FNRAC4004E` missing `This`, quoted ISO dates, and `EXCLUDESUBCLASSES` mismatch):
+The diagnostic pitfall queries (`OG`) appear first — click **`Improved`** in the code header to view the clean combined production query:
 
 ```sql
 -- Q21 Final Combined Production Query (filters + folder scope + sort)
@@ -101,18 +101,23 @@ ORDER BY InvoiceDate ASC
 
 <details data-type="og">
 <summary>OG</summary>
-<pre><code class="language-sql">-- Lab 4 Diagnostic Failures:
+
+```sql
+-- Lab 4 Diagnostic Failures:
 -- Failure 1 (FNRAC4004E): Omitting mandatory first column 'This'
 SELECT InvoiceNumber, VendorName FROM VendorInvoice
 
 -- Failure 2 (Bad DateType): Wrapping DateTime literal in single quotes or TIMESTAMP
 SELECT This, InvoiceNumber FROM VendorInvoice
-WHERE InvoiceDate &gt;= '2026-11-13T00:00:00.000'
+WHERE InvoiceDate >= '2026-11-13T00:00:00.000'
 
 -- Failure 3 (Q19 First Attempt): Child property referenced with WITH EXCLUDESUBCLASSES
 SELECT This, InvoiceNumber FROM FinanceDocument WITH EXCLUDESUBCLASSES
-WHERE This INFOLDER '/Finance Lab4 Search'</code></pre>
-<p>Diagnostic failures from Lab 4: missing <code>This</code> triggers FNRAC4004E, quoted DateTimes fail type parsing, and <code>WITH EXCLUDESUBCLASSES</code> rejects child-only properties.</p>
+WHERE This INFOLDER '/Finance Lab4 Search'
+```
+
+Diagnostic failures from Lab 4: missing `This` triggers FNRAC4004E, quoted DateTimes fail type parsing, and `WITH EXCLUDESUBCLASSES` rejects child-only properties.
+
 </details>
 
 ### Line-by-Line Breakdown

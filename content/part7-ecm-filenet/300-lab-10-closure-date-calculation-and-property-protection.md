@@ -48,71 +48,47 @@ synonyms:
 
 ## Step 2: Compile & Deploy `ClosureDateHandler.java`
 
-Compile `ClosureDateHandler.java` below against `Jace.jar` + `log4j-1.2.17.jar` (click **`OG`** to compare with the original Lab 10 `Calendar` version):
+Write `ClosureDateHandler.java` and compile against `Jace.jar` *(original Lab 10 `Calendar` version shows by default — click **`Improved`** in the code header for the clean 1-line `java.time` version)*:
 
 ```java
 package com.enterprise.filenet.events;
 
 import java.time.ZoneOffset;
-import java.time.ZonedDateTime;
 import java.util.Date;
-import org.apache.log4j.Logger;
 
 import com.filenet.api.constants.RefreshMode;
 import com.filenet.api.core.Document;
 import com.filenet.api.core.Factory;
-import com.filenet.api.core.ObjectStore;
 import com.filenet.api.engine.EventActionHandler;
 import com.filenet.api.events.ObjectChangeEvent;
 import com.filenet.api.exception.EngineRuntimeException;
-import com.filenet.api.property.FilterElement;
 import com.filenet.api.property.Properties;
-import com.filenet.api.property.PropertyFilter;
 import com.filenet.api.util.Id;
 
 public class ClosureDateHandler implements EventActionHandler {
-
-    private static final Logger LOG = Logger.getLogger(ClosureDateHandler.class);
-    private static final String PROP_DATE_CREATED = "DateCreated";
-    private static final String PROP_RETENTION_YEARS = "RetentionYears";
-    private static final String PROP_CLOSURE_DATE = "ClosureDate";
-
     @Override
     public void onEvent(ObjectChangeEvent event, Id subscriptionId) throws EngineRuntimeException {
-        PropertyFilter pf = new PropertyFilter();
-        pf.addIncludeProperty(new FilterElement(null, null, null, PROP_DATE_CREATED, null));
-        pf.addIncludeProperty(new FilterElement(null, null, null, PROP_RETENTION_YEARS, null));
-        pf.addIncludeProperty(new FilterElement(null, null, null, PROP_CLOSURE_DATE, null));
-
-        ObjectStore os = event.getObjectStore();
-        Document doc = Factory.Document.fetchInstance(os, event.get_SourceObjectId(), pf);
+        Document doc = Factory.Document.fetchInstance(event.getObjectStore(), event.get_SourceObjectId(), null);
         Properties props = doc.getProperties();
 
-        if (props.getDateTimeValue(PROP_CLOSURE_DATE) != null) {
-            return; // Idempotency guard
-        }
+        if (props.getDateTimeValue("ClosureDate") != null) return;
 
-        Date created = props.getDateTimeValue(PROP_DATE_CREATED);
-        Integer years = props.getInteger32Value(PROP_RETENTION_YEARS);
-        if (created == null || years == null || years < 1) {
-            LOG.warn("Skipped ClosureDate calculation for doc " + event.get_SourceObjectId());
-            return;
-        }
+        Date created = props.getDateTimeValue("DateCreated");
+        Integer years = props.getInteger32Value("RetentionYears");
+        if (created == null || years == null || years < 1) return;
 
-        ZonedDateTime targetUtc = ZonedDateTime.ofInstant(created.toInstant(), ZoneOffset.UTC)
-            .plusYears(years.longValue());
-        Date closureDate = Date.from(targetUtc.toInstant());
-
-        props.putValue(PROP_CLOSURE_DATE, closureDate);
+        Date closureDate = Date.from(created.toInstant().atZone(ZoneOffset.UTC).plusYears(years).toInstant());
+        props.putValue("ClosureDate", closureDate);
         doc.save(RefreshMode.NO_REFRESH);
-        LOG.info("Calculated " + PROP_CLOSURE_DATE + "=" + targetUtc + " for doc " + doc.get_Id());
     }
 }
 ```
 
 <details data-type="og">
 <summary>OG</summary>
-<pre><code class="language-java">package com.training.events;
+
+```java
+package com.training.events;
 
 import java.util.Calendar;
 import java.util.Date;
@@ -138,7 +114,7 @@ public class ClosureDateHandler implements EventActionHandler {
 
         Date createdDate = props.getDateTimeValue("DateCreated");
         Integer retentionYears = props.getInteger32Value("NTIQAL10RetentionYears");
-        if (createdDate == null || retentionYears == null || retentionYears.intValue() &lt; 1) {
+        if (createdDate == null || retentionYears == null || retentionYears.intValue() < 1) {
             return;
         }
 
@@ -151,17 +127,19 @@ public class ClosureDateHandler implements EventActionHandler {
         doc.save(RefreshMode.REFRESH);
         System.out.println("ClosureDateHandler Calculated: " + closureDate);
     }
-}</code></pre>
-<p>Original Lab 10 PDF handler: relies on mutable <code>java.util.Calendar</code>, fetches all document properties via <code>null</code> filter, lacks idempotency check for already populated dates, hardcodes classroom property names, and calls <code>RefreshMode.REFRESH</code>.</p>
+}
+```
+
+Original Lab 10 handler: uses verbose `Calendar` math instead of a 1-line `java.time` addition, omits the `ClosureDate` overwrite check, and calls `RefreshMode.REFRESH`.
+
 </details>
 
 ### Line-by-Line Breakdown
 
-- `PropertyFilter pf`: Fetches only `DateCreated`, `RetentionYears`, and `ClosureDate` instead of loading the entire metadata object.
-- `if (props.getDateTimeValue(PROP_CLOSURE_DATE) != null)`: Prevents recalculating or overwriting manually approved retention overrides on duplicate triggers.
-- `if (created == null || years == null || years < 1)`: Guard clause ensures invalid inputs log cleanly instead of throwing uncaught `NullPointerException`.
-- `ZonedDateTime.ofInstant(created.toInstant(), ZoneOffset.UTC).plusYears(...)`: Clean, immutable leap-year-safe date math in UTC (`java.time`), replacing legacy `java.util.Calendar`.
-- `Date.from(targetUtc.toInstant())`: Converts cleanly back into `java.util.Date` expected by FileNet's `Properties.putValue(...)`.
+- `if (props.getDateTimeValue("ClosureDate") != null) return;`: Skips recalculation if `ClosureDate` is already filled.
+- `if (created == null || years == null || years < 1) return;`: Early guard avoids null/invalid arithmetic.
+- `created.toInstant().atZone(ZoneOffset.UTC).plusYears(years)`: Clean 1-line leap-year-safe UTC date math replacing `Calendar`.
+- `doc.save(RefreshMode.NO_REFRESH)`: Saves `ClosureDate` without a redundant server re-fetch.
 
 Deploy `ClosureDateHandler.jar` as a new **Event Action** (`com.enterprise.filenet.events.ClosureDateHandler`) and subscribe **`RetentionDocument`** strictly to **`Creation Event` ONLY** *(never `Update Event`!)* with async execution.
 

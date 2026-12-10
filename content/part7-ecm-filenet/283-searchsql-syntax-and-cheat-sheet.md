@@ -33,7 +33,7 @@ FileNet **SearchSQL** looks like standard ANSI SQL, but several FileNet-specific
 
 ## Complete SearchSQL Query Example (Improved vs. Broken `OG`)
 
-Click **`OG`** below to compare a clean, production-valid multi-condition query against three common broken query mistakes:
+Click **`Improved`** in the code header to switch from the classic broken beginner queries (`OG`) to the clean production query:
 
 ```sql
 SELECT
@@ -52,16 +52,21 @@ ORDER BY DateCreated DESC
 
 <details data-type="og">
 <summary>OG</summary>
-<pre><code class="language-sql">-- Classic beginner mistakes that throw FileNet errors or return wrong rows:
+
+```sql
+-- Classic beginner mistakes that throw FileNet errors or return wrong rows:
 SELECT
     DocumentTitle,           -- ERROR FNRAC4004E: 'This' missing as first column!
     VendorName
 FROM FinanceDocument
 WHERE
     InvoiceStatus = 'Pending' OR InvoiceStatus = 'Escalated'
-    AND DateCreated &gt;= '2026-11-01T00:00:00Z'   -- ERROR: DateTime cannot be quoted!
-    AND This INFOLDER '/Enterprise Repo/Finance/Payable' -- WRONG: contains ICN repo prefix!</code></pre>
-<p>Original mistakes contrasted: omits mandatory <code>This</code> first column, drops grouping parentheses around <code>OR</code>, quotes an ISO DateTime string, and prepends an ICN desktop display name to <code>INFOLDER</code>.</p>
+    AND DateCreated >= '2026-11-01T00:00:00Z'   -- ERROR: DateTime cannot be quoted!
+    AND This INFOLDER '/Enterprise Repo/Finance/Payable' -- WRONG: contains ICN repo prefix!
+```
+
+Original mistakes: omits `This` first column, drops `OR` parentheses, quotes an ISO DateTime string, and adds an ICN desktop name to `INFOLDER`.
+
 </details>
 
 ### Line-by-Line Breakdown

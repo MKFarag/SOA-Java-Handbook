@@ -40,65 +40,46 @@ synonyms:
 
 ![Eclipse Build Path showing Jace.jar attached cleanly](/images/ecm/lab09-eclipse-libraries-jace.webp)
 
-3. Create `SerialNumberHandler.java` *(compiler-verified below)*. Click **`OG`** to compare with the original Lab 9 script:
+3. Create `SerialNumberHandler.java` *(original Lab 9 code shows by default — click **`Improved`** in the code header for the clean, thread-safe version)*:
 
 ```java
 package com.enterprise.filenet.events;
 
-import java.time.Instant;
-import java.time.ZoneOffset;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.UUID;
-import org.apache.log4j.Logger;
 
 import com.filenet.api.constants.RefreshMode;
 import com.filenet.api.core.Document;
 import com.filenet.api.core.Factory;
-import com.filenet.api.core.ObjectStore;
 import com.filenet.api.engine.EventActionHandler;
 import com.filenet.api.events.ObjectChangeEvent;
 import com.filenet.api.exception.EngineRuntimeException;
-import com.filenet.api.property.FilterElement;
 import com.filenet.api.property.Properties;
-import com.filenet.api.property.PropertyFilter;
 import com.filenet.api.util.Id;
 
 public class SerialNumberHandler implements EventActionHandler {
-
-    private static final Logger LOG = Logger.getLogger(SerialNumberHandler.class);
-    private static final String PROP_SERIAL = "SerialNumber";
-    private static final String PREFIX = "DOC-";
-    private static final DateTimeFormatter FMT =
-        DateTimeFormatter.ofPattern("yyyyMMddHHmmss").withZone(ZoneOffset.UTC);
+    private static final DateTimeFormatter FMT = DateTimeFormatter.ofPattern("yyyyMMddHHmmssSSS");
 
     @Override
     public void onEvent(ObjectChangeEvent event, Id subscriptionId) throws EngineRuntimeException {
-        PropertyFilter pf = new PropertyFilter();
-        pf.addIncludeProperty(new FilterElement(null, null, null, PROP_SERIAL, null));
-
-        ObjectStore os = event.getObjectStore();
-        Document doc = Factory.Document.fetchInstance(os, event.get_SourceObjectId(), pf);
-
+        Document doc = Factory.Document.fetchInstance(event.getObjectStore(), event.get_SourceObjectId(), null);
         Properties props = doc.getProperties();
-        String existing = props.getStringValue(PROP_SERIAL);
-        if (existing != null && !existing.trim().isEmpty()) {
-            return; // Idempotency guard: never overwrite an existing serial number
-        }
 
-        String ts = FMT.format(Instant.now());
-        String suffix = UUID.randomUUID().toString().substring(0, 6).toUpperCase();
-        String serial = PREFIX + ts + "-" + suffix;
+        String existing = props.getStringValue("SerialNumber");
+        if (existing != null && !existing.isEmpty()) return;
 
-        props.putValue(PROP_SERIAL, serial);
+        String serial = "DOC-" + LocalDateTime.now().format(FMT);
+        props.putValue("SerialNumber", serial);
         doc.save(RefreshMode.NO_REFRESH);
-        LOG.info("Assigned " + PROP_SERIAL + "=" + serial + " to doc " + doc.get_Id());
     }
 }
 ```
 
 <details data-type="og">
 <summary>OG</summary>
-<pre><code class="language-java">package com.training.events;
+
+```java
+package com.training.events;
 
 import java.text.SimpleDateFormat;
 import com.filenet.api.constants.RefreshMode;
@@ -121,17 +102,20 @@ public class SerialNumberHandler implements EventActionHandler {
         doc.save(RefreshMode.REFRESH);
         System.out.println("SerialNumberHandler Executed: " + timeStamp);
     }
-}</code></pre>
-<p>Original Lab 9 PDF handler: uses non-thread-safe <code>SimpleDateFormat</code> without UTC zone, fetches full object via <code>null</code> PropertyFilter, lacks idempotency check and UUID uniqueness suffix, hardcodes <code>"Basel"</code>, writes raw stdout, and calls <code>RefreshMode.REFRESH</code>.</p>
+}
+```
+
+Original Lab 9 handler: uses non-thread-safe `SimpleDateFormat`, overwrites without checking if `SerialNumber` already exists, hardcodes `"Basel"`, and calls `RefreshMode.REFRESH` needlessly.
+
 </details>
 
 ### Line-by-Line Breakdown
 
-- `DateTimeFormatter.ofPattern("yyyyMMddHHmmss").withZone(ZoneOffset.UTC)`: Thread-safe UTC formatter replacing `SimpleDateFormat`.
-- `PropertyFilter pf`: Fetches **only** `SerialNumber` rather than pulling the whole document property map (`null`).
-- `if (existing != null && !existing.trim().isEmpty())`: Prevents overwriting an already generated serial if the event replays.
-- `UUID.randomUUID().toString().substring(0, 6)`: Eliminates duplicate serial collisions when two documents save in the same millisecond.
-- `doc.save(RefreshMode.NO_REFRESH)`: Saves efficiently inside an async background event without an extra round-trip read.
+- `DateTimeFormatter.ofPattern("yyyyMMddHHmmssSSS")`: Thread-safe `java.time` formatter replacing `SimpleDateFormat`.
+- `Factory.Document.fetchInstance(...)`: Loads the triggering document by `event.get_SourceObjectId()`.
+- `if (existing != null && !existing.isEmpty()) return;`: Skips saving if `SerialNumber` is already set so duplicate triggers never overwrite it.
+- `props.putValue("SerialNumber", serial)`: Sets the generated serial value before saving.
+- `doc.save(RefreshMode.NO_REFRESH)`: Saves cleanly inside an async background event without an extra round-trip read.
 
 4. Right-click project → **Export → Java → JAR file**: select **ONLY your compiled class package** (`SerialNumberHandler.jar` — never include `Jace.jar`!):
 

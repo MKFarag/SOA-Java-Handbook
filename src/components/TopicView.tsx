@@ -487,39 +487,39 @@ export const TopicView: React.FC<TopicViewProps> = ({
 
       const versionBadge = document.createElement('span');
       versionBadge.setAttribute('data-code-version-badge', 'true');
-      versionBadge.className = improvedBadgeClass;
-      versionBadge.textContent = 'Improved';
+      versionBadge.className = ogBadgeClass;
+      versionBadge.textContent = 'OG';
       controls.titleGroupEl.appendChild(versionBadge);
 
-      const ogClosedClass = isStandalone
-        ? 'og-btn flex items-center gap-1 px-2 py-1 text-[11px] sm:text-xs font-mono font-semibold rounded-md border text-zinc-300 hover:text-amber-300 bg-[#2d2d30] hover:bg-[#3e3e42] border-[#3f3f46] transition-all cursor-pointer'
-        : 'og-btn flex items-center gap-1 px-2.5 py-1 text-xs font-mono font-semibold rounded-lg border text-zinc-300 hover:text-amber-300 bg-[#2d2d30] hover:bg-[#3e3e42] border-[#3f3f46] transition-all cursor-pointer';
-      const ogOpenClass = isStandalone
-        ? 'og-btn flex items-center gap-1 px-2 py-1 text-[11px] sm:text-xs font-mono font-semibold rounded-md border bg-amber-500/20 text-amber-300 border-amber-500/45 shadow-xs transition-all cursor-pointer'
-        : 'og-btn flex items-center gap-1 px-2.5 py-1 text-xs font-mono font-semibold rounded-lg border bg-amber-500/20 text-amber-300 border-amber-500/45 shadow-xs transition-all cursor-pointer';
+      const improvedClosedClass = isStandalone
+        ? 'og-btn flex items-center gap-1 px-2 py-1 text-[11px] sm:text-xs font-mono font-semibold rounded-md border text-zinc-300 hover:text-emerald-300 bg-[#2d2d30] hover:bg-[#3e3e42] border-[#3f3f46] transition-all cursor-pointer'
+        : 'og-btn flex items-center gap-1 px-2.5 py-1 text-xs font-mono font-semibold rounded-lg border text-zinc-300 hover:text-emerald-300 bg-[#2d2d30] hover:bg-[#3e3e42] border-[#3f3f46] transition-all cursor-pointer';
+      const improvedOpenClass = isStandalone
+        ? 'og-btn flex items-center gap-1 px-2 py-1 text-[11px] sm:text-xs font-mono font-semibold rounded-md border bg-emerald-500/20 text-emerald-300 border-emerald-500/45 shadow-xs transition-all cursor-pointer'
+        : 'og-btn flex items-center gap-1 px-2.5 py-1 text-xs font-mono font-semibold rounded-lg border bg-emerald-500/20 text-emerald-300 border-emerald-500/45 shadow-xs transition-all cursor-pointer';
 
-      const ogBtn = document.createElement('button');
-      ogBtn.type = 'button';
-      ogBtn.className = ogClosedClass;
-      ogBtn.setAttribute('data-og-toggle', 'true');
-      ogBtn.setAttribute('aria-pressed', 'false');
-      ogBtn.title = 'Show Original (OG) lab code';
-      ogBtn.setAttribute('aria-label', 'Show Original (OG) lab code');
-      ogBtn.textContent = 'OG';
-      actionsGroup.insertBefore(ogBtn, wrapBtn);
+      const improvedBtn = document.createElement('button');
+      improvedBtn.type = 'button';
+      improvedBtn.className = improvedClosedClass;
+      improvedBtn.setAttribute('data-og-toggle', 'true');
+      improvedBtn.setAttribute('aria-pressed', 'false');
+      improvedBtn.title = 'Show Improved code';
+      improvedBtn.setAttribute('aria-label', 'Show Improved code');
+      improvedBtn.textContent = 'Improved';
+      actionsGroup.insertBefore(improvedBtn, wrapBtn);
 
       const ogBanner = document.createElement('div');
       ogBanner.setAttribute('data-og-banner', 'true');
-      ogBanner.className = 'hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-amber-500/10 border-b border-amber-500/25 text-[11px] sm:text-xs text-amber-200';
+      ogBanner.className = 'hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-emerald-500/10 border-b border-emerald-500/25 text-[11px] sm:text-xs text-emerald-200';
       const bannerTextSpan = document.createElement('span');
       bannerTextSpan.className = 'min-w-0 break-words';
       bannerTextSpan.textContent = ogNote
-        ? `Original (OG) lab code — ${ogNote}`
-        : 'Viewing Original (OG) lab code from PDF.';
+        ? `Improved code — ${ogNote}`
+        : 'Viewing Improved version.';
       const backBtn = document.createElement('button');
       backBtn.type = 'button';
-      backBtn.className = 'font-semibold text-amber-300 hover:text-amber-100 underline shrink-0 cursor-pointer';
-      backBtn.textContent = 'Back to Improved';
+      backBtn.className = 'font-semibold text-emerald-300 hover:text-emerald-100 underline shrink-0 cursor-pointer';
+      backBtn.textContent = 'Back to OG';
       ogBanner.appendChild(bannerTextSpan);
       ogBanner.appendChild(backBtn);
 
@@ -528,21 +528,24 @@ export const TopicView: React.FC<TopicViewProps> = ({
         prevBlock.insertBefore(ogBanner, paneTarget);
       }
 
-      let isShowingOg = false;
-      const setShowingOg = (next: boolean) => {
-        isShowingOg = next;
-        controls.setCodeText(next ? ogCodeText : improvedCodeText);
-        controls.setVersionState(next);
-        ogBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
-        ogBtn.className = next ? ogOpenClass : ogClosedClass;
-        ogBtn.title = next ? 'Switch back to Improved code' : 'Show Original (OG) lab code';
-        versionBadge.textContent = next ? 'OG' : 'Improved';
-        versionBadge.className = next ? ogBadgeClass : improvedBadgeClass;
+      // Default to OG code initially; clicking "Improved" toggles to the improved version
+      let isShowingImproved = false;
+      const setShowingImproved = (next: boolean) => {
+        isShowingImproved = next;
+        controls.setCodeText(next ? improvedCodeText : ogCodeText);
+        controls.setVersionState(!next);
+        improvedBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+        improvedBtn.className = next ? improvedOpenClass : improvedClosedClass;
+        improvedBtn.title = next ? 'Switch back to Original (OG) code' : 'Show Improved code';
+        versionBadge.textContent = next ? 'Improved' : 'OG';
+        versionBadge.className = next ? improvedBadgeClass : ogBadgeClass;
         ogBanner.classList.toggle('hidden', !next);
       };
 
-      ogBtn.onclick = () => setShowingOg(!isShowingOg);
-      backBtn.onclick = () => setShowingOg(false);
+      setShowingImproved(false);
+
+      improvedBtn.onclick = () => setShowingImproved(!isShowingImproved);
+      backBtn.onclick = () => setShowingImproved(false);
 
       detailsEl.remove();
     });
