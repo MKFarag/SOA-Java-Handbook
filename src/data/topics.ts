@@ -11,7 +11,8 @@ export const MAIN_SECTIONS: { part: PartType; label: string; shortLabel: string 
   { part: 'Part 3: Spring Boot & Production Stack', label: 'Spring Boot', shortLabel: 'Spring' },
   { part: 'Part 4: Database Systems & Persistence', label: 'Database Systems', shortLabel: 'Database' },
   { part: 'Part 5: ACE & MQ', label: 'ACE & MQ', shortLabel: 'ACE & MQ' },
-  { part: 'Part 6: ESQL', label: 'ESQL', shortLabel: 'ESQL' }
+  { part: 'Part 6: ESQL', label: 'ESQL', shortLabel: 'ESQL' },
+  { part: 'Part 7: ECM & FileNet', label: 'ECM & FileNet', shortLabel: 'ECM' }
 ];
 
 export function getTopicById(id: string): TopicDetail | undefined {
@@ -405,6 +406,10 @@ export function resolveTopic(identifier: string): TopicDetail | undefined {
     const byNum = ALL_TOPICS.find(t => t.topicNumber === num);
     if (byNum) return byNum;
   }
+
+  // 7. Exact Topic Title match (case-insensitive)
+  const byTitle = ALL_TOPICS.find(t => t.title.toLowerCase() === clean);
+  if (byTitle) return byTitle;
 
   return undefined;
 }

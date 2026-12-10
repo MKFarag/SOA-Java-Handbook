@@ -14,7 +14,8 @@ import {
   Target,
   XCircle,
   Network,
-  FileCode2
+  FileCode2,
+  FolderKanban
 } from 'lucide-react';
 import { ALL_TOPICS } from '../data/topics';
 import { SECTION_CHALLENGES } from '../data/challenges';
@@ -82,6 +83,12 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
   const esqlCompleted = esqlTopics.filter(t => completedTopicIds.has(t.id)).length;
   const esqlPercent = esqlTopics.length > 0 
     ? Math.round((esqlCompleted / esqlTopics.length) * 100) 
+    : 0;
+
+  const ecmTopics = ALL_TOPICS.filter(t => t.part === 'Part 7: ECM & FileNet');
+  const ecmCompleted = ecmTopics.filter(t => completedTopicIds.has(t.id)).length;
+  const ecmPercent = ecmTopics.length > 0
+    ? Math.round((ecmCompleted / ecmTopics.length) * 100)
     : 0;
 
   // Mastered challenges count
@@ -269,6 +276,30 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
             <div
               className="bg-violet-500 h-1.5 rounded-full transition-all duration-500"
               style={{ width: `${esqlPercent}%` }}
+            />
+          </div>
+        </div>
+
+        {/* ECM & FileNet Progress */}
+        <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#1e1e1e] shadow-xs space-y-2.5">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+              ECM &amp; FileNet
+            </span>
+            <FolderKanban className="w-4 h-4 text-teal-500" />
+          </div>
+          <div className="flex items-baseline justify-between">
+            <span className="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-zinc-100 font-mono">
+              {ecmPercent}%
+            </span>
+            <span className="text-[11px] font-mono text-zinc-500">
+              {ecmCompleted}/{ecmTopics.length}
+            </span>
+          </div>
+          <div className="w-full bg-zinc-100 dark:bg-zinc-800 rounded-full h-1.5 overflow-hidden">
+            <div
+              className="bg-teal-500 h-1.5 rounded-full transition-all duration-500"
+              style={{ width: `${ecmPercent}%` }}
             />
           </div>
         </div>

@@ -19,6 +19,7 @@ import {
   Network,
   ClipboardList,
   FileCode2,
+  FolderKanban,
   Search
 } from 'lucide-react';
 import { SECTIONS, ALL_TOPICS } from '../data/topics';
@@ -63,6 +64,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const part4Sections = SECTIONS.filter(s => s.part === 'Part 4: Database Systems & Persistence');
   const part5Sections = SECTIONS.filter(s => s.part === 'Part 5: ACE & MQ');
   const part6Sections = SECTIONS.filter(s => s.part === 'Part 6: ESQL');
+  const part7Sections = SECTIONS.filter(s => s.part === 'Part 7: ECM & FileNet');
 
   const part1Topics = ALL_TOPICS.filter(t => t.part === 'Part 1: Java Core');
   const part2Topics = ALL_TOPICS.filter(t => t.part === 'Part 2: Java EE & Jakarta EE');
@@ -70,6 +72,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const part4Topics = ALL_TOPICS.filter(t => t.part === 'Part 4: Database Systems & Persistence');
   const part5Topics = ALL_TOPICS.filter(t => t.part === 'Part 5: ACE & MQ');
   const part6Topics = ALL_TOPICS.filter(t => t.part === 'Part 6: ESQL');
+  const part7Topics = ALL_TOPICS.filter(t => t.part === 'Part 7: ECM & FileNet');
 
   const part1Done = part1Topics.filter(t => completedTopicIds.has(t.id)).length;
   const part2Done = part2Topics.filter(t => completedTopicIds.has(t.id)).length;
@@ -77,6 +80,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const part4Done = part4Topics.filter(t => completedTopicIds.has(t.id)).length;
   const part5Done = part5Topics.filter(t => completedTopicIds.has(t.id)).length;
   const part6Done = part6Topics.filter(t => completedTopicIds.has(t.id)).length;
+  const part7Done = part7Topics.filter(t => completedTopicIds.has(t.id)).length;
 
   const totalCompleted = completedTopicIds.size;
   const progressPercent = Math.round((totalCompleted / ALL_TOPICS.length) * 100);
@@ -189,6 +193,24 @@ export const HomeView: React.FC<HomeViewProps> = ({
       doneCount: part6Done,
       capstoneTitle: 'End-to-End ESQL Transformation, Routing & Validation Suite',
       capstoneHighlights: 'XML/JSON Transforms, REFERENCE Loops, SELECT on Trees, PROPAGATE, PASSTHRU & ExceptionList Handling.'
+    },
+    {
+      part: 'Part 7: ECM & FileNet' as PartType,
+      label: 'ECM & FileNet',
+      tag: 'Part 7',
+      subtitle: 'Enterprise Content Management',
+      description: 'IBM FileNet P8 & Content Navigator in W3Schools style: Object Stores, Classes, ACLs, SearchSQL, Java Event Actions, Labs 1–10 & BRD.',
+      icon: FolderKanban,
+      accentText: 'text-teal-600 dark:text-teal-400',
+      accentBg: 'bg-teal-500/10 dark:bg-teal-500/15',
+      accentBorder: 'border-teal-500/20 dark:border-teal-500/30',
+      hoverBorder: 'hover:border-teal-500/50',
+      glow: 'shadow-teal-500/10',
+      topics: part7Topics,
+      sections: part7Sections,
+      doneCount: part7Done,
+      capstoneTitle: 'Finance Accounts Payable Digital Archiving (BRD v1.8)',
+      capstoneHighlights: 'Choice List Lookups, Auto-Filing Event Action, Dynamic YYYY/MM/DD Taxonomy, Search Templates & Audit.'
     }
   ];
 
@@ -232,7 +254,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   <Search className="w-4 h-4" />
                 </span>
                 <span className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-300 truncate">
-                  Search Java, Spring, ACE, Callable, ESQL, SQL...
+                  Search Java, Spring, ACE, ESQL, FileNet, SearchSQL...
                 </span>
               </div>
               <ArrowRight className="w-4 h-4 text-sky-500/70 group-hover:text-sky-500 group-hover:translate-x-0.5 transition-all shrink-0" />
@@ -388,7 +410,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               Curriculum Architecture
             </h2>
             <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
-              Structured into 6 progressive pillars from core foundations to enterprise messaging, ESQL, and distributed systems.
+              Structured into 7 progressive pillars from core foundations to enterprise messaging, ESQL, ECM &amp; FileNet, and distributed systems.
             </p>
           </div>
 

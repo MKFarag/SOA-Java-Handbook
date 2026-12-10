@@ -683,5 +683,93 @@
       "topic-244",
       "topic-245"
     ]
+  },
+  {
+    "sectionNumber": 1,
+    "title": "ECM & FileNet Foundations",
+    "part": "Part 7: ECM & FileNet",
+    "description": "Learn what Enterprise Content Management solves, how IBM FileNet P8 organizes storage and runtime layers, and which admin console does what.",
+    "topicIds": [
+      "topic-272",
+      "topic-273",
+      "topic-274"
+    ]
+  },
+  {
+    "sectionNumber": 2,
+    "title": "Data Design & Content Modeling",
+    "part": "Part 7: ECM & FileNet",
+    "description": "Design clean FileNet taxonomies using base Document classes, parent-to-child property inheritance, Property Templates, Choice Lists, Folders, and Versioning.",
+    "topicIds": [
+      "topic-275",
+      "topic-276",
+      "topic-277",
+      "topic-278"
+    ]
+  },
+  {
+    "sectionNumber": 3,
+    "title": "Security, ACLs & Bulk Remediation",
+    "part": "Part 7: ECM & FileNet",
+    "description": "Control who can read, revise, or manage documents using FileNet Access Control Lists (ACLs), inheritance sources, and safe batch remediation.",
+    "topicIds": [
+      "topic-279",
+      "topic-280",
+      "topic-281"
+    ]
+  },
+  {
+    "sectionNumber": 4,
+    "title": "Search, SearchSQL & Content Navigator",
+    "part": "Part 7: ECM & FileNet",
+    "description": "Query documents accurately using IBM Content Navigator Simple Search, Reusable Search Templates, Multi-Class Search, SearchSQL, and full-text CBR.",
+    "topicIds": [
+      "topic-282",
+      "topic-283",
+      "topic-284",
+      "topic-285"
+    ]
+  },
+  {
+    "sectionNumber": 5,
+    "title": "Automation, Libraries & Java API",
+    "part": "Part 7: ECM & FileNet",
+    "description": "Automate repository rules in FileNet P8 using Code Modules, Event Actions, Subscriptions, official Jace Java libraries, and clean EventActionHandler code.",
+    "topicIds": [
+      "topic-286",
+      "topic-287",
+      "topic-288",
+      "topic-289",
+      "topic-290"
+    ]
+  },
+  {
+    "sectionNumber": 6,
+    "title": "Hands-On FileNet P8 Labs (1–10)",
+    "part": "Part 7: ECM & FileNet",
+    "description": "Follow streamlined, step-by-step FileNet P8 lab guides with annotated screenshots, pitfall warnings, and verified Java / SearchSQL code.",
+    "topicIds": [
+      "topic-291",
+      "topic-292",
+      "topic-293",
+      "topic-294",
+      "topic-295",
+      "topic-296",
+      "topic-297",
+      "topic-298",
+      "topic-299",
+      "topic-300"
+    ]
+  },
+  {
+    "sectionNumber": 7,
+    "title": "Enterprise Case Study: Finance Payable BRD",
+    "part": "Part 7: ECM & FileNet",
+    "description": "Translate an enterprise banking Business Requirements Document (Finance Accounts Payable v1.8) into a complete FileNet schema, taxonomy, Java automation, and QA matrix.",
+    "topicIds": [
+      "topic-301",
+      "topic-302",
+      "topic-303"
+    ]
   }
 ]

@@ -377,7 +377,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
             type="text"
             value={query}
             onChange={e => setQuery(e.target.value)}
-            placeholder="Search topics, syntax, Callable, ESQL, Spring..."
+            placeholder="Search topics, syntax, Callable, ESQL, FileNet, SearchSQL..."
             className="w-full bg-transparent text-base text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none"
           />
 
@@ -503,7 +503,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                 </div>
               ) : (
                 <p className="text-xs text-zinc-400 mt-1">
-                  Try searching for "policy", "node", "threads", "servlet", "esql", or "lifecycle"
+                  Try searching for "policy", "node", "threads", "searchsql", "filenet", or "lifecycle"
                 </p>
               )}
             </div>

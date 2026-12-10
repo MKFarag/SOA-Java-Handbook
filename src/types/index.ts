@@ -4,7 +4,8 @@ export type PartType =
   | 'Part 3: Spring Boot & Production Stack'
   | 'Part 4: Database Systems & Persistence'
   | 'Part 5: ACE & MQ'
-  | 'Part 6: ESQL';
+  | 'Part 6: ESQL'
+  | 'Part 7: ECM & FileNet';
 
 export type DifficultyLevel = 'Beginner' | 'Intermediate' | 'Advanced';
 

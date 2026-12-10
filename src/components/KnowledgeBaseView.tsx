@@ -29,6 +29,7 @@ interface KnowledgeBaseViewProps {
 const CATEGORY_PRESETS = [
   'ACE & MQ',
   'ESQL',
+  'ECM & FileNet',
   'Java Core',
   'Spring Boot',
   'Jakarta EE',

@@ -15,7 +15,8 @@ import {
   ChevronsUpDown,
   Home,
   ZoomIn,
-  ZoomOut
+  ZoomOut,
+  X
 } from 'lucide-react';
 import { marked } from 'marked';
 import Prism from '../lib/prism';
@@ -56,6 +57,19 @@ export const TopicView: React.FC<TopicViewProps> = ({
 
   const contentRef = useRef<HTMLDivElement>(null);
   const [isAllExpanded, setIsAllExpanded] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string } | null>(null);
+
+  useEffect(() => {
+    if (!lightboxImage) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setLightboxImage(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxImage]);
 
   const toggleExpandAll = () => {
     const next = !isAllExpanded;
@@ -123,6 +137,41 @@ export const TopicView: React.FC<TopicViewProps> = ({
       targetPane.appendChild(linesWrapper);
     };
 
+    type CodeContainerControls = {
+      getCodeText: () => string;
+      setCodeText: (nextText: string) => void;
+      setVersionState: (isOg: boolean) => void;
+      titleGroupEl: HTMLElement;
+    };
+    const codeBlockControls = new WeakMap<Element, CodeContainerControls>();
+
+    const applyWrapToPane = (codePaneEl: HTMLElement, isWrapped: boolean) => {
+      const codeLinesWrapper = codePaneEl.querySelector('.code-lines-wrapper');
+      if (isWrapped) {
+        codePaneEl.classList.remove('overflow-x-auto');
+        codePaneEl.classList.add('overflow-x-hidden');
+        if (codeLinesWrapper) {
+          codeLinesWrapper.classList.remove('min-w-fit', 'w-max');
+          codeLinesWrapper.classList.add('w-full', 'max-w-full', 'min-w-0');
+        }
+        codePaneEl.querySelectorAll('.line-content').forEach((el) => {
+          el.classList.remove('whitespace-pre');
+          el.classList.add('whitespace-pre-wrap', 'break-words', 'overflow-hidden');
+        });
+      } else {
+        codePaneEl.classList.add('overflow-x-auto');
+        codePaneEl.classList.remove('overflow-x-hidden');
+        if (codeLinesWrapper) {
+          codeLinesWrapper.classList.remove('w-full', 'max-w-full', 'min-w-0');
+          codeLinesWrapper.classList.add('min-w-full', 'w-max');
+        }
+        codePaneEl.querySelectorAll('.line-content').forEach((el) => {
+          el.classList.add('whitespace-pre');
+          el.classList.remove('whitespace-pre-wrap', 'break-words', 'overflow-hidden');
+        });
+      }
+    };
+
     // 1. Process Code + Output pairs into Dual-Tab blocks
     const outputDetails = container.querySelectorAll('details[data-type="output"]');
     outputDetails.forEach((detailsEl) => {
@@ -138,7 +187,8 @@ export const TopicView: React.FC<TopicViewProps> = ({
 
       const outputPre = detailsEl.querySelector('pre');
       const outputText = (outputPre ? outputPre.textContent : detailsEl.textContent) || '';
-      const codeText = preEl.textContent || '';
+      const initialCodeText = preEl.textContent || '';
+      let currentCodeText = initialCodeText;
 
       const codeEl = preEl.querySelector('code');
       const langClass = Array.from(codeEl?.classList || []).find(c => c.startsWith('language-'));
@@ -149,24 +199,28 @@ export const TopicView: React.FC<TopicViewProps> = ({
       tabContainer.className = 'code-tab-container code-scrollable my-4 sm:my-6 rounded-xl overflow-hidden border border-zinc-200/80 dark:border-[#2e2e34] bg-[#1e1e1e] shadow-lg text-left';
 
       // Example Title & Language derivation
-      const classMatch = codeText.match(/(?:public\s+)?(?:class|interface|record|enum)\s+([A-Za-z0-9_]+)/);
+      const classMatch = initialCodeText.match(/(?:public\s+)?(?:class|interface|record|enum)\s+([A-Za-z0-9_]+)/);
       const exampleTitle = classMatch ? `Example: ${classMatch[1]}` : (topic.title ? `Example: ${topic.title}` : 'Code Example');
       const displayLang = langName.toLowerCase() === 'java' ? 'Java' : langName.toUpperCase();
 
       // Header Top Bar: Title & Language Badge
       const topBar = document.createElement('div');
       topBar.className = 'code-tab-topbar flex items-center justify-between px-3.5 sm:px-4 py-2 bg-[#252528] border-b border-[#2e2e34] select-none gap-2';
-      topBar.innerHTML = `
-        <div class="flex items-center gap-2 min-w-0">
-          <svg class="w-4 h-4 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-          <span class="font-semibold text-xs sm:text-sm text-zinc-100 font-mono truncate">${exampleTitle}</span>
-        </div>
-        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">${displayLang}</span>
+      const titleGroup = document.createElement('div');
+      titleGroup.className = 'flex items-center gap-2 min-w-0';
+      titleGroup.innerHTML = `
+        <svg class="w-4 h-4 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+        <span class="font-semibold text-xs sm:text-sm text-zinc-100 font-mono truncate">${exampleTitle}</span>
       `;
+      const langPill = document.createElement('span');
+      langPill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0';
+      langPill.textContent = displayLang;
+      topBar.appendChild(titleGroup);
+      topBar.appendChild(langPill);
 
       // Tabs & Actions Toolbar
       const toolbar = document.createElement('div');
-      toolbar.className = 'code-tab-toolbar flex items-center justify-between px-3 sm:px-4 py-1.5 bg-[#1e1e22] border-b border-[#2a2a30] select-none gap-2';
+      toolbar.className = 'code-tab-toolbar flex flex-wrap items-center justify-between px-3 sm:px-4 py-1.5 bg-[#1e1e22] border-b border-[#2a2a30] select-none gap-2';
 
       // Tabs group
       const tabsGroup = document.createElement('div');
@@ -188,7 +242,7 @@ export const TopicView: React.FC<TopicViewProps> = ({
 
       // Actions group (Wrap + Copy)
       const actionsGroup = document.createElement('div');
-      actionsGroup.className = 'flex items-center gap-1.5 shrink-0';
+      actionsGroup.className = 'flex items-center flex-wrap gap-1.5 shrink-0';
 
       const wrapBtn = document.createElement('button');
       wrapBtn.type = 'button';
@@ -207,7 +261,7 @@ export const TopicView: React.FC<TopicViewProps> = ({
       // Panes
       const codePane = document.createElement('div');
       codePane.className = 'tab-pane-code p-3 sm:p-4 text-xs sm:text-sm font-mono overflow-x-auto';
-      renderCodeLinesIntoPane(codeText, langName, codePane);
+      renderCodeLinesIntoPane(currentCodeText, langName, codePane);
 
       const outputPane = document.createElement('div');
       outputPane.className = 'tab-pane-output hidden p-3 sm:p-4 text-xs sm:text-sm font-mono bg-[#141416] text-emerald-400';
@@ -225,13 +279,15 @@ export const TopicView: React.FC<TopicViewProps> = ({
       let activeTab = 'code';
       let isWrapped = false;
 
-      codeBtn.onclick = () => {
+      const switchToCodeTab = () => {
         activeTab = 'code';
         codeBtn.className = 'tab-btn active flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-[#24344d] text-blue-400 border border-blue-500/30 shadow-xs';
         outputBtn.className = 'tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer text-zinc-400 hover:text-zinc-200 border border-transparent';
         codePane.classList.remove('hidden');
         outputPane.classList.add('hidden');
       };
+
+      codeBtn.onclick = switchToCodeTab;
 
       outputBtn.onclick = () => {
         activeTab = 'output';
@@ -247,23 +303,12 @@ export const TopicView: React.FC<TopicViewProps> = ({
         tabContainer.classList.toggle('code-scrollable', !isWrapped);
 
         const outPre = outputPane.querySelector('pre');
-        const codeLinesWrapper = codePane.querySelector('.code-lines-wrapper');
+        applyWrapToPane(codePane, isWrapped);
 
         if (isWrapped) {
           wrapBtn.className = 'wrap-btn flex items-center gap-1 px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-md border transition-all cursor-pointer bg-sky-500/20 text-sky-400 border-sky-500/40 shadow-xs';
           const span = wrapBtn.querySelector('span');
           if (span) span.textContent = 'Wrapped';
-
-          codePane.classList.remove('overflow-x-auto');
-          codePane.classList.add('overflow-x-hidden');
-          if (codeLinesWrapper) {
-            codeLinesWrapper.classList.remove('min-w-fit', 'w-max');
-            codeLinesWrapper.classList.add('w-full', 'max-w-full', 'min-w-0');
-          }
-          codePane.querySelectorAll('.line-content').forEach((el) => {
-            el.classList.remove('whitespace-pre');
-            el.classList.add('whitespace-pre-wrap', 'break-words', 'overflow-hidden');
-          });
 
           if (outPre) {
             outPre.classList.remove('whitespace-pre', 'overflow-x-auto');
@@ -274,17 +319,6 @@ export const TopicView: React.FC<TopicViewProps> = ({
           const span = wrapBtn.querySelector('span');
           if (span) span.textContent = 'Wrap';
 
-          codePane.classList.add('overflow-x-auto');
-          codePane.classList.remove('overflow-x-hidden');
-          if (codeLinesWrapper) {
-            codeLinesWrapper.classList.remove('w-full', 'max-w-full', 'min-w-0');
-            codeLinesWrapper.classList.add('min-w-full', 'w-max');
-          }
-          codePane.querySelectorAll('.line-content').forEach((el) => {
-            el.classList.add('whitespace-pre');
-            el.classList.remove('whitespace-pre-wrap', 'break-words', 'overflow-hidden');
-          });
-
           if (outPre) {
             outPre.classList.add('whitespace-pre', 'overflow-x-auto');
             outPre.classList.remove('whitespace-pre-wrap', 'break-words', 'overflow-x-hidden');
@@ -293,13 +327,26 @@ export const TopicView: React.FC<TopicViewProps> = ({
       };
 
       copyBtn.onclick = () => {
-        const textToCopy = activeTab === 'code' ? codeText.trim() : outputText.trim();
+        const textToCopy = activeTab === 'code' ? currentCodeText.trim() : outputText.trim();
         navigator.clipboard.writeText(textToCopy);
         copyBtn.innerHTML = '<svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> <span class="text-emerald-400 font-semibold hidden sm:inline">Copied!</span>';
         setTimeout(() => {
           copyBtn.innerHTML = '<svg class="w-3.5 h-3.5 text-zinc-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> <span class="hidden sm:inline">Copy</span>';
         }, 2000);
       };
+
+      codeBlockControls.set(tabContainer, {
+        getCodeText: () => currentCodeText,
+        setCodeText: (nextText: string) => {
+          currentCodeText = nextText;
+          renderCodeLinesIntoPane(currentCodeText, langName, codePane);
+          applyWrapToPane(codePane, isWrapped);
+        },
+        setVersionState: (isOg: boolean) => {
+          if (isOg) switchToCodeTab();
+        },
+        titleGroupEl: titleGroup
+      });
 
       preEl.remove();
       detailsEl.replaceWith(tabContainer);
@@ -309,11 +356,13 @@ export const TopicView: React.FC<TopicViewProps> = ({
     const standalonePres = container.querySelectorAll('pre');
     standalonePres.forEach((preEl) => {
       if (preEl.closest('.code-tab-container') || preEl.closest('.standalone-code-container')) return;
+      if (preEl.closest('details[data-type="og"]')) return;
       if (preEl.closest('td') || preEl.closest('th') || preEl.closest('summary')) return;
 
       const codeEl = preEl.querySelector('code');
-      const codeText = (codeEl ? codeEl.textContent : preEl.textContent) || '';
-      if (!codeText.trim()) return;
+      const initialCodeText = (codeEl ? codeEl.textContent : preEl.textContent) || '';
+      if (!initialCodeText.trim()) return;
+      let currentCodeText = initialCodeText;
 
       const langClass = Array.from(codeEl?.classList || []).find(c => c.startsWith('language-'));
       const langName = langClass ? langClass.replace('language-', '') : 'java';
@@ -321,12 +370,12 @@ export const TopicView: React.FC<TopicViewProps> = ({
       const codeContainer = document.createElement('div');
       codeContainer.className = 'standalone-code-container code-scrollable my-4 sm:my-6 rounded-xl overflow-hidden border border-zinc-200/80 dark:border-[#2e2e34] bg-[#1e1e1e] shadow-lg text-left';
 
-      const classMatch = codeText.match(/(?:public\s+)?(?:class|interface|record|enum)\s+([A-Za-z0-9_]+)/);
+      const classMatch = initialCodeText.match(/(?:public\s+)?(?:class|interface|record|enum)\s+([A-Za-z0-9_]+)/);
       const exampleTitle = classMatch ? `Example: ${classMatch[1]}` : (topic.title ? `Example: ${topic.title}` : 'Code Example');
       const displayLang = langName.toLowerCase() === 'java' ? 'Java' : langName.toUpperCase();
 
       const header = document.createElement('div');
-      header.className = 'code-tab-header flex items-center justify-between px-3.5 sm:px-4 py-2 bg-[#252528] border-b border-[#2e2e34] select-none gap-2';
+      header.className = 'code-tab-header flex flex-wrap items-center justify-between px-3.5 sm:px-4 py-2 bg-[#252528] border-b border-[#2e2e34] select-none gap-2';
 
       const titleGroup = document.createElement('div');
       titleGroup.className = 'flex items-center gap-2 min-w-0';
@@ -337,7 +386,7 @@ export const TopicView: React.FC<TopicViewProps> = ({
       header.appendChild(titleGroup);
 
       const actionsGroup = document.createElement('div');
-      actionsGroup.className = 'flex items-center gap-2 shrink-0';
+      actionsGroup.className = 'flex items-center flex-wrap gap-1.5 sm:gap-2 shrink-0';
 
       const langBadge = document.createElement('span');
       langBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0';
@@ -360,60 +409,142 @@ export const TopicView: React.FC<TopicViewProps> = ({
 
       const codePane = document.createElement('div');
       codePane.className = 'p-3 sm:p-4 text-xs sm:text-sm font-mono overflow-x-auto';
-      renderCodeLinesIntoPane(codeText, langName, codePane);
+      renderCodeLinesIntoPane(currentCodeText, langName, codePane);
 
       let isWrapped = false;
       wrapBtn.onclick = () => {
         isWrapped = !isWrapped;
         codeContainer.classList.toggle('code-wrapped', isWrapped);
         codeContainer.classList.toggle('code-scrollable', !isWrapped);
-
-        const codeLinesWrapper = codePane.querySelector('.code-lines-wrapper');
+        applyWrapToPane(codePane, isWrapped);
 
         if (isWrapped) {
           wrapBtn.className = 'wrap-btn flex items-center gap-1 px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-md border transition-all cursor-pointer bg-sky-500/20 text-sky-400 border-sky-500/40 shadow-xs';
           const span = wrapBtn.querySelector('span');
           if (span) span.textContent = 'Wrapped';
-
-          codePane.classList.remove('overflow-x-auto');
-          codePane.classList.add('overflow-x-hidden');
-          if (codeLinesWrapper) {
-            codeLinesWrapper.classList.remove('min-w-fit', 'w-max');
-            codeLinesWrapper.classList.add('w-full', 'max-w-full', 'min-w-0');
-          }
-          codePane.querySelectorAll('.line-content').forEach((el) => {
-            el.classList.remove('whitespace-pre');
-            el.classList.add('whitespace-pre-wrap', 'break-words', 'overflow-hidden');
-          });
         } else {
           wrapBtn.className = 'wrap-btn flex items-center gap-1 px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-md border transition-all cursor-pointer text-zinc-400 hover:text-zinc-200 bg-[#2d2d30] hover:bg-[#3e3e42] border-[#3f3f46]';
           const span = wrapBtn.querySelector('span');
           if (span) span.textContent = 'Wrap';
-
-          codePane.classList.add('overflow-x-auto');
-          codePane.classList.remove('overflow-x-hidden');
-          if (codeLinesWrapper) {
-            codeLinesWrapper.classList.remove('w-full', 'max-w-full', 'min-w-0');
-            codeLinesWrapper.classList.add('min-w-full', 'w-max');
-          }
-          codePane.querySelectorAll('.line-content').forEach((el) => {
-            el.classList.add('whitespace-pre');
-            el.classList.remove('whitespace-pre-wrap', 'break-words', 'overflow-hidden');
-          });
         }
       };
 
       copyBtn.onclick = () => {
-        navigator.clipboard.writeText(codeText.trim());
+        navigator.clipboard.writeText(currentCodeText.trim());
         copyBtn.innerHTML = '<svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> <span class="text-emerald-400 font-semibold hidden sm:inline">Copied!</span>';
         setTimeout(() => {
           copyBtn.innerHTML = '<svg class="w-3.5 h-3.5 text-zinc-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> <span class="hidden sm:inline">Copy</span>';
         }, 2000);
       };
 
+      codeBlockControls.set(codeContainer, {
+        getCodeText: () => currentCodeText,
+        setCodeText: (nextText: string) => {
+          currentCodeText = nextText;
+          renderCodeLinesIntoPane(currentCodeText, langName, codePane);
+          applyWrapToPane(codePane, isWrapped);
+        },
+        setVersionState: () => {},
+        titleGroupEl: titleGroup
+      });
+
       preEl.replaceWith(codeContainer);
       codeContainer.appendChild(header);
       codeContainer.appendChild(codePane);
+    });
+
+    // 2a. Attach <details data-type="og"> as an interactive OG (Original Code) toggle inside the preceding Code Block
+    container.querySelectorAll('details[data-type="og"]').forEach((detailsEl) => {
+      const prevBlock = detailsEl.previousElementSibling;
+      if (
+        !prevBlock ||
+        (!prevBlock.classList.contains('code-tab-container') &&
+          !prevBlock.classList.contains('standalone-code-container'))
+      ) {
+        return;
+      }
+
+      const controls = codeBlockControls.get(prevBlock);
+      if (!controls || prevBlock.querySelector('[data-og-toggle="true"]')) return;
+
+      const ogPre = detailsEl.querySelector('pre');
+      const ogCodeText = (ogPre?.querySelector('code')?.textContent || ogPre?.textContent || '').trim();
+      if (!ogCodeText) return;
+
+      const improvedCodeText = controls.getCodeText();
+      const noteParagraphs = Array.from(detailsEl.querySelectorAll('p'))
+        .map(p => (p.textContent || '').trim())
+        .filter(Boolean);
+      const ogNote = noteParagraphs.join(' ');
+
+      const wrapBtn = prevBlock.querySelector('.wrap-btn');
+      const actionsGroup = wrapBtn?.parentElement;
+      if (!wrapBtn || !actionsGroup) return;
+
+      const isStandalone = prevBlock.classList.contains('standalone-code-container');
+      const improvedBadgeClass = 'px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0';
+      const ogBadgeClass = 'px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0';
+
+      const versionBadge = document.createElement('span');
+      versionBadge.setAttribute('data-code-version-badge', 'true');
+      versionBadge.className = improvedBadgeClass;
+      versionBadge.textContent = 'Improved';
+      controls.titleGroupEl.appendChild(versionBadge);
+
+      const ogClosedClass = isStandalone
+        ? 'og-btn flex items-center gap-1 px-2 py-1 text-[11px] sm:text-xs font-mono font-semibold rounded-md border text-zinc-300 hover:text-amber-300 bg-[#2d2d30] hover:bg-[#3e3e42] border-[#3f3f46] transition-all cursor-pointer'
+        : 'og-btn flex items-center gap-1 px-2.5 py-1 text-xs font-mono font-semibold rounded-lg border text-zinc-300 hover:text-amber-300 bg-[#2d2d30] hover:bg-[#3e3e42] border-[#3f3f46] transition-all cursor-pointer';
+      const ogOpenClass = isStandalone
+        ? 'og-btn flex items-center gap-1 px-2 py-1 text-[11px] sm:text-xs font-mono font-semibold rounded-md border bg-amber-500/20 text-amber-300 border-amber-500/45 shadow-xs transition-all cursor-pointer'
+        : 'og-btn flex items-center gap-1 px-2.5 py-1 text-xs font-mono font-semibold rounded-lg border bg-amber-500/20 text-amber-300 border-amber-500/45 shadow-xs transition-all cursor-pointer';
+
+      const ogBtn = document.createElement('button');
+      ogBtn.type = 'button';
+      ogBtn.className = ogClosedClass;
+      ogBtn.setAttribute('data-og-toggle', 'true');
+      ogBtn.setAttribute('aria-pressed', 'false');
+      ogBtn.title = 'Show Original (OG) lab code';
+      ogBtn.setAttribute('aria-label', 'Show Original (OG) lab code');
+      ogBtn.textContent = 'OG';
+      actionsGroup.insertBefore(ogBtn, wrapBtn);
+
+      const ogBanner = document.createElement('div');
+      ogBanner.setAttribute('data-og-banner', 'true');
+      ogBanner.className = 'hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-amber-500/10 border-b border-amber-500/25 text-[11px] sm:text-xs text-amber-200';
+      const bannerTextSpan = document.createElement('span');
+      bannerTextSpan.className = 'min-w-0 break-words';
+      bannerTextSpan.textContent = ogNote
+        ? `Original (OG) lab code — ${ogNote}`
+        : 'Viewing Original (OG) lab code from PDF.';
+      const backBtn = document.createElement('button');
+      backBtn.type = 'button';
+      backBtn.className = 'font-semibold text-amber-300 hover:text-amber-100 underline shrink-0 cursor-pointer';
+      backBtn.textContent = 'Back to Improved';
+      ogBanner.appendChild(bannerTextSpan);
+      ogBanner.appendChild(backBtn);
+
+      const paneTarget = prevBlock.querySelector('.tab-pane-code') || prevBlock.lastElementChild;
+      if (paneTarget) {
+        prevBlock.insertBefore(ogBanner, paneTarget);
+      }
+
+      let isShowingOg = false;
+      const setShowingOg = (next: boolean) => {
+        isShowingOg = next;
+        controls.setCodeText(next ? ogCodeText : improvedCodeText);
+        controls.setVersionState(next);
+        ogBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+        ogBtn.className = next ? ogOpenClass : ogClosedClass;
+        ogBtn.title = next ? 'Switch back to Improved code' : 'Show Original (OG) lab code';
+        versionBadge.textContent = next ? 'OG' : 'Improved';
+        versionBadge.className = next ? ogBadgeClass : improvedBadgeClass;
+        ogBanner.classList.toggle('hidden', !next);
+      };
+
+      ogBtn.onclick = () => setShowingOg(!isShowingOg);
+      backBtn.onclick = () => setShowingOg(false);
+
+      detailsEl.remove();
     });
 
     // 2b. Move "Line-by-Line Breakdown" sections inside their preceding Code Block behind an Explain toggle
@@ -652,9 +783,18 @@ export const TopicView: React.FC<TopicViewProps> = ({
     });
   }, [renderedHtml, topic.id]);
 
-  // Intercept hash navigation clicks in rendered markdown
+  // Intercept hash navigation clicks and image lightbox clicks in rendered markdown
   const handleContentClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    const target = (e.target as HTMLElement).closest('a');
+    const clickedEl = e.target as HTMLElement;
+    if (clickedEl.tagName === 'IMG') {
+      const imgEl = clickedEl as HTMLImageElement;
+      const src = imgEl.getAttribute('src');
+      if (src) {
+        setLightboxImage({ src, alt: imgEl.getAttribute('alt') || '' });
+        return;
+      }
+    }
+    const target = clickedEl.closest('a');
     if (!target) return;
     const href = target.getAttribute('href');
     if (href && href.startsWith('#')) {
@@ -825,6 +965,8 @@ export const TopicView: React.FC<TopicViewProps> = ({
               <ul className="list-disc list-inside space-y-0.5 text-sky-800 dark:text-sky-300 font-sans">
                 {topic.prerequisites.map((p, idx) => {
                   const resolved = resolveTopic(p);
+                  const displayLabel =
+                    resolved && /^#?(?:topic[-_]?)?\d+$/i.test(p.trim()) ? resolved.title : p;
                   return (
                     <li key={idx}>
                       {resolved ? (
@@ -833,7 +975,7 @@ export const TopicView: React.FC<TopicViewProps> = ({
                           onClick={() => onSelectTopic(resolved.id)}
                           className="text-sky-700 dark:text-sky-300 underline hover:text-sky-900 dark:hover:text-white font-medium text-left cursor-pointer inline"
                         >
-                          {p}
+                          {displayLabel}
                         </button>
                       ) : (
                         p
@@ -1119,6 +1261,43 @@ export const TopicView: React.FC<TopicViewProps> = ({
           </button>
         ) : <div />}
       </div>
+
+      {/* Image Lightbox Modal */}
+      {lightboxImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Enlarged screenshot preview"
+          data-topic-lightbox="true"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-black/80 backdrop-blur-xs"
+          onClick={() => setLightboxImage(null)}
+        >
+          <div
+            className="relative max-w-5xl w-full flex flex-col items-center gap-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setLightboxImage(null)}
+              aria-label="Close image preview"
+              data-topic-lightbox-close="true"
+              className="self-end p-2 rounded-full bg-zinc-900/90 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 cursor-pointer transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <img
+              src={lightboxImage.src}
+              alt={lightboxImage.alt}
+              className="max-h-[80vh] max-w-full rounded-xl bg-white p-2 shadow-2xl object-contain"
+            />
+            {lightboxImage.alt && (
+              <p className="text-xs sm:text-sm text-zinc-200 text-center max-w-2xl bg-zinc-900/80 px-3.5 py-1.5 rounded-lg border border-zinc-800">
+                {lightboxImage.alt}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
 
     </div>
   );

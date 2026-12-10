@@ -8,7 +8,8 @@ const CONTENT_DIRS = [
   path.resolve('content/part3-spring'),
   path.resolve('content/part4-databases'),
   path.resolve('content/part5-ace-mq'),
-  path.resolve('content/part6-esql')
+  path.resolve('content/part6-esql'),
+  path.resolve('content/part7-ecm-filenet')
 ];
 const OUTPUT_FILE = path.resolve('src/data/generated-topics.json');
 const SECTIONS_FILE = path.resolve('src/data/generated-sections.json');
@@ -130,7 +131,8 @@ const PART_ORDER = {
   'Part 3: Spring Boot & Production Stack': 3,
   'Part 4: Database Systems & Persistence': 4,
   'Part 5: ACE & MQ': 5,
-  'Part 6: ESQL': 6
+  'Part 6: ESQL': 6,
+  'Part 7: ECM & FileNet': 7
 };
 
 // Sort topics by part, sectionNumber, then topicNumber

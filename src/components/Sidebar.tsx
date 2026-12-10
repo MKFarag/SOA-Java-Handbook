@@ -61,14 +61,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
         'Part 1: Java Core::1': true,
         'Part 1: Java Core::2': true,
         'Part 6: ESQL::1': true,
-        'Part 6: ESQL::2': true
+        'Part 6: ESQL::2': true,
+        'Part 7: ECM & FileNet::1': true,
+        'Part 7: ECM & FileNet::6': true
       };
     } catch {
       return {
         'Part 1: Java Core::1': true,
         'Part 1: Java Core::2': true,
         'Part 6: ESQL::1': true,
-        'Part 6: ESQL::2': true
+        'Part 6: ESQL::2': true,
+        'Part 7: ECM & FileNet::1': true,
+        'Part 7: ECM & FileNet::6': true
       };
     }
   });
@@ -236,7 +240,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               const secKey = getSectionKey(section.part, section.sectionNumber);
               const isSectionOpen =
                 expandedSections[secKey] ??
-                (section.part !== 'Part 5: ACE & MQ' && section.part !== 'Part 6: ESQL'
+                (section.part !== 'Part 5: ACE & MQ' && section.part !== 'Part 6: ESQL' && section.part !== 'Part 7: ECM & FileNet'
                   ? expandedSections[String(section.sectionNumber)]
                   : undefined) ??
                 false;

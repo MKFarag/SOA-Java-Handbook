@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="860" height="390" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="860" height="390" rx="14" fill="#f8fafc"/>
+  <text x="430" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">IBM FileNet P8 — Core Architecture &amp; Data Flow</text>
+
+  <defs>
+    <marker id="fn-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- Client Layer -->
+  <rect x="30" y="54" width="170" height="58" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <text x="115" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Business Users</text>
+  <text x="115" y="97" text-anchor="middle" font-size="11" fill="#475569">Desktops, Scanners, Browser</text>
+
+  <rect x="260" y="54" width="235" height="58" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="377" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#164e63">IBM Content Navigator (ICN)</text>
+  <text x="377" y="97" text-anchor="middle" font-size="11" fill="#0e7490">Upload, Browse, Preview, Search</text>
+
+  <rect x="555" y="54" width="275" height="58" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="692" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Custom Apps / Java Clients</text>
+  <text x="692" y="97" text-anchor="middle" font-size="11" fill="#4338ca">Jace.jar API / CEWS / Batch Ingestion</text>
+
+  <!-- Middle Engine Layer -->
+  <rect x="30" y="158" width="195" height="72" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+  <text x="127" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a">ACCE Admin Console</text>
+  <text x="127" y="203" text-anchor="middle" font-size="11" fill="#115e59">Classes, Properties, ACLs</text>
+  <text x="127" y="218" text-anchor="middle" font-size="11" fill="#115e59">SearchSQL &amp; Subscriptions</text>
+
+  <rect x="265" y="152" width="330" height="84" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <text x="430" y="183" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Content Platform Engine (CPE)</text>
+  <text x="430" y="203" text-anchor="middle" font-size="11.5" fill="#94a3b8">Object Store Logic · Security (ACLs)</text>
+  <text x="430" y="220" text-anchor="middle" font-size="11.5" fill="#94a3b8">Versioning · Events &amp; Java Handlers</text>
+
+  <rect x="635" y="158" width="195" height="72" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="732" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#064e3b">LDAP / AD / SSO</text>
+  <text x="732" y="203" text-anchor="middle" font-size="11" fill="#047857">Users &amp; Groups</text>
+  <text x="732" y="218" text-anchor="middle" font-size="11" fill="#047857">Authentication &amp; Tokens</text>
+
+  <!-- Data & Storage Layer -->
+  <rect x="30" y="284" width="250" height="80" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+  <text x="155" y="309" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Object Store DB + GCD</text>
+  <text x="155" y="328" text-anchor="middle" font-size="11" fill="#4338ca">Metadata, Class Schema, Security</text>
+  <text x="155" y="345" text-anchor="middle" font-size="11" fill="#4338ca">Audit Trail, Version Rows</text>
+
+  <rect x="305" y="284" width="250" height="80" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>
+  <text x="430" y="309" text-anchor="middle" font-size="13" font-weight="700" fill="#164e63">Storage Area (File / Object)</text>
+  <text x="430" y="328" text-anchor="middle" font-size="11" fill="#0e7490">Actual Binary Document Files</text>
+  <text x="430" y="345" text-anchor="middle" font-size="11" fill="#0e7490">PDF, TIFF, DOCX, Images</text>
+
+  <rect x="580" y="284" width="250" height="80" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="705" y="309" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Content Search Services (CSS)</text>
+  <text x="705" y="328" text-anchor="middle" font-size="11" fill="#166534">Full-Text Extraction &amp; Indexes</text>
+  <text x="705" y="345" text-anchor="middle" font-size="11" fill="#166534">CBR CONTAINS() Queries</text>
+
+  <!-- Arrows -->
+  <line x1="200" y1="83" x2="256" y2="83" stroke="#334155" stroke-width="1.8" marker-end="url(#fn-arrow)"/>
+  <line x1="377" y1="112" x2="395" y2="148" stroke="#334155" stroke-width="1.8" marker-end="url(#fn-arrow)"/>
+  <line x1="692" y1="112" x2="520" y2="150" stroke="#334155" stroke-width="1.8" marker-end="url(#fn-arrow)"/>
+  <line x1="225" y1="194" x2="261" y2="194" stroke="#334155" stroke-width="1.8" marker-end="url(#fn-arrow)"/>
+  <line x1="595" y1="194" x2="631" y2="194" stroke="#334155" stroke-width="1.8" marker-end="url(#fn-arrow)"/>
+  <line x1="360" y1="236" x2="180" y2="280" stroke="#334155" stroke-width="1.8" marker-end="url(#fn-arrow)"/>
+  <line x1="430" y1="236" x2="430" y2="280" stroke="#334155" stroke-width="1.8" marker-end="url(#fn-arrow)"/>
+  <line x1="505" y1="236" x2="680" y2="280" stroke="#334155" stroke-width="1.8" marker-end="url(#fn-arrow)"/>
+</svg>
