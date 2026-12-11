@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="920" height="440" rx="14" fill="#f8fafc"/>
+  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Credit Admin BRD (TRN00001) — 6-Business-Line Static &amp; Dynamic Folder Taxonomy</text>
+
+  <defs>
+    <marker id="ca-arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Shared 4-Level Static Root -->
+  <rect x="20" y="42" width="880" height="74" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="34" y="60" font-size="11" font-weight="700" fill="#475569">SHARED 4-LEVEL STATIC ROOT (Pre-Created Once by Admin)</text>
+
+  <rect x="34" y="70" width="195" height="34" rx="6" fill="#0f172a"/>
+  <text x="131" y="91" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Enterprise Archiving System</text>
+
+  <rect x="253" y="70" width="160" height="34" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="333" y="91" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">Bank Departments</text>
+
+  <rect x="437" y="70" width="150" height="34" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="512" y="91" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">Risk &amp; Remedial</text>
+
+  <rect x="611" y="70" width="272" height="34" rx="6" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="747" y="91" text-anchor="middle" font-size="11.5" font-weight="700" fill="#164e63">Credit Control &amp; Administration</text>
+
+  <line x1="229" y1="87" x2="249" y2="87" stroke="#475569" stroke-width="1.6" marker-end="url(#ca-arr)"/>
+  <line x1="413" y1="87" x2="433" y2="87" stroke="#475569" stroke-width="1.6" marker-end="url(#ca-arr)"/>
+  <line x1="587" y1="87" x2="607" y2="87" stroke="#475569" stroke-width="1.6" marker-end="url(#ca-arr)"/>
+
+  <!-- Legend / Header -->
+  <text x="34" y="132" font-size="11" font-weight="700" fill="#0f766e">BUSINESS LINE</text>
+  <text x="200" y="132" font-size="11" font-weight="700" fill="#0369a1">PREDEFINED STATIC FOLDERS</text>
+  <text x="450" y="132" font-size="11" font-weight="700" fill="#15803d">AUTO-CREATED DYNAMIC PATH (Java Creation Event)</text>
+
+  <!-- Lane 1: Investigation -->
+  <rect x="20" y="140" width="880" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="28" y="146" width="150" height="30" rx="6" fill="#0f766e"/>
+  <text x="103" y="165" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">1. Investigation</text>
+  <rect x="194" y="146" width="220" height="30" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="304" y="165" text-anchor="middle" font-size="11" font-weight="600" fill="#134e4a">/Investigation</text>
+  <line x1="414" y1="161" x2="436" y2="161" stroke="#475569" stroke-width="1.5" marker-end="url(#ca-arr)"/>
+  <rect x="442" y="146" width="448" height="30" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="454" y="165" font-size="11" font-weight="600" fill="#14532d">/&lt;CRN&gt;/&lt;Y2024&gt;/&lt;New | Semi-Annual | Annual&gt;/&lt;8 Doc Types&gt;</text>
+
+  <!-- Lane 2: Large and SME -->
+  <rect x="20" y="188" width="880" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="28" y="194" width="150" height="30" rx="6" fill="#0369a1"/>
+  <text x="103" y="213" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">2. Large &amp; SME</text>
+  <rect x="194" y="194" width="220" height="30" rx="6" fill="#eff6ff" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="304" y="213" text-anchor="middle" font-size="11" font-weight="600" fill="#1e3a8a">/Large and SME</text>
+  <line x1="414" y1="209" x2="436" y2="209" stroke="#475569" stroke-width="1.5" marker-end="url(#ca-arr)"/>
+  <rect x="442" y="194" width="448" height="30" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="454" y="213" font-size="11" font-weight="600" fill="#14532d">/&lt;Y2024&gt;/&lt;CIF&gt;/&lt;18 Doc Types&gt;</text>
+
+  <!-- Lane 3: BBL -->
+  <rect x="20" y="236" width="880" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="28" y="242" width="150" height="30" rx="6" fill="#15803d"/>
+  <text x="103" y="261" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">3. BBL</text>
+  <rect x="194" y="242" width="220" height="30" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="304" y="261" text-anchor="middle" font-size="11" font-weight="600" fill="#14532d">/BBL/&lt;Secured | Unsecured&gt;</text>
+  <line x1="414" y1="257" x2="436" y2="257" stroke="#475569" stroke-width="1.5" marker-end="url(#ca-arr)"/>
+  <rect x="442" y="242" width="448" height="30" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="454" y="261" font-size="11" font-weight="600" fill="#14532d">/&lt;Y2024&gt;/&lt;CIF&gt;/&lt;5 Doc Types&gt;</text>
+
+  <!-- Lane 4: Mortgage -->
+  <rect x="20" y="284" width="880" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="28" y="290" width="150" height="30" rx="6" fill="#6d28d9"/>
+  <text x="103" y="309" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">4. Mortgage</text>
+  <rect x="194" y="290" width="220" height="30" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="304" y="309" text-anchor="middle" font-size="11" font-weight="600" fill="#4c1d95">/Mortgage</text>
+  <line x1="414" y1="305" x2="436" y2="305" stroke="#475569" stroke-width="1.5" marker-end="url(#ca-arr)"/>
+  <rect x="442" y="290" width="448" height="30" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="454" y="309" font-size="11" font-weight="600" fill="#4c1d95">/&lt;CIF&gt;/&lt;6 Doc Types&gt;  (No Year Folder)</text>
+
+  <!-- Lane 5: Remedial -->
+  <rect x="20" y="332" width="880" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="28" y="338" width="150" height="30" rx="6" fill="#4338ca"/>
+  <text x="103" y="357" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">5. Remedial</text>
+  <rect x="194" y="338" width="220" height="30" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.2"/>
+  <text x="304" y="357" text-anchor="middle" font-size="11" font-weight="600" fill="#312e81">/Remedial</text>
+  <line x1="414" y1="353" x2="436" y2="353" stroke="#475569" stroke-width="1.5" marker-end="url(#ca-arr)"/>
+  <rect x="442" y="338" width="448" height="30" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.2"/>
+  <text x="454" y="357" font-size="11" font-weight="600" fill="#312e81">/&lt;CIF&gt;/&lt;7 Doc Types&gt;  (No Year Folder)</text>
+
+  <!-- Lane 6: Retail -->
+  <rect x="20" y="380" width="880" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="28" y="386" width="150" height="30" rx="6" fill="#0f172a"/>
+  <text x="103" y="405" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">6. Retail</text>
+  <rect x="194" y="386" width="220" height="30" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.2"/>
+  <text x="304" y="405" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">/Retail/&lt;Secured | Unsecured&gt; facilities</text>
+  <line x1="414" y1="401" x2="436" y2="401" stroke="#475569" stroke-width="1.5" marker-end="url(#ca-arr)"/>
+  <rect x="442" y="386" width="448" height="30" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="454" y="405" font-size="10.5" font-weight="600" fill="#14532d">/&lt;Y2024&gt;/&lt;Credit Card | Personal | Auto&gt;/&lt;CIF&gt;/&lt;5 Doc Types&gt;</text>
+</svg>

@@ -4,16 +4,19 @@ slug: ecm-filenet-cheat-sheet-and-labs-map
 topicNumber: 303
 title: ECM & FileNet Cheat Sheet & Labs Map
 part: 'Part 7: ECM & FileNet'
-sectionNumber: 7
-sectionTitle: 'Enterprise Case Study: Finance Payable BRD'
+sectionNumber: 8
+sectionTitle: 'Master Reference & Labs Map'
+sectionDescription: >-
+  One-page FileNet P8 troubleshooting table, Google Drive Libraries links, and a
+  complete clickable curriculum map across all 34 Part 7 topics.
 versionBadge: Master Reference
 difficulty: Beginner
 readingTime: 4 min read
 shortDescription: >-
   One-page FileNet P8 quick reference: critical ACCE/ICN/SearchSQL/Java gotchas,
-  Libraries links, and direct navigation across all 10 Labs + BRD Case Study.
+  Libraries links, and direct navigation across all 10 Labs + both BRD Case Studies.
 prerequisites:
-  - 'BRD Project: Finance Payable End-to-End Lab'
+  - 'BRD Project: Credit Admin End-to-End Lab'
 object: ECM Mastery Map
 action: Navigate & Review
 commandName: Complete Part 7 Index
@@ -74,4 +77,5 @@ Use this page as your **daily quick-reference index** before admin maintenance, 
 | **298** | **Lab 8** | 4-Phase ICN Repository (`Connect/Log In`), Desktop (`BEFORE`), Custom Theme & Logo (`AFTER`) | [Open Lab 8 →](#topic-298) |
 | **299** | **Lab 9** | `SerialNumberHandler.jar` Export, Event Action (`Class`), `Creation Event` Subscription (`OG` vs Pro) | [Open Lab 9 →](#topic-299) |
 | **300** | **Lab 10** | `ClosureDateHandler.jar` UTC Math (`10yr/5yr/Min>=1`) & `#CREATOR-OWNER` Protection | [Open Lab 10 →](#topic-300) |
-| **301–302** | **BRD Case Study** | Finance Payable v1.8 Architecture (`DP0001`/`DP0002`, Xerox fields, Reports, `PayableAutoFilingHandler`) | [Open BRD Lab →](#topic-302) |
+| **301–302** | **BRD Case Study 1** | Finance Payable v1.8 Architecture (`DP0001`/`DP0002`, Xerox fields, Reports, `PayableAutoFilingHandler`) | [Open Payable BRD →](#topic-302) |
+| **304–305** | **BRD Case Study 2** | Credit Admin `TRN00001` (6 Business Lines, 49 Doc Types, 7 BRD Catches, `CreditAdminAutoFilingHandler`) | [Open Credit Admin BRD →](#topic-305) |

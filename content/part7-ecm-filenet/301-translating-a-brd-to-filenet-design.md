@@ -5,10 +5,11 @@ topicNumber: 301
 title: Translating a BRD to FileNet Design
 part: 'Part 7: ECM & FileNet'
 sectionNumber: 7
-sectionTitle: 'Enterprise Case Study: Finance Payable BRD'
+sectionTitle: 'Enterprise Case Studies: Banking BRDs'
 sectionDescription: >-
-  Translate an enterprise banking Business Requirements Document (Finance Accounts
-  Payable v1.8) into a complete FileNet schema, taxonomy, Java automation, and QA matrix.
+  Translate two real banking Business Requirements Documents (Finance Accounts
+  Payable v1.8 and Credit Admin TRN00001) into FileNet classes, taxonomies, Java
+  auto-filing handlers, and QA sign-off plans.
 versionBadge: Enterprise BRD
 difficulty: Intermediate
 readingTime: 6 min read

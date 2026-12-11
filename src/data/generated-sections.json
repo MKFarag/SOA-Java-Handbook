@@ -763,12 +763,22 @@
   },
   {
     "sectionNumber": 7,
-    "title": "Enterprise Case Study: Finance Payable BRD",
+    "title": "Enterprise Case Studies: Banking BRDs",
     "part": "Part 7: ECM & FileNet",
-    "description": "Translate an enterprise banking Business Requirements Document (Finance Accounts Payable v1.8) into a complete FileNet schema, taxonomy, Java automation, and QA matrix.",
+    "description": "Translate two real banking Business Requirements Documents (Finance Accounts Payable v1.8 and Credit Admin TRN00001) into FileNet classes, taxonomies, Java auto-filing handlers, and QA sign-off plans.",
     "topicIds": [
       "topic-301",
       "topic-302",
+      "topic-304",
+      "topic-305"
+    ]
+  },
+  {
+    "sectionNumber": 8,
+    "title": "Master Reference & Labs Map",
+    "part": "Part 7: ECM & FileNet",
+    "description": "One-page FileNet P8 troubleshooting table, Google Drive Libraries links, and a complete clickable curriculum map across all 34 Part 7 topics.",
+    "topicIds": [
       "topic-303"
     ]
   }

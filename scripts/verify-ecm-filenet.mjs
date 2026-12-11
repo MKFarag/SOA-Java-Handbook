@@ -4,7 +4,7 @@ import http from 'http';
 
 const PORT = 4179;
 const BASE_URL = `http://localhost:${PORT}`;
-const TOPIC_IDS = Array.from({ length: 32 }, (_, idx) => `topic-${272 + idx}`);
+const TOPIC_IDS = Array.from({ length: 34 }, (_, idx) => `topic-${272 + idx}`);
 const BANNED_ORANGE_COLORS = new Set([
   'rgb(234, 88, 12)',
   'rgb(249, 115, 22)',
@@ -117,7 +117,7 @@ async function auditAllTopicsMobile(page, failures) {
   await page.setViewportSize({ width: 360, height: 800 });
 
   for (const theme of ['light', 'dark']) {
-    console.log(`[verify-ecm] Auditing all 32 topics at 360px (${theme} mode)...`);
+    console.log(`[verify-ecm] Auditing all ${TOPIC_IDS.length} topics at 360px (${theme} mode)...`);
     await page.goto(`${BASE_URL}/#home`, { waitUntil: 'load' });
     await page.evaluate((t) => {
       localStorage.setItem('java_handbook_theme', t);
@@ -245,6 +245,11 @@ async function auditOgAndExplain(page, failures) {
       topicId: 'topic-302',
       ogExpected: ['DO_NOT_AUTO_UNIQUE', 'dayFolder.file'],
       improvedExpected: ['PayableAutoFilingHandler', 'ensureFolderPath', 'Africa/Cairo']
+    },
+    {
+      topicId: 'topic-305',
+      ogExpected: ['DO_NOT_AUTO_UNIQUE', 'Large and SME/'],
+      improvedExpected: ['CreditAdminAutoFilingHandler', 'facilityFolder', 'ensureFolderPath']
     }
   ];
 
@@ -337,7 +342,7 @@ async function auditOgAndExplain(page, failures) {
 async function auditLightbox(page, failures) {
   await page.setViewportSize({ width: 1280, height: 800 });
 
-  for (const topicId of ['topic-273', 'topic-291']) {
+  for (const topicId of ['topic-273', 'topic-291', 'topic-304']) {
     await page.goto(`${BASE_URL}/#${topicId}`, { waitUntil: 'load' });
     await page.waitForTimeout(350);
 
@@ -390,7 +395,8 @@ async function auditSearchModal(page, failures) {
     { q: 'EventActionHandler', expectAny: ['EventActionHandler', 'SerialNumberHandler', 'ClosureDateHandler'] },
     { q: 'Choice List', expectAny: ['Choice List', 'Controlled Metadata'] },
     { q: 'Jace.jar', expectAny: ['Libraries', 'Eclipse Setup'] },
-    { q: 'Payable', expectAny: ['Payable', 'BRD'] }
+    { q: 'Payable', expectAny: ['Payable', 'BRD'] },
+    { q: 'Credit Admin', expectAny: ['Credit Admin', 'TRN00001'] }
   ];
 
   for (const testCase of queries) {

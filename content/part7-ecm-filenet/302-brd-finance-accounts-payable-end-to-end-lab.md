@@ -5,7 +5,7 @@ topicNumber: 302
 title: 'BRD Project: Finance Payable End-to-End Lab'
 part: 'Part 7: ECM & FileNet'
 sectionNumber: 7
-sectionTitle: 'Enterprise Case Study: Finance Payable BRD'
+sectionTitle: 'Enterprise Case Studies: Banking BRDs'
 versionBadge: Enterprise BRD
 difficulty: Intermediate
 readingTime: 7 min read
@@ -179,4 +179,4 @@ Verify every BRD requirement against this live sign-off matrix before promoting 
 | **TC-07** | Inspect `PayableDocument` Audit History | Creation + property changes recorded with timestamp & user principal | [ ] |
 | **TC-08** | Confirm No Maker/Checker BPM or Custom Dashboard UI exists | Scope remains clean (`Indefinite Retention`, SMTP Event Bot alerts) | [ ] |
 
-Next, review every command, API call, and all 32 topics in one quick reference index at [ECM & FileNet Cheat Sheet & Labs Map →](#topic-303).
+Next, tackle a multi-business-line enterprise banking specification with 6 folder trees and 49 document types in [Credit Admin BRD: Multi-Business-Line FileNet Design →](#topic-304).
