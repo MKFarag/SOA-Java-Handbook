@@ -7,19 +7,19 @@ part: 'Part 7: ECM & FileNet'
 sectionNumber: 6
 sectionTitle: Hands-On FileNet P8 Labs (1–10)
 sectionDescription: >-
-  Follow streamlined, step-by-step FileNet P8 lab guides with annotated
-  screenshots, pitfall warnings, and verified Java / SearchSQL code.
+  Spec-first implementation blueprints for Labs 1–10 with copy-ready tables, Choice
+  List cards, compiler-checked code, and collapsible step-by-step screenshot guides.
 versionBadge: Lab 01
 difficulty: Beginner
-readingTime: 6 min read
+readingTime: 4 min read
 shortDescription: >-
-  Create NationalIDDocument in ACCE, attach 4 typed properties (CustomerName,
-  NationalIdNumber, DateOfBirth, ExpiryDate), upload/preview a PDF in ICN, and search it.
+  Build NationalIDDocument in ACCE with 4 typed metadata fields (CustomerName,
+  NationalIdNumber, DateOfBirth, ExpiryDate), then upload, preview, and search a PDF in ICN.
 prerequisites:
   - 'ACCE vs. ICN Environment Reference'
   - 'Property Templates & Property Definitions'
 object: NationalIDDocument
-action: Create Class & Upload
+action: Build & Upload Class
 commandName: Data Design > Classes > Document
 synonyms:
   - Lab 1 FileNet
@@ -30,84 +30,90 @@ synonyms:
 
 # Lab 1: Document Class, Properties & Upload
 
-**Goal:** Build a custom Document Class (`NationalIDDocument`) with four typed metadata properties (`CustomerName`, `NationalIdNumber`, `DateOfBirth`, `ExpiryDate`), attach them as Property Definitions, upload and preview a sample PDF in IBM Content Navigator, and locate the document using custom property search.
-
 > [!NOTE]
-> **Concepts covered before this lab:** Make sure you understand [Display vs. Symbolic Names](#topic-274) and [Property Templates vs. Definitions](#topic-276). If you are sharing a classroom sandbox Object Store, prefix your class/property Display and Symbolic names (for example, `S01_NationalIDDocument`).
+> **Requirement Brief:** Create a standalone Document Class (`NationalIDDocument`), define 4 metadata properties (`String` and `Date Time`), attach them to the class, upload and preview a sample PDF in ICN, and verify searching by `NationalIdNumber`.  
+> *Shared-lab tip: Add your personal prefix (e.g. `S05_`) before Display and Symbolic names.*
 
 ---
 
-## Step 1: Create `NationalIDDocument` Class in ACCE
+## 1. Property Templates (4)
 
-1. Open **ACCE** → expand your **Object Store** → **Data Design** → **Classes** → **Document**.
-2. Right-click **Document** → **New Class**.
+| # | Symbolic Name | Display Name | Data Type | Cardinality | Required | Used In |
+| :---: | :--- | :--- | :--- | :--- | :---: | :--- |
+| **1** | `CustomerName` | Customer Name | `String` | Single | — | `NationalIDDocument` |
+| **2** | `NationalIdNumber` | National ID Number | `String` | Single | — | `NationalIDDocument` |
+| **3** | `DateOfBirth` | Date of Birth | `Date Time` *(with space)* | Single | — | `NationalIDDocument` |
+| **4** | `ExpiryDate` | Expiry Date | `Date Time` *(with space)* | Single | — | `NationalIDDocument` |
+
+> [!WARNING]
+> **ACCE Autocomplete Quirk:** In Data Type, type `String` or `Date Time` (with a space — `DateTime` without a space fails) and **click the dropdown popup suggestion** rather than pressing `Tab`.
+
+---
+
+## 2. Document Class: `NationalIDDocument`
+
+- **Parent Class:** `Document` *(Base System Class)*
+- **Symbolic Name:** `NationalIDDocument` • **Display Name:** `National ID Document`
+
+| Property | Required | Notes |
+| :--- | :---: | :--- |
+| `CustomerName` | — | Direct property |
+| `NationalIdNumber` | — | Direct property (used in Step 3 Search test) |
+| `DateOfBirth` | — | Direct `Date Time` property |
+| `ExpiryDate` | — | Direct `Date Time` property |
+
+<details data-type="steps">
+<summary>Step-by-Step Guide &amp; Screenshots — ACCE Class &amp; Property Templates</summary>
+
+1. Open **ACCE** → expand **Object Store** → **Data Design** → **Classes** → right-click **Document** → **New Class**.
 
 ![ACCE New Class context menu under Document](/images/ecm/lab01-new-class-menu.webp)
 
-3. Set **Display Name** to `National ID Document` (Symbolic Name auto-fills cleanly as `NationalIDDocument` after pressing `Tab`), click **Next** through defaults, review the Summary page, and click **Finish**.
+2. Set **Display Name** to `National ID Document` (`Symbolic Name` auto-fills `NationalIDDocument`), click **Next** through defaults, and click **Finish**.
 
 ![New Document Class wizard inputs](/images/ecm/lab01-new-class-wizard.webp)
 
----
-
-## Step 2: Create 4 Property Templates & Attach Them
-
-Under **Data Design > Property Templates → New**, create four single-value Property Templates matching these exact Data Types:
-
-| Display Name | Symbolic Name | Data Type | Cardinality |
-| :--- | :--- | :--- | :--- |
-| `Customer Name` | `CustomerName` | `String` | Single |
-| `National ID Number` | `NationalIdNumber` | `String` | Single |
-| `Date of Birth` | `DateOfBirth` | `Date Time` | Single |
-| `Expiry Date` | `ExpiryDate` | `Date Time` | Single |
-
-> [!WARNING]
-> **Data Type Autocomplete Trap:** ACCE's Data Type box filters as you type (`String`, or **`Date Time` with a space** — typing `DateTime` without a space fails to match!). Typing the type name and pressing **`Tab`** without clicking the popup suggestion leaves the field invalid. Always **click the matching suggestion item directly**.
+3. Go to **Data Design > Property Templates → New** and create all 4 templates from Section 1 (click the suggestion in **Data Type** each time!).
 
 ![ACCE Property Template Data Type dropdown click requirement](/images/ecm/lab01-datatype-autocomplete.webp)
 
-Remember FileNet's two-step rule: **Property Templates do NOT appear on forms until attached as Property Definitions**:
-1. Open **Data Design > Classes > Document > `NationalIDDocument`**.
-2. Open the **`Property Definitions`** tab → click **Add**.
-3. Check all four templates (`CustomerName`, `NationalIdNumber`, `DateOfBirth`, `ExpiryDate`) → **OK** → **Save**.
+4. Open **`NationalIDDocument` → `Property Definitions` tab → Add** → check all 4 properties → **OK** → **Save**.
 
 ![Property Definitions tab showing all four custom fields attached](/images/ecm/lab01-property-definitions.webp)
 
+</details>
+
 ---
 
-## Step 3: Upload a Sample PDF & Verify Persistence in ICN
+## 3. ICN Upload, Preview & Search Acceptance Check
 
-1. Refresh **IBM Content Navigator (ICN)** so it picks up the newly saved schema.
-2. Open **Browse** → open your folder → click **Add Document**.
-3. Click **Choose Files** (`With Content`) to attach a real sample PDF file, switch Class to **`National ID Document`**, fill `Document Title`, `Customer Name`, `National ID Number`, `Date of Birth`, and `Expiry Date`, then click **Add**.
+| Check | Target Action in ICN | Expected Verified Result | Watch-Out |
+| :---: | :--- | :--- | :--- |
+| **1** | **Add Document** (`National ID Document`) + attach PDF + fill 4 fields | Saves cleanly (`0` errors) | Empty file throws `FNRAC1004E` |
+| **2** | Re-open **Properties** panel | All 4 saved values persist cleanly | Refresh ICN tab after ACCE schema edits |
+| **3** | Double-click / **Open** document | Inline PDF viewer renders content | — |
+| **4** | **Search → `National ID Document`** (`National ID Number Equals ...`) | Uploaded document returned | — |
+
+<details data-type="steps">
+<summary>Step-by-Step Guide &amp; Screenshots — ICN Upload, PDF Preview &amp; Search</summary>
+
+1. Refresh **ICN** → open **Browse** → target folder → click **Add Document**.
+2. Click **Choose Files** (`With Content`), pick a sample PDF, switch Class to **`National ID Document`**, fill metadata, and click **Add**.
 
 ![ICN Add Document modal showing National ID Document form fields](/images/ecm/lab01-icn-add-document.webp)
 
-> [!CAUTION]
-> **Avoid `FNRAC1004E`:** Attempting to save content-bearing uploads with no binary file attached triggers `FNRAC1004E`. Always attach a sample `.pdf` or `.txt` file.
-
-4. Re-open **Properties** on the uploaded document and verify all four saved values rendered properly.
+3. Right-click the document → **Properties** to confirm saved values persisted.
 
 ![ICN saved document properties confirming persisted values](/images/ecm/lab01-icn-properties-saved.webp)
 
----
-
-## Step 4: Preview the PDF & Verify Custom Property Search
-
-1. Double-click (or click **Open**) on your document to confirm ICN's inline PDF viewer renders the binary file cleanly alongside metadata:
+4. Double-click the document to verify inline PDF rendering.
 
 ![ICN inline PDF viewer rendering the uploaded National ID sample file](/images/ecm/lab01-pdf-preview.webp)
 
-2. Open **Search → New Search**, select **`National ID Document`**, add criterion `National ID Number Equals <your-test-value>`, and click **Search** to prove your custom field is immediately queryable:
+5. Open **Search → New Search** → select **`National ID Document`** → filter on `National ID Number` → **Search**.
 
 ![ICN custom property search locating the uploaded National ID Document](/images/ecm/lab01-icn-search.webp)
 
----
+</details>
 
-## Quick Verification Checklist
-
-- [ ] `NationalIDDocument` sits directly under `Document` in ACCE.
-- [ ] All 4 fields (`CustomerName`, `NationalIdNumber`, `DateOfBirth`, `ExpiryDate`) appear under **Property Definitions**.
-- [ ] PDF uploads cleanly (zero `FNRAC1004E`), previews inline, persists properties, and returns via custom search.
-
-Next, learn how parent-child inheritance eliminates duplicating shared properties in [Lab 2: Class Hierarchy, Inheritance & Choice Lists →](#topic-292).
+Next: [Lab 2: Class Hierarchy, Inheritance & Choice Lists →](#topic-292)

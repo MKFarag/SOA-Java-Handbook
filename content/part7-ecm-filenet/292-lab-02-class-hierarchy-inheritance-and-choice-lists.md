@@ -8,95 +8,128 @@ sectionNumber: 6
 sectionTitle: Hands-On FileNet P8 Labs (1–10)
 versionBadge: Lab 02
 difficulty: Beginner
-readingTime: 6 min read
+readingTime: 4 min read
 shortDescription: >-
-  Build FinanceDocument -> VendorInvoice with 6 Property Templates, verify Is Inherited = True,
-  post-assign an Invoice Status Choice List, upload INV-2026-001, and search it.
+  Implement FinanceDocument -> VendorInvoice inheritance (6 Property Templates),
+  post-assign an Invoice Status Choice List, and verify upload & search in ICN.
 prerequisites:
   - 'Lab 1: Document Class, Properties & Upload'
   - 'Object Stores & Document Classes'
   - 'Choice Lists & Controlled Metadata'
 object: Parent & Child Classes
-action: Inherit & Constrain
+action: Build Inheritance & Choice List
 commandName: More > Assign choice list
 synonyms:
   - Lab 2 FileNet
-  - FinanceDocument subclass
+  - FinanceDocument
   - VendorInvoice
-  - Date Time space ACCE
-  - Assign choice list
+  - InvoiceStatusChoices
   - Is Inherited True
 ---
 
 # Lab 2: Class Hierarchy, Inheritance & Choice Lists
 
-**Goal:** Build a parent class **`FinanceDocument`** with shared metadata (`DocumentReference`, `DepartmentName`), subclass **`VendorInvoice`** beneath it with invoice-specific properties (`VendorName`, `InvoiceNumber`, `InvoiceDate`, `InvoiceStatus`), confirm **`Is Inherited = True`** on child properties, attach a 4-option Choice List **after** the property already exists, then upload and search a real invoice in ICN.
+> [!NOTE]
+> **Requirement Brief:** Create parent class **`FinanceDocument`** with 2 shared properties and child subclass **`VendorInvoice`** with 4 invoice properties. Create **`InvoiceStatus`** as a plain `String` first, then attach **`InvoiceStatusChoices`** after property creation via **`More > Assign choice list`**.  
+> *Shared-lab tip: Add your personal prefix (e.g. `S05_`) before Display and Symbolic names.*
 
 ---
 
-## Step 1: Build the Parent → Subclass Hierarchy
+## 1. Property Templates (6)
 
-1. Under **Data Design > Classes > Document**, right-click **`Document`** → **New Class**: create **`Finance Document`** (`FinanceDocument`).
-2. Right-click **`FinanceDocument`** *(NOT `Document`!)* → **New Class**: create child class **`Vendor Invoice`** (`VendorInvoice`).
+| # | Symbolic Name | Display Name | Data Type | Attached Class | Choice List at Template Creation |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| **1** | `DocumentReference` | Document Reference | `String` | `FinanceDocument` *(Parent)* | — |
+| **2** | `DepartmentName` | Department Name | `String` | `FinanceDocument` *(Parent)* | — |
+| **3** | `VendorName` | Vendor Name | `String` | `VendorInvoice` *(Child)* | — |
+| **4** | `InvoiceNumber` | Invoice Number | `String` | `VendorInvoice` *(Child)* | — |
+| **5** | `InvoiceDate` | Invoice Date | `Date Time` | `VendorInvoice` *(Child)* | — |
+| **6** | `InvoiceStatus` | Invoice Status | `String` | `VendorInvoice` *(Child)* | *(None yet — assigned post-creation in Step 3!)* |
+
+---
+
+## 2. Class Hierarchy (`Document -> FinanceDocument -> VendorInvoice`)
+
+### Parent Class: `FinanceDocument` *(Parent = `Document`)*
+
+| Property | Required | Choice List |
+| :--- | :---: | :--- |
+| `DocumentReference` | — | — |
+| `DepartmentName` | — | — |
+
+### Subclass: `VendorInvoice` *(Parent = `FinanceDocument`)*
+
+| Property | Required | Choice List *(Assigned via `More` Tab)* | Source |
+| :--- | :---: | :--- | :--- |
+| `DocumentReference (inherited)` | — | — | Inherited (`Is Inherited = True`) |
+| `DepartmentName (inherited)` | — | — | Inherited (`Is Inherited = True`) |
+| `VendorName` | — | — | Direct |
+| `InvoiceNumber` | — | — | Direct |
+| `InvoiceDate` | — | — | Direct (`Date Time`) |
+| `InvoiceStatus` | — | `InvoiceStatusChoices` | Direct |
+
+<details data-type="steps">
+<summary>Step-by-Step Guide &amp; Screenshots — Parent/Child Classes &amp; Inheritance Check</summary>
+
+1. In ACCE **Data Design > Classes**, right-click **`Document`** → **New Class** → create **`Finance Document`** (`FinanceDocument`).
+2. Right-click **`FinanceDocument`** *(NOT `Document`)* → **New Class** → create **`Vendor Invoice`** (`VendorInvoice`).
 
 ![Class tree displaying parent FinanceDocument and child VendorInvoice beneath Document](/images/ecm/lab02-class-hierarchy.webp)
 
----
-
-## Step 2: Create 6 Property Templates & Verify Inheritance
-
-Under **Data Design > Property Templates**, create all **six** templates below *(leave Choice List unset on every template right now so Step 3 teaches post-creation assignment!)*:
-
-| Display Name | Symbolic Name | Data Type | Attach To Class |
-| :--- | :--- | :--- | :--- |
-| `Document Reference` | `DocumentReference` | `String` | **`FinanceDocument`** *(Parent)* |
-| `Department Name` | `DepartmentName` | `String` | **`FinanceDocument`** *(Parent)* |
-| `Vendor Name` | `VendorName` | `String` | **`VendorInvoice`** *(Child)* |
-| `Invoice Number` | `InvoiceNumber` | `String` | **`VendorInvoice`** *(Child)* |
-| `Invoice Date` | `InvoiceDate` | `Date Time` | **`VendorInvoice`** *(Child)* |
-| `Invoice Status` | `InvoiceStatus` | `String` | **`VendorInvoice`** *(Child)* |
-
-> [!WARNING]
-> **ACCE DateTime Space Quirk:** Typing `DateTime` without a space shows **no match** in ACCE Data Type autocomplete! Always type **`Date Time`** (with a space) for `InvoiceDate` and click the suggestion.
-
-1. Open **`FinanceDocument > Property Definitions` → Add** → add `DocumentReference` & `DepartmentName` → **Save**.
-2. Open **`VendorInvoice > Property Definitions` → Add** → add `VendorName`, `InvoiceNumber`, `InvoiceDate`, `InvoiceStatus` → **Save**.
-3. Check **`Display inherited not including system properties`** on **`VendorInvoice > Property Definitions`**: confirm `DocumentReference` and `DepartmentName` appear with **`Is Inherited = True`** while the four invoice fields show as direct!
+3. Create all 6 Property Templates from Section 1 (`InvoiceDate` uses **`Date Time`** with a space; leave Choice List unset on `InvoiceStatus`).
+4. Attach `DocumentReference` and `DepartmentName` to **`FinanceDocument`**; attach `VendorName`, `InvoiceNumber`, `InvoiceDate`, and `InvoiceStatus` to **`VendorInvoice`**.
+5. On **`VendorInvoice > Property Definitions`**, tick **`Display inherited not including system properties`** to confirm the 2 parent fields show **`Is Inherited = True`**.
 
 ![Inherited properties marked Is Inherited = True on child VendorInvoice class](/images/ecm/lab02-inherited-properties.webp)
 
+</details>
+
 ---
 
-## Step 3: Create Choice List & Post-Assign It to `InvoiceStatus`
+## 3. Choice List (1) — Post-Assigned
 
-1. Go to **Data Design > Choice Lists** → **New Choice List** (`InvoiceStatusChoices`, `String`).
-2. Add the **four** status items cleanly:
-   - `Pending` → `Pending`
-   - `Under Review` → `Under Review`
-   - `Approved` → `Approved`
-   - `Rejected` → `Rejected`
-3. Save the Choice List.
+```choicelist
+# InvoiceStatusChoices (String — Display Name & Value)
+Pending
+Under Review
+Approved
+Rejected
+```
+
+<details data-type="steps">
+<summary>Step-by-Step Guide &amp; Screenshots — Create &amp; Post-Assign Choice List</summary>
+
+1. Go to **Data Design > Choice Lists → New Choice List** → name `InvoiceStatusChoices` (`String`) and add all 4 items above → **Save**.
 
 ![Choice List items showing Pending, Under Review, Approved, and Rejected](/images/ecm/lab02-choice-list-items.webp)
 
-4. Assign it to the *already-existing* property on **`VendorInvoice`** without deleting or recreating the property:
-   - Open **`VendorInvoice > Property Definitions` → click `InvoiceStatus` → `More` tab → `Assign choice list`** → select `InvoiceStatusChoices` → **Save** on the Property Definition and **Save** on the Class!
+2. Open **`VendorInvoice > Property Definitions` → click `InvoiceStatus` → `More` tab → `Assign choice list`** → pick `InvoiceStatusChoices` → **Save** on the definition and class.
 
 ![Assigning a Choice List from the Property Definition More tab](/images/ecm/lab02-assign-choice-list.webp)
 
+</details>
+
 ---
 
-## Step 4: Upload, Preview & Search `INV-2026-001` in ICN
+## 4. Upload & Search Verification (`INV-2026-001`)
 
-1. Upload a sample invoice PDF under class **`Vendor Invoice`** with **`Invoice Number = INV-2026-001`** and pick **`Pending`** from the new **`Invoice Status`** dropdown.
-2. Open **ICN Search → New Search**, select **`Vendor Invoice`**, filter `Invoice Number Equals INV-2026-001` and pick **`Pending`** from the dropdown:
+- Upload a sample PDF under **`Vendor Invoice`**: `InvoiceNumber = INV-2026-001`, `InvoiceStatus = Pending`.
+- Verify search dropdown shows 4 Choice List options, inline PDF renders, and reopening **Properties** confirms the saved Choice List value.
+
+<details data-type="steps">
+<summary>Step-by-Step Guide &amp; Screenshots — Verify Invoice Upload, PDF Preview &amp; Search</summary>
+
+1. Refresh ICN → **Add Document** → pick **`Vendor Invoice`**, fill `INV-2026-001`, pick `Pending` by **clicking** the Choice List dropdown, and click **Add**.
+2. Open **ICN Search** → select **`Vendor Invoice`**, filter `InvoiceNumber Equals INV-2026-001` & `InvoiceStatus Equals Pending`, and run Search.
 
 ![ICN search dropdown populated by assigned Choice List](/images/ecm/lab02-icn-search-dropdown.webp)
 
-3. Run search and open the invoice to verify the inline PDF renders and saved properties confirm the exact four Choice List dropdown options:
+3. Double-click result to confirm inline PDF rendering, then open **Properties** and click **Invoice Status** to verify the dropdown options persist.
 
 ![Sample invoice PDF rendering in ICN inline viewer](/images/ecm/lab02-invoice-pdf-preview.webp)
 
 ![Saved document properties confirming Choice List persistence in ICN](/images/ecm/lab02-icn-saved-dropdown.webp)
 
-Next, restrict who can view vs. modify uploaded documents in [Lab 3: Document-Level Security →](#topic-293).
+</details>
+
+Next: [Lab 3: Document-Level Security (Viewer vs. Editor) →](#topic-293)

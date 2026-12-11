@@ -1278,3 +1278,56 @@
     padding-left: 0;
   }
 }
+
+/* Spec Blueprint Choice List Cards & Collapsible Step Drawers */
+.steps-drawer {
+  margin: 0.75rem 0 1.25rem;
+  border: 1px solid rgba(20, 184, 166, 0.25);
+  border-radius: 0.75rem;
+  background-color: rgba(248, 250, 252, 0.7);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+.dark .steps-drawer {
+  border-color: rgba(45, 212, 191, 0.22);
+  background-color: rgba(24, 24, 27, 0.65);
+}
+.steps-drawer[open] {
+  border-color: rgba(13, 148, 136, 0.45);
+}
+.steps-drawer-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.95rem;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  background-color: rgba(241, 245, 249, 0.85);
+}
+.dark .steps-drawer-summary {
+  background-color: rgba(39, 39, 42, 0.7);
+}
+.steps-drawer-summary::-webkit-details-marker {
+  display: none;
+}
+.steps-drawer-summary:hover {
+  background-color: rgba(226, 232, 240, 0.9);
+}
+.dark .steps-drawer-summary:hover {
+  background-color: rgba(50, 50, 56, 0.85);
+}
+.steps-drawer-body {
+  padding: 0.9rem 1rem 1rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+.dark .steps-drawer-body {
+  border-top-color: rgba(63, 63, 70, 0.55);
+}
+.steps-drawer-body > :first-child {
+  margin-top: 0;
+}
+.steps-drawer-body > :last-child {
+  margin-bottom: 0;
+}

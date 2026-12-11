@@ -111,4 +111,4 @@ public class FileNetApiCookbook {
 | Read `List` property | `StringList list = props.getStringListValue("Tags");` |
 | Check missing object | Catch `EngineRuntimeException` where `ex.getExceptionCode() == ExceptionCode.E_OBJECT_NOT_FOUND` |
 
-See folder auto-creation + document filing working inside a full BRD handler in [BRD End-to-End Implementation Lab →](#topic-302). Next, wrap up automation concepts in [Audit Events & Workflow Overview →](#topic-290).
+See folder auto-creation + document filing working inside full banking handlers in [BRD 1: Finance Accounts Payable →](#topic-301) and [BRD 2: Credit Admin →](#topic-302). Next, wrap up automation concepts in [Audit Events & Workflow Overview →](#topic-290).

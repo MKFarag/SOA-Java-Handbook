@@ -8,10 +8,10 @@ sectionNumber: 6
 sectionTitle: Hands-On FileNet P8 Labs (1–10)
 versionBadge: Lab 06
 difficulty: Beginner
-readingTime: 5 min read
+readingTime: 4 min read
 shortDescription: >-
-  Build a reusable ICN Search Template on NationalIDDocument with Supported
-  Operators, Required (*) validation, Results Display columns, and Recent Searches rerun.
+  Spec blueprint for saving an ICN Search Template on NationalIDDocument with
+  Required (*) validation, Like operators, Results Display columns, and Recent Searches reuse.
 prerequisites:
   - 'Lab 5: Bulk Security Remediation (Find & Fix)'
   - 'ICN Search Templates & Multi-Class Search'
@@ -28,59 +28,77 @@ synonyms:
 
 # Lab 6: Reusable ICN Search Templates
 
-**Goal:** Build and save a reusable **ICN Search Template** targeting **`NationalIDDocument`** (from Lab 1) with custom metadata criteria (`NationalIdNumber`, `CustomerName`), explore all supported text operators, configure custom **`Results Display`** columns, mark **`NationalIdNumber` Required (`*`)**, save the search, then reopen it from **Recent Searches** and re-run with updated values.
+> [!NOTE]
+> **Requirement Brief:** Build and save a reusable **ICN Search Template** targeting **`NationalIDDocument`** (Lab 1), configure `NationalIdNumber` as **Required (`*`)** plus `CustomerName Like`, customize `Results Display` columns, save the search, then reopen it from **Recent Searches** and re-run with updated values.
 
 ---
 
-## Step 1: Select Target Class (`NationalIDDocument`)
+## 1. Search Template Specification (`NationalIDDocument`)
 
-1. Open **IBM Content Navigator → Search → New Search**.
-2. Click **`Entire Repository`** under `Search in`, navigate the class tree, and select **`National ID Document` (`NationalIDDocument`)**.
+| Setting | Target Value |
+| :--- | :--- |
+| **Target Class** | `National ID Document` (`NationalIDDocument`) |
+| **Match Mode** | `Match all` (`AND`) |
+| **Template Name** | `NationalID Search Template` *(add your lab prefix if sharing)* |
+| **Results Display Columns** | Standard columns + `National ID Number`, `Customer Name` *(filter via `Name contains`)* |
+
+### Search Criteria & Property Modes
+
+| # | Property | Operator | Sample Test Value | `Property is` Mode | Behavior at Runtime |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| **1** | `NationalIdNumber` | `Equals` | `TEST-NID-QA-001` | **`Required`** *(Red `*`)* | Blocks empty submission cleanly |
+| **2** | `CustomerName` | `Like` | `%Test%` → `%NTI Test%` | `Editable` | Allows swapping wildcard text on re-runs |
+
+<details data-type="steps">
+<summary>Step-by-Step Guide &amp; Screenshots — Search Criteria, Operators &amp; Results Display</summary>
+
+1. Open **ICN → Search → New Search** → click **`Entire Repository`** → select **`National ID Document`** (`NationalIDDocument`).
 
 ![ICN class tree selector picking NationalIDDocument for reusable search](/images/ecm/lab06-class-tree-selector.webp)
 
----
-
-## Step 2: Configure Custom Properties, Operators & `Property Options`
-
-1. In the criteria row property dropdown, filter and select **`National ID Number`** (`Equals` → `TEST-NID-QA-001`), then click **Add Property** and add **`Customer Name`** (`Like` → `%Test%`).
+2. Add **`National ID Number`** (`Equals`) and **`Customer Name`** (`Like`), and inspect the supported operators menu (`Starts With`, `Ends With`, `Like`, `Not Like`, `Equals`, `Not Equal`, etc.).
 
 ![Adding custom property criteria in ICN Search builder](/images/ecm/lab06-property-filter.webp)
 
-2. Open the **operator dropdown** to inspect supported text operators (`Starts With`, `Ends With`, `Like`, `Not Like`, `Equals`, `Not Equal`, `Less Than`, `Greater Than`, `Include Any`, etc.), alongside `Match all` / `Match any`:
-
 ![Full supported operator menu in IBM Content Navigator Search](/images/ecm/lab06-supported-operators.webp)
 
-3. Click **Property Options** on `National ID Number` → set `Property is` to **`Required`** (notice **`Editable`**, **`Required`**, **`Read only`**, and **`Hidden`** modes — Required adds a red **`*`**):
+3. On `National ID Number`, click **Property Options → `Property is` → `Required`** (vs `Editable`, `Read only`, `Hidden`).
 
 ![Property Options popup offering Editable, Required, Read only, and Hidden](/images/ecm/lab06-property-options-modes.webp)
 
----
-
-## Step 3: Filter `Results Display` Columns & Save Search Template
-
-1. Click **`Results Display`**, type a filter prefix into **`Name contains`** on the left (`Available properties`) to narrow down your custom fields fast, move desired columns to **Selected**, and click **OK**.
+4. Open **`Results Display`**, type in **`Name contains`** to filter custom fields quickly, move desired columns to **Selected**, run Search, then click **Save**.
 
 ![Results Display modal selecting visible result table columns](/images/ecm/lab06-results-display-columns.webp)
 
-2. Click **Search** to confirm the matching document returns cleanly, then click **Save** (`Name` + optional Description) to store the template:
-
 ![Save Search dialog storing reusable ICN Search Template](/images/ecm/lab06-save-search-dialog.webp)
+
+</details>
 
 ---
 
-## Step 4: Reopen from `Recent Searches`, Test Required Validation & Re-Run
+## 2. Verification & Reuse Matrix
 
-1. Close the search tab and confirm your template appears under **Recent Searches** (double-click to launch):
+| Check | User Action | Expected Result |
+| :---: | :--- | :--- |
+| **1** | Close tab → double-click template under **Recent Searches** | Reopens with saved class, columns, and red `*` intact |
+| **2** | Clear `NationalIdNumber` (`*`) → click **Search** | Blocked immediately by client validation |
+| **3** | Enter `TEST-NID-QA-001` + update `CustomerName` to `%NTI Test%` | Template re-executes cleanly without editing schema |
+
+<details data-type="steps">
+<summary>Step-by-Step Guide &amp; Screenshots — Recent Searches, Required Validation &amp; Re-Run</summary>
+
+1. Close the search tab and reopen your saved template under **Recent Searches**.
 
 ![Saved template listed under Recent Searches in Navigator](/images/ecm/lab06-recent-searches.webp)
 
-2. Clear `National ID Number` (`*`) and try clicking **Search** — ICN stops submission with a Required validation prompt:
+2. Leave `National ID Number` empty and click **Search** to confirm Required validation triggers.
 
 ![Red asterisk Required validation blocking incomplete search submission](/images/ecm/lab06-required-validation.webp)
 
-3. Re-enter `TEST-NID-QA-001`, change `Customer Name` to `%NTI Test%`, and click **Search** again to verify the saved template is genuinely reusable with different inputs:
+3. Fill `TEST-NID-QA-001` + change `Customer Name` to `%NTI Test%` and re-run Search.
 
 ![Template re-executed with modified Customer Name criterion returning matching result](/images/ecm/lab06-rerun-results.webp)
 
-Next, extend search templates across two independent document classes at once in [Lab 7: Multi-Class Search in Navigator →](#topic-297).
+</details>
+
+Next: [Lab 7: Multi-Class Search in Navigator →](#topic-297)

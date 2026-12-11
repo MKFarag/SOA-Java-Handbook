@@ -83,7 +83,9 @@ export const MERGED_ACE_TOPIC_MAP: Record<string, string> = {
   'topic-211': 'topic-210',
   'topic-212': 'topic-210',
   'topic-194': 'topic-193',
-  'topic-213': 'topic-173'
+  'topic-213': 'topic-173',
+  'topic-304': 'topic-302',
+  'topic-305': 'topic-302'
 };
 
 export function remapTopicIds(ids: string[]): string[] {
@@ -268,7 +270,15 @@ export const LEGACY_TOPIC_ALIASES: Record<string, string> = {
   'mqsireadlog-and-mqsiformatlog': 'topic-193',
   'mq-errors-log-var-mqm': 'topic-173',
   'ace-rest-api-project': 'topic-254',
-  'restrequest-node': 'topic-254'
+  'restrequest-node': 'topic-254',
+
+  // Consolidated ECM & FileNet BRD topics
+  'topic-304': 'topic-302',
+  'topic-305': 'topic-302',
+  'translating-a-brd-to-filenet-design': 'topic-301',
+  'brd-finance-accounts-payable-end-to-end-lab': 'topic-301',
+  'credit-admin-brd-architecture-design': 'topic-302',
+  'brd-credit-admin-end-to-end-lab': 'topic-302'
 };
 
 /**

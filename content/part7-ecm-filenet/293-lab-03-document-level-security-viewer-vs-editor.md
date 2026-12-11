@@ -10,8 +10,8 @@ versionBadge: Lab 03
 difficulty: Intermediate
 readingTime: 4 min read
 shortDescription: >-
-  Grant Viewer read-only access and Custom Editor versioning rights on an isolated
-  document in two separate ACL passes, then verify every allowed/blocked UI action live.
+  Configure two separate Direct ACL grants on a target document: Viewer (View content)
+  vs. Custom Editor (6 edit/version rights, no Delete or Modify Permissions) and test live.
 prerequisites:
   - 'Lab 2: Class Hierarchy, Inheritance & Choice Lists'
   - 'Document Permissions & #CREATOR-OWNER'
@@ -27,63 +27,46 @@ synonyms:
 
 # Lab 3: Document-Level Security (Viewer vs. Editor)
 
-**Goal:** Restrict direct ACL permissions on an isolated `VendorInvoice` test document so a **Viewer** user can only open/download the file, while an **Editor** user can edit metadata and check in minor/major versions — **without** permission to delete documents or edit ACLs.
+> [!NOTE]
+> **Requirement Brief:** Restrict direct ACL permissions on one isolated test document (`VendorInvoice`) so a **Viewer** can only read/download it, while a **Custom Editor** can edit metadata and create minor/major versions — **without** permission to delete the document or edit its ACLs.
 
 ---
 
-## Step 1: Isolate Test Document & Audit Inherited Security
+## 1. Document ACL Target Specification (Two Separate Passes)
 
-1. Create an isolated test document inside `VendorInvoice` and open its **`Security`** tab in ACCE.
-2. Inspect existing entries carefully:
-   - Keep your Object Store **Admin group** (`P8Admins` or equivalent) intact so administrative access is never lost.
-   - Verify whether broad inherited grants (such as `#AUTHENTICATED-USERS`) need removal so Viewer/Editor roles are genuinely tested.
+| Pass | Target Principal | Permission Level | Rights Enabled | Explicitly Blocked |
+| :---: | :--- | :--- | :--- | :--- |
+| **Keep** | Object Store Admins (`P8Admins`) | `Full Control` | All administrative rights | Never lock admins out! |
+| **1** | **Viewer** user/group | **`View content`** *(Default)* | View properties + View content | Edit, Version, Delete, Modify ACL |
+| **2** | **Editor** user/group | **`Custom`** *(6 rights only)* | `View all properties`, `Modify all properties`, `View content`, `Minor versioning`, `Major versioning`, `Read permissions` | **`Delete`**, **`Modify permissions`**, **`Modify owner`** |
+
+> [!IMPORTANT]
+> **Separate `Add Permissions` Calls:** ACCE applies checked rights uniformly to every principal checked in that dialog — never select Viewer and Editor in the same call.
+
+<details data-type="steps">
+<summary>Step-by-Step Guide &amp; Screenshots — Applying Two-Pass Document Security in ACCE</summary>
+
+1. Open the isolated test `VendorInvoice` document in **ACCE → `Security` tab**. Keep Admin entries intact; remove broad inherited test entries if verifying isolated denial.
 
 ![Document Security tab showing existing principals and permission sources](/images/ecm/lab03-document-security-acl.webp)
 
----
-
-## Step 2: Add Viewer (Read-Only) in Pass #1
-
-> [!IMPORTANT]
-> **One Profile Per Call:** In ACCE's **Add Permissions** popup, every checked right applies to **all currently selected principals**. Always configure Viewer and Editor in **two separate Add Permissions calls**!
-
-1. Click **Add Permissions** → select your **Viewer** user or group *(e.g. a dedicated test reviewer/viewer account)*.
-2. Set Permission Level to **`View content`** *(Default)*.
-3. Click **OK** → **Save**.
-
----
-
-## Step 3: Add Controlled Editor (`Custom`) in Pass #2
-
-1. Click **Add Permissions** a second time → select your **Editor** user or group.
-2. Switch Permission Level to **`Custom`** and check **ONLY** these 6 operational rights:
-   - [x] **View all properties**
-   - [x] **Modify all properties**
-   - [x] **View content**
-   - [x] **Minor versioning**
-   - [x] **Major versioning**
-   - [x] **Read permissions**
-3. Leave these 3 governance rights **UNCHECKED**:
-   - [ ] **Delete**
-   - [ ] **Modify permissions**
-   - [ ] **Modify owner**
+2. **Pass #1 (Viewer):** Click **Add Permissions** → select Viewer principal → keep Level = **`View content`** → **OK** → **Save**.
+3. **Pass #2 (Custom Editor):** Click **Add Permissions** → select Editor principal → set Level = **`Custom`** → check ONLY the **6 rights** in Section 1 (leave **`Delete`**, **`Modify permissions`**, **`Modify owner`** unchecked) → **OK** → **Save**.
 
 ![Custom permission checkboxes for controlled Editor without Delete or Modify Permissions](/images/ecm/lab03-editor-custom-rights.webp)
 
-4. Click **OK** → **Save**.
+</details>
 
 ---
 
-## Step 4: Live Verification Matrix (Viewer vs. Editor in ICN)
+## 2. Live Verification Acceptance Matrix (ICN Sign-In Test)
 
-Sign in separately with both non-admin test accounts in **IBM Content Navigator** and verify every row cleanly:
+| UI Action in ICN | Expected as **Viewer** | Expected as **Custom Editor** |
+| :--- | :---: | :---: |
+| Open / Download PDF | **Allowed** | **Allowed** |
+| Edit & Save Properties | **Blocked** | **Allowed** |
+| Check Out → Check In (Minor / Major) | **Blocked** | **Allowed** (`0.2` / `2.0`) |
+| Edit Security ACLs | **Blocked** | **Blocked** |
+| Delete Document | **Blocked** | **Blocked** |
 
-| UI Action Attempted in ICN | Expected Result as **Viewer** | Expected Result as **Custom Editor** |
-| :--- | :--- | :--- |
-| **Open / Download PDF** | Allowed | Allowed |
-| **Edit & Save Metadata Properties** | **Blocked / Disabled** | **Allowed** (`VendorName` saves) |
-| **Check Out → Check In (Minor / Major)** | **Blocked / Disabled** | **Allowed** (creates `0.2` / `2.0`) |
-| **Modify Security Tab (ACLs)** | **Blocked** | **Blocked** (`Modify permissions` unchecked) |
-| **Delete Document** | **Blocked** | **Blocked** (`Delete` unchecked) |
-
-Next, query across your invoice test dataset in ICN Search and ACCE SQL View in [Lab 4: Simple Search & ACCE SearchSQL →](#topic-294).
+Next: [Lab 4: Simple Search & ACCE SearchSQL →](#topic-294)

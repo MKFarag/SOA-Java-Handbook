@@ -367,6 +367,68 @@ export const TopicView: React.FC<TopicViewProps> = ({
       const langClass = Array.from(codeEl?.classList || []).find(c => c.startsWith('language-'));
       const langName = langClass ? langClass.replace('language-', '') : 'java';
 
+      if (langName.toLowerCase() === 'choicelist') {
+        const rawLines = initialCodeText.split(/\r?\n/);
+        let listTitle = 'Choice List';
+        let startIdx = 0;
+        if (rawLines.length > 0 && rawLines[0].trim().startsWith('# ')) {
+          listTitle = rawLines[0].trim().slice(2).trim() || 'Choice List';
+          startIdx = 1;
+        }
+        const values = rawLines.slice(startIdx).map(l => l.trim()).filter(Boolean);
+        if (values.length === 0) return;
+
+        const card = document.createElement('div');
+        card.setAttribute('data-choicelist-card', 'true');
+        card.className = 'choicelist-card my-3 sm:my-4 rounded-xl overflow-hidden border border-zinc-200 dark:border-[#2e2e34] bg-white dark:bg-[#191b1f] shadow-xs text-left';
+
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between gap-2 px-3.5 py-2 bg-zinc-50 dark:bg-[#23252a] border-b border-zinc-200/80 dark:border-[#2e2e34] select-none';
+
+        const titleEl = document.createElement('span');
+        titleEl.className = 'font-mono text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate';
+        titleEl.textContent = listTitle;
+
+        const rightWrap = document.createElement('div');
+        rightWrap.className = 'flex items-center gap-2 shrink-0';
+
+        const countPill = document.createElement('span');
+        countPill.className = 'px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/25';
+        countPill.textContent = `${values.length} ${values.length === 1 ? 'item' : 'items'}`;
+
+        const copyListBtn = document.createElement('button');
+        copyListBtn.type = 'button';
+        copyListBtn.className = 'copy-btn flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium rounded-md text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white bg-white dark:bg-[#2d2d30] hover:bg-zinc-100 dark:hover:bg-[#3e3e42] border border-zinc-200 dark:border-[#3f3f46] transition-all cursor-pointer';
+        const defaultCopyHtml = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> <span>Copy</span>';
+        copyListBtn.innerHTML = defaultCopyHtml;
+        copyListBtn.onclick = () => {
+          navigator.clipboard.writeText(values.join('\n'));
+          copyListBtn.innerHTML = '<svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> <span class="text-emerald-600 dark:text-emerald-400 font-semibold">Copied!</span>';
+          setTimeout(() => {
+            copyListBtn.innerHTML = defaultCopyHtml;
+          }, 1800);
+        };
+
+        rightWrap.appendChild(countPill);
+        rightWrap.appendChild(copyListBtn);
+        header.appendChild(titleEl);
+        header.appendChild(rightWrap);
+
+        const body = document.createElement('div');
+        body.className = 'px-3.5 py-2.5 font-mono text-xs text-zinc-800 dark:text-zinc-200 leading-relaxed space-y-0.5';
+        values.forEach((v) => {
+          const lineDiv = document.createElement('div');
+          lineDiv.className = 'break-words';
+          lineDiv.textContent = v;
+          body.appendChild(lineDiv);
+        });
+
+        card.appendChild(header);
+        card.appendChild(body);
+        preEl.replaceWith(card);
+        return;
+      }
+
       const codeContainer = document.createElement('div');
       codeContainer.className = 'standalone-code-container code-scrollable my-4 sm:my-6 rounded-xl overflow-hidden border border-zinc-200/80 dark:border-[#2e2e34] bg-[#1e1e1e] shadow-lg text-left';
 
@@ -755,6 +817,100 @@ export const TopicView: React.FC<TopicViewProps> = ({
       updateSummary();
       detailsEl.addEventListener('toggle', updateSummary);
     });
+
+    // 3b. Enhance collapsible per-section Step-by-Step Walkthrough & Screenshots drawers
+    const stepsDetails = Array.from(container.querySelectorAll('details[data-type="steps"]')) as HTMLDetailsElement[];
+    if (stepsDetails.length > 0 && !container.querySelector('[data-steps-toolbar="true"]')) {
+      const toolbar = document.createElement('div');
+      toolbar.setAttribute('data-steps-toolbar', 'true');
+      toolbar.className = 'steps-toolbar my-4 px-3.5 py-2.5 rounded-xl bg-teal-500/8 dark:bg-teal-500/10 border border-teal-500/25 flex flex-wrap items-center justify-between gap-2.5';
+
+      const infoWrap = document.createElement('div');
+      infoWrap.className = 'flex items-center gap-2 min-w-0';
+      infoWrap.innerHTML = `
+        <svg class="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+        <span class="text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-100">Spec Blueprint</span>
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/25 shrink-0">${stepsDetails.length} step ${stepsDetails.length === 1 ? 'guide' : 'guides'}</span>
+      `;
+
+      const toggleAllBtn = document.createElement('button');
+      toggleAllBtn.type = 'button';
+      toggleAllBtn.setAttribute('data-steps-toggle-all', 'true');
+      toggleAllBtn.setAttribute('aria-expanded', 'false');
+      toggleAllBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-900 hover:bg-teal-50 dark:hover:bg-teal-950/40 text-teal-700 dark:text-teal-300 border border-teal-500/30 transition-all cursor-pointer shrink-0';
+
+      const syncToggleAllLabel = () => {
+        const allOpen = stepsDetails.every(d => d.open);
+        toggleAllBtn.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
+        toggleAllBtn.textContent = allOpen ? 'Collapse All Steps' : 'Expand All Steps';
+      };
+
+      stepsDetails.forEach((detailsEl) => {
+        detailsEl.open = false;
+        detailsEl.setAttribute('data-steps-drawer', 'true');
+        detailsEl.classList.add('steps-drawer');
+
+        const summary = detailsEl.querySelector(':scope > summary') as HTMLElement | null;
+        if (!summary) return;
+
+        let bodyDiv = detailsEl.querySelector(':scope > .steps-drawer-body') as HTMLDivElement | null;
+        if (!bodyDiv) {
+          bodyDiv = document.createElement('div');
+          bodyDiv.className = 'steps-drawer-body';
+          const childrenToMove = Array.from(detailsEl.childNodes).filter(node => node !== summary);
+          childrenToMove.forEach(node => bodyDiv!.appendChild(node));
+          detailsEl.appendChild(bodyDiv);
+        }
+
+        const rawTitle = (summary.getAttribute('data-steps-title') || summary.textContent || 'Step-by-Step Guide & Screenshots').trim();
+        summary.setAttribute('data-steps-title', rawTitle);
+        summary.className = 'steps-drawer-summary';
+
+        const imgCount = bodyDiv.querySelectorAll('img').length;
+        const imgBadgeHtml = imgCount > 0
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-medium bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20 shrink-0">${imgCount} ${imgCount === 1 ? 'screenshot' : 'screenshots'}</span>`
+          : '';
+
+        const updateDrawerSummary = () => {
+          const isOpen = detailsEl.open;
+          summary.innerHTML = `
+            <span class="flex items-center gap-2 min-w-0 flex-1">
+              <svg class="steps-chevron w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-90' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              <span class="text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-100 truncate">${rawTitle}</span>
+            </span>
+            <span class="flex items-center gap-2 shrink-0">
+              ${imgBadgeHtml}
+              <span class="text-[11px] font-medium text-teal-700 dark:text-teal-300">${isOpen ? 'Hide' : 'Show'}</span>
+            </span>
+          `;
+          syncToggleAllLabel();
+        };
+
+        updateDrawerSummary();
+        detailsEl.addEventListener('toggle', updateDrawerSummary);
+      });
+
+      toggleAllBtn.onclick = () => {
+        const nextOpen = !stepsDetails.every(d => d.open);
+        stepsDetails.forEach((d) => {
+          d.open = nextOpen;
+        });
+        syncToggleAllLabel();
+      };
+
+      syncToggleAllLabel();
+      toolbar.appendChild(infoWrap);
+      toolbar.appendChild(toggleAllBtn);
+
+      const firstHeading = container.querySelector('h1');
+      if (firstHeading && firstHeading.nextSibling) {
+        container.insertBefore(toolbar, firstHeading.nextSibling);
+      } else if (firstHeading) {
+        container.appendChild(toolbar);
+      } else {
+        container.insertBefore(toolbar, container.firstChild);
+      }
+    }
 
     // 4. Ensure tables are wrapped in a horizontally scrollable container
     container.querySelectorAll('table').forEach((table) => {

@@ -747,7 +747,7 @@
     "sectionNumber": 6,
     "title": "Hands-On FileNet P8 Labs (1–10)",
     "part": "Part 7: ECM & FileNet",
-    "description": "Follow streamlined, step-by-step FileNet P8 lab guides with annotated screenshots, pitfall warnings, and verified Java / SearchSQL code.",
+    "description": "Spec-first implementation blueprints for Labs 1–10 with copy-ready tables, Choice List cards, compiler-checked code, and collapsible step-by-step screenshot guides.",
     "topicIds": [
       "topic-291",
       "topic-292",
@@ -765,19 +765,17 @@
     "sectionNumber": 7,
     "title": "Enterprise Case Studies: Banking BRDs",
     "part": "Part 7: ECM & FileNet",
-    "description": "Translate two real banking Business Requirements Documents (Finance Accounts Payable v1.8 and Credit Admin TRN00001) into FileNet classes, taxonomies, Java auto-filing handlers, and QA sign-off plans.",
+    "description": "Complete Spec Blueprints for Finance Accounts Payable (v1.8) and Credit Admin (TRN00001) — Property Templates, Class Hierarchies, Choice Lists, Security, Search Templates, Reports, Event Code, and collapsible step guides.",
     "topicIds": [
       "topic-301",
-      "topic-302",
-      "topic-304",
-      "topic-305"
+      "topic-302"
     ]
   },
   {
     "sectionNumber": 8,
     "title": "Master Reference & Labs Map",
     "part": "Part 7: ECM & FileNet",
-    "description": "One-page FileNet P8 troubleshooting table, Google Drive Libraries links, and a complete clickable curriculum map across all 34 Part 7 topics.",
+    "description": "One-page FileNet P8 troubleshooting table, Google Drive Libraries links, and a complete clickable curriculum map across all 32 Part 7 topics.",
     "topicIds": [
       "topic-303"
     ]

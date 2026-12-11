@@ -8,10 +8,10 @@ sectionNumber: 6
 sectionTitle: Hands-On FileNet P8 Labs (1–10)
 versionBadge: Lab 10
 difficulty: Intermediate
-readingTime: 6 min read
+readingTime: 5 min read
 shortDescription: >-
-  Compute ClosureDate = DateCreated + RetentionYears in UTC Java code, test 10-yr/5-yr
-  plus Min>=1 validation live, and inspect #CREATOR-OWNER Full Control vs property locks.
+  Spec blueprint for auto-computing ClosureDate = DateCreated + RetentionYears (UTC),
+  testing 10-yr/5-yr/Min>=1 validation, and comparing Read Only vs #CREATOR-OWNER locks.
 prerequisites:
   - 'Lab 9: Serial Number Event Action & Subscription'
   - 'Property Templates & Property Definitions'
@@ -29,26 +29,23 @@ synonyms:
 
 # Lab 10: Closure Date Calculation & Property Protection
 
-**Goal:** Automatically compute **`ClosureDate = DateCreated + RetentionYears`** (UTC) on document creation using a compiled Java Event Action, test **`RetentionYears = 10`**, **`RetentionYears = 5`**, and **`Required + Min >= 1`** validation in ICN, then diagnose why **`Modification Access Required`** still leaves **`#CREATOR-OWNER`** able to edit unless adjusted.
+> [!NOTE]
+> **Requirement Brief:** Create class **`RetentionDocument`** where **`ClosureDate = DateCreated + RetentionYears`** (UTC) is calculated on creation by Java, enforce **`RetentionYears >= 1`** Required at upload, and analyze why **`Modification Access Required`** still lets **`#CREATOR-OWNER`** edit unless adjusted.
 
 ---
 
-## Step 1: Model `RetentionDocument`, `RetentionYears` & `ClosureDate`
+## 1. Property Templates & Class (`RetentionDocument`, Parent = `Document`)
 
-1. Create Property Templates under **Data Design > Property Templates**:
-   - `RetentionYears` (`Integer32`, single-value)
-   - `ClosureDate` (`Date Time` — remember the space!)
-2. Create class **`Retention Document`** (`RetentionDocument`) under `Document` and attach both fields as Property Definitions:
-   - On **`RetentionYears > More`** tab: check **Value required** and set **Minimum value = `1`**.
-   - Keep **`ClosureDate`** optional at upload and **`Read/Write`** *(important — `Read Only` blocks async Event Action saves!)*.
-
-![RetentionYears Property Definition setting Required and Min Value >= 1 in ACCE](/images/ecm/lab10-retention-years-min1.webp)
+| Property (`SymbolicName`) | Display Name | Data Type | Required (`*`) | Validation / Settability Rule |
+| :--- | :--- | :--- | :---: | :--- |
+| `RetentionYears` | Retention Years | `Integer32` | **Yes (`*`)** | `More` tab: **Value required** + **Minimum value = `1`** |
+| `ClosureDate` | Closure Date | `Date Time` *(with space)* | — | Keep **`Read/Write`** (`Read Only` breaks async Java `doc.save()`!) |
 
 ---
 
-## Step 2: Compile & Deploy `ClosureDateHandler.java`
+## 2. Java Event Action Code (`ClosureDateHandler.java`)
 
-Write `ClosureDateHandler.java` and compile against `Jace.jar` *(original Lab 10 `Calendar` version shows by default — click **`Improved`** in the code header for the clean 1-line `java.time` version)*:
+The original Lab 10 `Calendar` version (`OG`) shows first — click **`Improved`** in the code header for the clean 1-line `java.time` version:
 
 ```java
 package com.enterprise.filenet.events;
@@ -141,39 +138,47 @@ Original Lab 10 handler: uses verbose `Calendar` math instead of a 1-line `java.
 - `created.toInstant().atZone(ZoneOffset.UTC).plusYears(years)`: Clean 1-line leap-year-safe UTC date math replacing `Calendar`.
 - `doc.save(RefreshMode.NO_REFRESH)`: Saves `ClosureDate` without a redundant server re-fetch.
 
-Deploy `ClosureDateHandler.jar` as a new **Event Action** (`com.enterprise.filenet.events.ClosureDateHandler`) and subscribe **`RetentionDocument`** strictly to **`Creation Event` ONLY** *(never `Update Event`!)* with async execution.
+<details data-type="steps">
+<summary>Step-by-Step Guide &amp; Screenshots — RetentionYears Schema, Event Action &amp; Creation Subscription</summary>
+
+1. Create `RetentionYears` (`Integer32`, `Value required`, `Min = 1`) and `ClosureDate` (`Date Time`), create `RetentionDocument`, and attach both properties.
+
+![RetentionYears Property Definition setting Required and Min Value >= 1 in ACCE](/images/ecm/lab10-retention-years-min1.webp)
+
+2. Compile `ClosureDateHandler.java` against `Jace.jar`, upload ONLY the class JAR into a new Event Action, and subscribe **`RetentionDocument`** strictly to **`Creation Event` ONLY** (Async).
 
 ![Event Action linked to ClosureDate Code Module in ACCE](/images/ecm/lab10-event-action-code-module.webp)
 
 ![Creation-only Subscription attached to RetentionDocument](/images/ecm/lab10-subscription-creation-only.webp)
 
+</details>
+
 ---
 
-## Step 3: Run All 3 Live Verification Scenarios in ICN
+## 3. Live Test Matrix & Property Locking Tradeoffs
 
-1. **Test 1 (`Retention Years = 10`):** Leave `ClosureDate` blank → Add → refresh Properties: `ClosureDate` equals `Added On + 10 calendar years`.
-2. **Test 2 (`Retention Years = 5`):** Repeat with `5` → `ClosureDate` equals `Added On + 5 years` (`09/12/2026` → `09/12/2031`):
+| Test / Locking Setting | Java Event Handler | Unrelated Non-Admin User | Original Creator (`#CREATOR-OWNER`) |
+| :--- | :--- | :--- | :--- |
+| **Test 1–2 (`RetentionYears = 10` & `5`)** | Stamps `+10y` / `+5y` UTC cleanly | Can view computed `ClosureDate` | Can view computed `ClosureDate` |
+| **Test 3 (`RetentionYears` blank)** | N/A — blocked before upload | Blocked (`"This value is required"`) | Blocked (`"This value is required"`) |
+| **`Settability = Read Only`** | **BREAKS handler** (`doc.save()` fails!) | Blocked | Blocked |
+| **`Modification Access Required = Modify all properties`** | **Handler Succeeds** | **Blocked** *(lacks right)* | **Still Allowed** *(default `Full Control` grant!)* |
+
+<details data-type="steps">
+<summary>Step-by-Step Guide &amp; Screenshots — Live Runs (10yr, 5yr, Required) &amp; #CREATOR-OWNER Diagnosis</summary>
+
+1. Upload docs with `Retention Years = 10` and `5` leaving `Closure Date` blank → refresh Properties to verify exact `+10` / `+5` year offsets, then test submitting blank `Retention Years` (`"This value is required"`).
 
 ![ICN Properties panel confirming ClosureDate calculated 10 years ahead](/images/ecm/lab10-navigator-closure-date-filled.webp)
 
-3. **Test 3 (Missing Required `Retention Years`):** Try submitting the form with `Retention Years` empty → ICN immediately blocks submission (`"This value is required"`):
-
 ![Required field validation blocking Add when RetentionYears is empty](/images/ecm/lab10-required-validation-error.webp)
 
----
-
-## Step 4: Diagnose Property Protection (`Settability` vs. `#CREATOR-OWNER`)
-
-| Attempted Locking Strategy | Effect on Event Action Handler | Effect on Other Users | Effect on Document Creator |
-| :--- | :--- | :--- | :--- |
-| **`Settability = Read Only`** | **BREAKS Event Action** *(cannot update asynchronously after creation!)* | Blocked | Blocked |
-| **`Settability = Read/Write` + `Modification Access Required = Modify all properties`** | **Event Action Succeeds** | **Blocked!** *(without `Modify all properties`)* | **Still Allowed** *(because `#CREATOR-OWNER` grants Full Control by default!)* |
+2. On `RetentionDocument > Property Definitions > ClosureDate > More`, set **`Modification Access Required = Modify all properties`**, then check a created document's **`Security` tab** to confirm **`#CREATOR-OWNER` holds `Full Control`**.
 
 ![Property Definition More tab showing Modification Access Required](/images/ecm/lab10-modification-access-required.webp)
 
 ![Document Security tab revealing #CREATOR-OWNER Full Control default grant](/images/ecm/lab10-creator-owner-full-control.webp)
 
-> [!TIP]
-> **Key Architecture Lesson:** `Modification Access Required = Modify all properties` keeps your Java Event Action running and blocks unauthorized reviewers/viewers — just remember to modify `#CREATOR-OWNER` inside **Default Instance Security** if even the original uploader must not edit `ClosureDate` manually!
+</details>
 
-You have finished all 10 core labs! Apply everything to an enterprise banking spec in [Translating a BRD to FileNet Design →](#topic-301).
+Next: [BRD 1: Finance Accounts Payable (v1.8) →](#topic-301)

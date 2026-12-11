@@ -8,10 +8,10 @@ sectionNumber: 6
 sectionTitle: Hands-On FileNet P8 Labs (1–10)
 versionBadge: Lab 05
 difficulty: Intermediate
-readingTime: 5 min read
+readingTime: 4 min read
 shortDescription: >-
-  Locate staged gap docs (OLD-001..003 vs NEW-001 control) using SearchSQL, test a
-  1-doc Pilot via Batch Operations > Security, execute main batch, and verify in ICN.
+  Spec blueprint for safe bulk ACL repair: target OLD-001..003 vs. untouched NEW-001
+  control, run 1-doc Pilot via Batch Operations > Security, complete batch, and verify live.
 prerequisites:
   - 'Lab 4: Simple Search & ACCE SearchSQL'
   - 'Bulk Security Operations & Remediation'
@@ -23,63 +23,63 @@ synonyms:
   - OLD-001 NEW-001 control doc
   - Batch Operations Security
   - Pilot vs Control doc
-  - Add Remove Replace ACL
 ---
 
 # Lab 5: Bulk Security Remediation (Find & Fix)
 
-**Goal:** Find documents missing Viewer access (`OLD-001`, `OLD-002`, `OLD-003`) using SearchSQL while keeping a compliant control document (`NEW-001`) untouched, fix `OLD-001` alone as a **1-document Pilot**, complete the remaining batch (`OLD-002`, `OLD-003`), and confirm live ICN BEFORE/AFTER access.
+> [!NOTE]
+> **Requirement Brief:** Locate misconfigured `VendorInvoice` files missing Viewer access (**`OLD-001`**, **`OLD-002`**, **`OLD-003`**) using SearchSQL, fix **`OLD-001` alone as a 1-doc Pilot** via **`Batch Operations > Security`**, apply the fix to the remaining batch while keeping **`NEW-001` untouched as Control**, and verify BEFORE/AFTER Viewer access in ICN.
 
 ---
 
-## Step 1: Stage Scenario & Query Target Gap Docs (`OLD-001..003`)
+## 1. Staged Test Matrix & Scope Query
 
-1. Stage 4 isolated `VendorInvoice` test files: **`OLD-001`**, **`OLD-002`**, **`OLD-003`** (explicitly missing Viewer grant — **BEFORE gap state**) plus **`NEW-001`** (retains standard Viewer access as untouched **Control**).
-2. Capture BEFORE screenshots of every document's **`Security`** tab and document existing grants for rollback readiness.
-3. Run SearchSQL in ACCE (`SQL View`) filtering strictly to the staged gap prefix (bracketed identifiers are valid FileNet SQL style):
+| Document | Role in Lab | Viewer Access (`BEFORE`) | Action | Viewer Access (`AFTER`) |
+| :--- | :--- | :---: | :--- | :---: |
+| **`OLD-001`** | **Pilot Doc (Step 1)** | None *(Blocked)* | `Batch Security > Add` | `View content <Default>` *(Direct)* |
+| **`OLD-002`** | **Main Batch (Step 2)** | None *(Blocked)* | `Batch Security > Add` | `View content <Default>` *(Direct)* |
+| **`OLD-003`** | **Main Batch (Step 2)** | None *(Blocked)* | `Batch Security > Add` | `View content <Default>` *(Direct)* |
+| **`NEW-001`** | **Untouched Control** | Has original grant | **Do not modify** | Original ACL **100% unchanged** |
 
 ```sql
+-- Target query isolating only staged gap documents
 SELECT [This], [Id], [DocumentTitle]
 FROM [VendorInvoice]
 WHERE [DocumentTitle] LIKE 'OLD-%'
 ```
 
-![SearchSQL listing target OLD-001..003 gap documents cleanly](/images/ecm/lab05-searchsql-target-docs.webp)
-
 ---
 
-## Step 2: Run 1-Document Pilot Batch (`OLD-001`)
+## 2. Batch Security Configuration
 
-1. Narrow the `WHERE` predicate (or select **`OLD-001` alone**) in the SearchSQL grid.
-2. Choose **`Actions > Batch Operations > Security`** tab → **Add** → **Add User/Group Permission** → pick your **Viewer** user/group with **`View content <Default>`**, leaving existing admin grants intact, and run.
+- **Menu Path:** SearchSQL result row(s) → **`Actions > Batch Operations > Security` tab**
+- **Mode:** **`Add`** → **`Add User/Group Permission`**
+- **Principal:** Viewer test account / group • **Level:** **`View content <Default>`**
+- **Rollback Plan:** Keep screenshot of `BEFORE` ACLs; inverse action is `Security > Remove` for the added Viewer principal by GUID list.
+
+<details data-type="steps">
+<summary>Step-by-Step Guide &amp; Screenshots — Pilot, Main Batch &amp; Control Verification</summary>
+
+1. Record `BEFORE` Security tab screenshots of all 4 files, then run the `WHERE [DocumentTitle] LIKE 'OLD-%'` SearchSQL query in ACCE.
+
+![SearchSQL listing target OLD-001..003 gap documents cleanly](/images/ecm/lab05-searchsql-target-docs.webp)
+
+2. **1-Doc Pilot:** Select **`OLD-001` ONLY** → **`Actions > Batch Operations > Security > Add`** → assign Viewer `View content <Default>` → Execute.
 
 ![ACCE Batch Operations Security tab adding Viewer grant cleanly](/images/ecm/lab05-batch-operations-security.webp)
 
-3. Open **`OLD-001 > Security`** immediately to confirm the Viewer entry now shows `(Direct, Allow, View content <Default>)`:
+3. Open **`OLD-001 > Security`** to confirm `(Direct, Allow, View content <Default>)` appeared cleanly.
 
 ![Pilot doc OLD-001 Security tab confirming added Direct Viewer ACL](/images/ecm/lab05-pilot-acl-after.webp)
 
----
-
-## Step 3: Run Main Batch (`OLD-002`, `OLD-003`) & Verify Control (`NEW-001`)
-
-1. Apply **Batch Operations > Security** to **`OLD-002`** and **`OLD-003`** identically. Inspect `OLD-002` / `OLD-003` ACLs to confirm identical Direct Viewer grants:
+4. **Main Batch:** Run the exact same Batch Security step on **`OLD-002`** and **`OLD-003`**, then inspect `OLD-002` and untouched Control **`NEW-001`**.
 
 ![Full-batch doc OLD-002 Security tab matching Pilot result](/images/ecm/lab05-full-batch-acl-after.webp)
 
-2. Open **Control Doc `NEW-001 > Security`**: prove zero unintended ACL edits touched the control document:
-
 ![Untouched Control document NEW-001 proving zero collateral edits](/images/ecm/lab05-control-doc-unchanged.webp)
 
----
+5. Sign into **ICN** as the Viewer user to verify `OLD-001..003` transitioned from inaccessible (`BEFORE`) to visible/openable (`AFTER`), while `NEW-001` remained visible throughout.
 
-## Step 4: Live Viewer Verification Checklist (BEFORE vs. AFTER)
+</details>
 
-| Test Document | Viewer Access **BEFORE** Batch | Viewer Access **AFTER** Batch |
-| :--- | :--- | :--- |
-| **`OLD-001` (Pilot)** | Denied / Invisible in search | **Visible & Openable** |
-| **`OLD-002` (Main Batch)** | Denied / Invisible in search | **Visible & Openable** |
-| **`OLD-003` (Main Batch)** | Denied / Invisible in search | **Visible & Openable** |
-| **`NEW-001` (Control)** | Visible *(original grant)* | **Visible *(unchanged ACL)*** |
-
-Next, turn repetitive queries into one-click team tools in [Lab 6: Reusable ICN Search Templates →](#topic-296).
+Next: [Lab 6: Reusable ICN Search Templates →](#topic-296)

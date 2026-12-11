@@ -8,10 +8,10 @@ sectionNumber: 6
 sectionTitle: Hands-On FileNet P8 Labs (1–10)
 versionBadge: Lab 07
 difficulty: Intermediate
-readingTime: 5 min read
+readingTime: 4 min read
 shortDescription: >-
-  Combine NationalIDDocument and VendorInvoice in ICN Multi-Class Search, expose the
-  Class column and Include All Properties, save as Only Me, then Edit and Re-Run.
+  Spec blueprint for ICN Multi-Class Search across NationalIDDocument and VendorInvoice,
+  Class display column, Include all properties filtering, Share: Only me, and Edit/Re-run.
 prerequisites:
   - 'Lab 6: Reusable ICN Search Templates'
   - 'ICN Search Templates & Multi-Class Search'
@@ -28,55 +28,61 @@ synonyms:
 
 # Lab 7: Multi-Class Search in Navigator
 
-**Goal:** Combine two independent Document Classes — **`NationalIDDocument`** (Lab 1) and **`VendorInvoice`** (Lab 2 child beneath `FinanceDocument`) — inside a single **Multi-Class Search**, display the **`Class`** column, explore **`Include all properties`**, save the template as **Only me**, then reopen via **Recent Searches → Edit → Re-run**.
+> [!NOTE]
+> **Requirement Brief:** Combine **`NationalIDDocument`** (Lab 1) and **`VendorInvoice`** (Lab 2 child under `FinanceDocument`) inside one **Multi-Class Search**, display a **`Class`** column in results, verify **`Include all properties`** filtering, save with **`Share search with = Only me`**, then reopen, edit, and re-run.
 
 ---
 
-## Step 1: Enable `Search in multiple classes` & Pick Leaf Classes
+## 1. Multi-Class Search Specification
 
-1. Open **ICN → New Search**, click the `Class` picker, and check **`Search in multiple classes`**.
-2. Notice enabling multi-class search replaces the single selector with dual **`Available Classes` / `Selected Classes`** lists and **hides `Include subclasses`**!
+| Option | Configured Value | Why It Matters |
+| :--- | :--- | :--- |
+| **`Search in multiple classes`** | Checked (`Enabled`) | Switches picker to dual `Available / Selected` lists |
+| **Selected Leaf Classes** | **`National ID Document`** + **`Vendor Invoice`** *(expand `Finance Document`)* | Multi-class mode **hides `Include subclasses`** — selecting only parent `Finance Document` returns `0` invoices |
+| **Results Display Column** | Add **`Class`** *(alongside `DocumentTitle`)* | Lets users distinguish Invoices from National IDs in the same table |
+| **Shared Search Run** | `DocumentTitle Starts With <prefix>` | Returns rows spanning **both** classes cleanly |
+| **`Include all properties`** | Checked (Exercise 3) | Exposes class-specific properties (`InvoiceStatus`, `InvoiceNumber`) — docs lacking that property return `0` matches cleanly without errors |
+| **Save Sharing Scope** | **`Only me`** (`Share search with`) | Saves private multi-class template under **Recent Searches** |
 
-> [!CAUTION]
-> **Pick `Vendor Invoice` Under `Finance Document`:** Because `Include subclasses` disappears in multi-class mode, selecting parent `FinanceDocument` alone returns **0 `VendorInvoice` rows**. Expand `FinanceDocument` and add **`Vendor Invoice`** explicitly alongside **`National ID Document`**!
+<details data-type="steps">
+<summary>Step-by-Step Guide &amp; Screenshots — Multi-Class Picker, Class Column &amp; Include All Properties</summary>
+
+1. Open **ICN → New Search** → click `Class` → check **`Search in multiple classes`** (notice `Include subclasses` disappears!).
+2. Select **`National ID Document`**, expand `Finance Document`, and also select **`Vendor Invoice`**, then click **OK**.
 
 ![Multi-class picker with dual Available/Selected lists and hidden Include subclasses](/images/ecm/lab07-multi-class-picker.webp)
 
 ![Both NationalIDDocument and VendorInvoice selected in multi-class search](/images/ecm/lab07-both-classes-selected.webp)
 
----
-
-## Step 2: Query Common Property & Expose `Class` Column
-
-1. Filter using a shared system property (`Document Title Starts With` prefix matching your test documents) and click **Search** — results span both `NationalIDDocument` and `VendorInvoice`.
-2. Open **`Results Display`** and add **`Class`** to **Selected** so every row clearly distinguishes `Vendor Invoice` vs `National ID Document`:
+3. Add shared filter `Document Title Starts With <prefix>`, run Search, then open **`Results Display`** and add **`Class`** to Selected columns.
 
 ![Results Display displaying Class column distinguishing document types](/images/ecm/lab07-results-class-column.webp)
 
----
-
-## Step 3: Enable `Include all properties` & Test Class-Specific Filtering
-
-1. Notice by default the criteria dropdown shows **only shared base properties**. Reopen the **`Class`** picker and check **`Include all properties`**.
+4. Reopen the Class picker, check **`Include all properties`**, and test filtering on a `VendorInvoice`-only field (`InvoiceNumber` / `InvoiceStatus`) — confirm only `VendorInvoice` rows return (`0` false errors on `NationalIDDocument`).
 
 ![Include all properties checkbox revealing class-specific filter fields](/images/ecm/lab07-include-all-properties.webp)
 
-2. Pick a field unique to **`VendorInvoice`** (such as **`Invoice Status`** or **`Invoice Number`**) and click **Search**: even with both classes selected, documents lacking that property (`NationalIDDocument`) return `0` matches cleanly without errors:
-
 ![Class-specific Invoice property filter returning only VendorInvoice rows](/images/ecm/lab07-class-specific-results.webp)
+
+</details>
 
 ---
 
-## Step 4: Save (`Only me`), Reopen, Edit & Re-Run
+## 2. Save, Reopen & Edit Verification
 
-1. Click **Save**, set **`Share search with`** to **`Only me`**, enter a template name, and confirm:
+<details data-type="steps">
+<summary>Step-by-Step Guide &amp; Screenshots — Save as Only Me, Recent Searches &amp; Edit/Re-Run</summary>
+
+1. Click **Save**, pick **`Share search with — Only me`**, name your multi-class template, and save.
 
 ![Save Search dialog configuring Share search with — Only me](/images/ecm/lab07-save-share-only-me.webp)
 
-2. Close the tab, reopen the template from **Recent Searches** to confirm the multi-class summary bar persists, click **Edit**, adjust criteria, and re-run to confirm live reusability:
+2. Close tab, reopen template from **Recent Searches**, verify both classes remain listed in the summary bar, then click **Edit**, adjust criteria, and re-run Search.
 
 ![Reopened saved multi-class Search Template confirming summary bar persistence](/images/ecm/lab07-reopened-template.webp)
 
 ![Edited multi-class Search Template re-executed with updated criteria](/images/ecm/lab07-edit-rerun-results.webp)
 
-Next, build a dedicated branded ICN workspace portal without writing Java code in [Lab 8: ICN Repository, Desktop & Theme →](#topic-298).
+</details>
+
+Next: [Lab 8: ICN Repository, Desktop & Theme →](#topic-298)

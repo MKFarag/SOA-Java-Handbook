@@ -4,7 +4,7 @@ import http from 'http';
 
 const PORT = 4179;
 const BASE_URL = `http://localhost:${PORT}`;
-const TOPIC_IDS = Array.from({ length: 34 }, (_, idx) => `topic-${272 + idx}`);
+const TOPIC_IDS = Array.from({ length: 32 }, (_, idx) => `topic-${272 + idx}`);
 const BANNED_ORANGE_COLORS = new Set([
   'rgb(234, 88, 12)',
   'rgb(249, 115, 22)',
@@ -127,6 +127,19 @@ async function auditAllTopicsMobile(page, failures) {
       await page.goto(`${BASE_URL}/#${topicId}`, { waitUntil: 'load' });
       await page.waitForTimeout(250);
 
+      // Expand any collapsed step drawers so images inside them are loaded and checked at 360px
+      const toggleAll = page.locator('[data-steps-toggle-all="true"]');
+      if ((await toggleAll.count()) > 0) {
+        const preExpandOverflow = await page.evaluate(
+          () => document.documentElement.scrollWidth > window.innerWidth + 1
+        );
+        if (preExpandOverflow) {
+          failures.push(`${topicId} (${theme}) collapsed state overflowed at 360px`);
+        }
+        await toggleAll.click();
+        await page.waitForTimeout(150);
+      }
+
       // Ensure images finish loading before naturalWidth check
       await page.evaluate(async () => {
         const imgs = Array.from(document.querySelectorAll('.markdown-body img'));
@@ -242,12 +255,12 @@ async function auditOgAndExplain(page, failures) {
       improvedExpected: ['ZoneOffset.UTC', 'RefreshMode.NO_REFRESH']
     },
     {
-      topicId: 'topic-302',
+      topicId: 'topic-301',
       ogExpected: ['DO_NOT_AUTO_UNIQUE', 'dayFolder.file'],
       improvedExpected: ['PayableAutoFilingHandler', 'ensureFolderPath', 'Africa/Cairo']
     },
     {
-      topicId: 'topic-305',
+      topicId: 'topic-302',
       ogExpected: ['DO_NOT_AUTO_UNIQUE', 'Large and SME/'],
       improvedExpected: ['CreditAdminAutoFilingHandler', 'facilityFolder', 'ensureFolderPath']
     }
@@ -339,12 +352,99 @@ async function auditOgAndExplain(page, failures) {
   }
 }
 
+async function auditStepsAndChoiceLists(page, failures) {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const specs = [
+    { topicId: 'topic-291', minChoiceLists: 0 },
+    { topicId: 'topic-292', minChoiceLists: 1 },
+    { topicId: 'topic-301', minChoiceLists: 4 },
+    { topicId: 'topic-302', minChoiceLists: 9 }
+  ];
+
+  for (const s of specs) {
+    await page.goto(`${BASE_URL}/#${s.topicId}`, { waitUntil: 'load' });
+    await page.waitForTimeout(300);
+
+    const toggleAll = page.locator('[data-steps-toggle-all="true"]');
+    if (!(await toggleAll.isVisible())) {
+      failures.push(`${s.topicId} missing visible Expand/Collapse All Steps toolbar`);
+      continue;
+    }
+    if ((await toggleAll.textContent())?.trim() !== 'Expand All Steps') {
+      failures.push(`${s.topicId} initial steps toolbar button !== "Expand All Steps"`);
+    }
+
+    const openInitially = await page
+      .locator('[data-steps-drawer="true"]')
+      .evaluateAll((els) => els.filter((el) => el.open).length);
+    if (openInitially > 0) {
+      failures.push(`${s.topicId} had ${openInitially} steps drawer(s) open by default`);
+    }
+
+    // Open individual first drawer
+    await page.locator('[data-steps-drawer="true"] > summary').first().click();
+    await page.waitForTimeout(100);
+    const firstOpen = await page.locator('[data-steps-drawer="true"]').first().evaluate((el) => el.open);
+    if (!firstOpen) {
+      failures.push(`${s.topicId} first steps drawer failed to open on summary click`);
+    }
+
+    // Open all via toolbar (first drawer open -> clicking still leaves not-all-open -> opens all)
+    await toggleAll.click();
+    await page.waitForTimeout(150);
+    const allOpen = await page
+      .locator('[data-steps-drawer="true"]')
+      .evaluateAll((els) => els.every((el) => el.open));
+    if (!allOpen) {
+      failures.push(`${s.topicId} Expand All Steps did not open every drawer`);
+    }
+    if ((await toggleAll.textContent())?.trim() !== 'Collapse All Steps') {
+      failures.push(`${s.topicId} toggle button did not switch to Collapse All Steps`);
+    }
+
+    // Collapse all back
+    await toggleAll.click();
+    await page.waitForTimeout(100);
+    const anyStillOpen = await page
+      .locator('[data-steps-drawer="true"]')
+      .evaluateAll((els) => els.some((el) => el.open));
+    if (anyStillOpen) {
+      failures.push(`${s.topicId} Collapse All Steps left drawers open`);
+    }
+
+    if (s.minChoiceLists > 0) {
+      const clCount = await page.locator('[data-choicelist-card="true"]').count();
+      if (clCount < s.minChoiceLists) {
+        failures.push(`${s.topicId} expected >= ${s.minChoiceLists} Choice List cards, got ${clCount}`);
+      }
+      const copyBtns = await page.locator('[data-choicelist-card="true"] .copy-btn').count();
+      if (copyBtns < s.minChoiceLists) {
+        failures.push(`${s.topicId} Choice List cards missing Copy button`);
+      }
+    }
+  }
+
+  // Legacy route redirect check (#topic-304 -> topic-302 Credit Admin)
+  await page.goto(`${BASE_URL}/#topic-304`, { waitUntil: 'load' });
+  await page.waitForTimeout(250);
+  const bodyText = await page.locator('h1').first().innerText();
+  if (!bodyText.includes('Credit Admin')) {
+    failures.push(`Legacy alias #topic-304 did not redirect cleanly to Credit Admin (got: ${bodyText})`);
+  }
+}
+
 async function auditLightbox(page, failures) {
   await page.setViewportSize({ width: 1280, height: 800 });
 
-  for (const topicId of ['topic-273', 'topic-291', 'topic-304']) {
+  for (const topicId of ['topic-273', 'topic-291', 'topic-302']) {
     await page.goto(`${BASE_URL}/#${topicId}`, { waitUntil: 'load' });
     await page.waitForTimeout(350);
+
+    const toggleAll = page.locator('[data-steps-toggle-all="true"]');
+    if ((await toggleAll.count()) > 0 && (await toggleAll.textContent())?.trim() === 'Expand All Steps') {
+      await toggleAll.click();
+      await page.waitForTimeout(150);
+    }
 
     const img = page.locator('.markdown-body img').first();
     await img.scrollIntoViewIfNeeded();
@@ -445,6 +545,7 @@ async function main() {
 
     await auditHomeAndProgress(page, failures);
     await auditAllTopicsMobile(page, failures);
+    await auditStepsAndChoiceLists(page, failures);
     await auditOgAndExplain(page, failures);
     await auditLightbox(page, failures);
     await auditSearchModal(page, failures);
